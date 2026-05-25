@@ -1,0 +1,26 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::vi_goto_point with ()
+@@ -852,22 +852,17 @@
+ 
+     /// Move vi cursor to a point in the grid.
+     #[inline]
+     pub fn vi_goto_point(&mut self, point: Point)
+     where
+         T: EventListener,
+     {
+         // Move viewport to make point visible.
+-        self.scroll_to_point(point);
+-
+-        // Move vi cursor to the point.
+-        self.vi_mode_cursor.point = point;
+-
+-        self.vi_mode_recompute_selection();
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Update the active selection to match the vi mode cursor position.
+     #[inline]
+     fn vi_mode_recompute_selection(&mut self) {
+         // Require vi mode to be active.
+         if !self.mode.contains(TermMode::VI) {
+             return;

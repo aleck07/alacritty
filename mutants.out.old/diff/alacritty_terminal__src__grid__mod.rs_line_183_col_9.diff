@@ -1,0 +1,25 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::decrease_scroll_limit with ()
+@@ -175,21 +175,17 @@
+     fn increase_scroll_limit(&mut self, count: usize) {
+         let count = min(count, self.max_scroll_limit - self.history_size());
+         if count != 0 {
+             self.raw.initialize(count, self.columns);
+         }
+     }
+ 
+     fn decrease_scroll_limit(&mut self, count: usize) {
+-        let count = min(count, self.history_size());
+-        if count != 0 {
+-            self.raw.shrink_lines(min(count, self.history_size()));
+-            self.display_offset = min(self.display_offset, self.history_size());
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     pub fn scroll_down<D>(&mut self, region: &Range<Line>, positions: usize)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {

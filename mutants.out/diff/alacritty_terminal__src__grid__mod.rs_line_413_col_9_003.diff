@@ -1,0 +1,22 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from(Default::default())
+@@ -405,18 +405,17 @@
+     #[inline]
+     pub fn truncate(&mut self) {
+         self.raw.truncate();
+     }
+ 
+     /// Iterate over all cells in the grid starting at a specific point.
+     #[inline]
+     pub fn iter_from(&self, point: Point) -> GridIterator<'_, T> {
+-        let end = Point::new(self.bottommost_line(), self.last_column());
+-        GridIterator { grid: self, point, end }
++        GridIterator::from(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Iterate over all visible cells.
+     ///
+     /// This is slightly more optimized than calling `Grid::iter_from` in combination with
+     /// `Iterator::take_while`.
+     #[inline]
+     pub fn display_iter(&self) -> GridIterator<'_, T> {

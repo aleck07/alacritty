@@ -1,0 +1,26 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from(Default::default())
+@@ -415,22 +415,17 @@
+     }
+ 
+     /// Iterate over all visible cells.
+     ///
+     /// This is slightly more optimized than calling `Grid::iter_from` in combination with
+     /// `Iterator::take_while`.
+     #[inline]
+     pub fn display_iter(&self) -> GridIterator<'_, T> {
+-        let last_column = self.last_column();
+-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);
+-        let end_line = min(start.line + self.screen_lines(), self.bottommost_line());
+-        let end = Point::new(end_line, last_column);
+-
+-        GridIterator { grid: self, point: start, end }
++        GridIterator::from(Default::default()) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     pub fn display_offset(&self) -> usize {
+         self.display_offset
+     }
+ 
+     #[inline]

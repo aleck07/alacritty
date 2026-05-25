@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace + with * in Term<T>::wrapline
+@@ -962,17 +962,17 @@
+         if !self.mode.contains(TermMode::LINE_WRAP) {
+             return;
+         }
+ 
+         trace!("Wrapping input");
+ 
+         self.grid.cursor_cell().flags.insert(Flags::WRAPLINE);
+ 
+-        if self.grid.cursor.point.line + 1 >= self.scroll_region.end {
++        if self.grid.cursor.point.line * /* ~ changed by cargo-mutants ~ */ 1 >= self.scroll_region.end {
+             self.linefeed();
+         } else {
+             self.damage_cursor();
+             self.grid.cursor.point.line += 1;
+         }
+ 
+         self.grid.cursor.point.column = Column(0);
+         self.grid.cursor.input_needs_wrap = false;

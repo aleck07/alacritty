@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace += with *= in Term<T>::selection_to_string
+@@ -536,17 +536,17 @@
+             Some(Selection { ty: SelectionType::Block, .. }) => {
+                 for line in (start.line.0..end.line.0).map(Line::from) {
+                     res += self
+                         .line_to_string(line, start.column..end.column, start.column.0 != 0)
+                         .trim_end();
+                     res += "\n";
+                 }
+ 
+-                res += self.line_to_string(end.line, start.column..end.column, true).trim_end();
++                res *= /* ~ changed by cargo-mutants ~ */ self.line_to_string(end.line, start.column..end.column, true).trim_end();
+             },
+             Some(Selection { ty: SelectionType::Lines, .. }) => {
+                 res = self.bounds_to_string(start, end) + "\n";
+             },
+             _ => {
+                 res = self.bounds_to_string(start, end);
+             },
+         }

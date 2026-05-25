@@ -1,0 +1,270 @@
+
+*** alacritty_terminal/src/term/mod.rs:618:17: replace || with && in Term<T>::line_to_string
+
+*** mutation diff:
+--- alacritty_terminal/src/term/mod.rs
++++ replace || with && in Term<T>::line_to_string
+@@ -610,17 +610,17 @@
+                 for c in cell.zerowidth().into_iter().flatten() {
+                     text.push(*c);
+                 }
+             }
+         }
+ 
+         if cols.end >= self.columns() - 1
+             && (line_length.0 == 0
+-                || !self.grid[line][line_length - 1].flags.contains(Flags::WRAPLINE))
++                && /* ~ changed by cargo-mutants ~ */ !self.grid[line][line_length - 1].flags.contains(Flags::WRAPLINE))
+         {
+             text.push('\n');
+         }
+ 
+         // If wide char is not part of the selection, but leading spacer is, include it.
+         if line_length == self.columns()
+             && line_length.0 >= 2
+             && grid_line[line_length - 1].flags.contains(Flags::LEADING_WIDE_CHAR_SPACER)
+
+
+*** /usr/bin/cargo test --no-run --verbose --package=alacritty_terminal@0.26.1-dev
+       Fresh unicode-ident v1.0.19
+       Fresh proc-macro2 v1.0.101
+       Fresh memchr v2.7.6
+       Fresh cfg-if v1.0.3
+       Fresh linux-raw-sys v0.11.0
+       Fresh scopeguard v1.2.0
+       Fresh smallvec v1.15.1
+       Fresh arrayvec v0.7.6
+       Fresh regex-syntax v0.8.6
+       Fresh log v0.4.28
+       Fresh quote v1.0.41
+       Fresh aho-corasick v1.1.3
+       Fresh lock_api v0.4.14
+       Fresh cursor-icon v1.2.0
+       Fresh ryu v1.0.20
+       Fresh base64 v0.22.1
+       Fresh unicode-width v0.2.2
+       Fresh itoa v1.0.15
+       Fresh home v0.5.11
+       Fresh serde_core v1.0.228
+       Fresh syn v2.0.106
+       Fresh libc v0.2.176
+       Fresh regex-automata v0.4.11
+       Fresh serde_derive v1.0.228
+       Fresh signal-hook-registry v1.4.6
+       Fresh parking_lot_core v0.9.12
+       Fresh serde_json v1.0.145
+       Fresh serde v1.0.228
+       Fresh parking_lot v0.12.5
+       Fresh signal-hook v0.4.3
+       Fresh bitflags v2.9.4
+       Fresh rustix v1.1.2
+       Fresh vte v0.15.0
+       Fresh polling v3.11.0
+       Fresh rustix-openpty v0.2.0
+       Dirty alacritty_terminal v0.26.1-dev (/tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal): the file `alacritty_terminal/src/term/mod.rs` has changed (1779682674.869622606s, 1s after last build at 1779682673.153623145s)
+   Compiling alacritty_terminal v0.26.1-dev (/tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal)
+     Running `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=a475b2cee6ab0b99 -C extra-filename=-d7c97186e06105b6 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rlib --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rlib --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rlib --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rlib --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rlib --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rlib --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rlib --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rlib --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rlib --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rlib --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rlib --extern serde_json=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_json-820c9352692e393d.rlib --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rlib --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rlib --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rlib`
+     Running `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=d811fa027893fc62 -C extra-filename=-6229d5949956ff13 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rmeta --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rmeta --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rmeta --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rmeta --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rmeta --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rmeta --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rmeta --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rmeta --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rmeta --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rmeta --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rmeta --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rmeta --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rmeta --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rmeta`
+     Running `rustc --crate-name ref --edition=2024 alacritty_terminal/tests/ref.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=238de3c65a4b4824 -C extra-filename=-45053b11cc131a47 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern alacritty_terminal=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libalacritty_terminal-6229d5949956ff13.rlib --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rlib --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rlib --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rlib --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rlib --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rlib --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rlib --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rlib --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rlib --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rlib --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rlib --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rlib --extern serde_json=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_json-820c9352692e393d.rlib --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rlib --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rlib --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rlib`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.73s
+  Executable `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/alacritty_terminal-d7c97186e06105b6`
+  Executable `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/ref-45053b11cc131a47`
+
+*** result: Success
+
+*** /usr/bin/cargo test --verbose --package=alacritty_terminal@0.26.1-dev
+       Fresh unicode-ident v1.0.19
+       Fresh proc-macro2 v1.0.101
+       Fresh memchr v2.7.6
+       Fresh cfg-if v1.0.3
+       Fresh linux-raw-sys v0.11.0
+       Fresh scopeguard v1.2.0
+       Fresh smallvec v1.15.1
+       Fresh regex-syntax v0.8.6
+       Fresh cursor-icon v1.2.0
+       Fresh log v0.4.28
+       Fresh aho-corasick v1.1.3
+       Fresh lock_api v0.4.14
+       Fresh arrayvec v0.7.6
+       Fresh itoa v1.0.15
+       Fresh ryu v1.0.20
+       Fresh base64 v0.22.1
+       Fresh home v0.5.11
+       Fresh unicode-width v0.2.2
+       Fresh quote v1.0.41
+       Fresh serde_core v1.0.228
+       Fresh libc v0.2.176
+       Fresh regex-automata v0.4.11
+       Fresh syn v2.0.106
+       Fresh signal-hook-registry v1.4.6
+       Fresh parking_lot_core v0.9.12
+       Fresh serde_json v1.0.145
+       Fresh serde_derive v1.0.228
+       Fresh signal-hook v0.4.3
+       Fresh parking_lot v0.12.5
+       Fresh serde v1.0.228
+       Fresh bitflags v2.9.4
+       Fresh rustix v1.1.2
+       Fresh vte v0.15.0
+       Fresh rustix-openpty v0.2.0
+       Fresh polling v3.11.0
+       Fresh alacritty_terminal v0.26.1-dev (/tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/alacritty_terminal-d7c97186e06105b6`
+
+running 132 tests
+test grid::storage::tests::grow_after_zero ... ok
+test grid::storage::tests::indexing ... ok
+test grid::storage::tests::grow_before_zero ... ok
+test grid::storage::tests::initialize ... ok
+test grid::storage::tests::indexing_above_inner_len - should panic ... ok
+test grid::storage::tests::rotate ... ok
+test grid::storage::tests::rotate_wrap_zero ... ok
+test grid::storage::tests::shrink_after_zero ... ok
+test grid::storage::tests::shrink_before_and_after_zero ... ok
+test grid::storage::tests::shrink_before_zero ... ok
+test grid::storage::tests::shrink_then_grow ... ok
+test grid::storage::tests::truncate_invisible_lines ... ok
+test grid::storage::tests::truncate_invisible_lines_beginning ... ok
+test grid::storage::tests::with_capacity ... ok
+test grid::tests::accurate_size_hint ... ok
+test grid::tests::grow_reflow_disabled ... ok
+test grid::tests::grow_reflow ... ok
+test grid::tests::grow_reflow_multiline ... ok
+test grid::tests::scroll_down ... ok
+test grid::tests::scroll_down_with_history ... ok
+test grid::tests::scroll_up ... ok
+test grid::tests::shrink_reflow ... ok
+test grid::tests::shrink_reflow_disabled ... ok
+test grid::tests::shrink_reflow_empty_cell_inside_line ... ok
+test grid::tests::shrink_reflow_twice ... ok
+test grid::tests::test_iter ... ok
+test index::tests::add ... ok
+test index::tests::add_clamp ... ok
+test index::tests::add_grid_clamp ... ok
+test index::tests::add_none_clamp ... ok
+test index::tests::add_wrap ... ok
+test index::tests::location_ordering ... ok
+test index::tests::sub ... ok
+test index::tests::sub_clamp ... ok
+test index::tests::sub_grid_clamp ... ok
+test index::tests::sub_none_clamp ... ok
+test index::tests::sub_wrap ... ok
+test selection::tests::across_adjacent_lines_upward_final_cell_exclusive ... ok
+test selection::tests::between_adjacent_cells_left_to_right ... ok
+test selection::tests::between_adjacent_cells_right_to_left ... ok
+test selection::tests::block_is_empty ... ok
+test selection::tests::block_selection ... ok
+test selection::tests::line_selection ... ok
+test selection::tests::range_intersection ... ok
+test selection::tests::rotate_in_region_down ... ok
+test selection::tests::rotate_in_region_up ... ok
+test selection::tests::rotate_in_region_up_block ... ok
+test selection::tests::selection_bigger_then_smaller ... ok
+test selection::tests::semantic_selection ... ok
+test selection::tests::simple_is_empty ... ok
+test selection::tests::simple_selection ... ok
+test selection::tests::single_cell_left_to_right ... ok
+test selection::tests::single_cell_right_to_left ... ok
+test term::cell::tests::cell_size_is_below_cap ... ok
+test term::cell::tests::line_length_works ... ok
+test term::cell::tests::line_length_works_with_wrapline ... ok
+test term::search::tests::fullwidth_semantic ... ok
+test term::search::tests::end_on_fullwidth ... ok
+test term::search::tests::empty_match_multiline ... ok
+test term::search::tests::anchored_empty ... ok
+test term::search::tests::empty_match_multibyte ... ok
+test term::search::tests::fullwidth_across_lines ... ok
+test term::search::tests::empty_match ... ok
+test term::search::tests::newline_breaking_semantic ... ok
+test term::search::tests::inline_word_search ... ok
+test term::search::tests::no_match_left ... ok
+test term::search::tests::fullwidth_into_halfwidth_across_lines ... ok
+test term::search::tests::no_match_right ... ok
+test term::search::tests::no_spacer_fullwidth_linewrap ... ok
+test term::search::tests::include_linebreak_left ... ok
+test term::search::tests::include_linebreak_right ... ok
+test term::search::tests::leading_spacer ... ok
+test term::search::tests::end_on_multibyte_unicode ... ok
+test term::search::tests::greed_is_good ... ok
+test term::search::tests::reverse_search_dead_recovery ... ok
+test term::search::tests::singlecell_fullwidth ... ok
+test term::search::tests::fullwidth ... ok
+test term::search::tests::regex_right ... ok
+test term::search::tests::multiline ... ok
+test term::search::tests::multibyte_unicode ... ok
+test term::tests::block_selection_works ... FAILED
+test term::search::tests::skip_dead_cell ... ok
+test term::tests::damage_cursor_movements ... ok
+test term::search::tests::wrap_around_to_another_end ... ok
+test term::tests::clear_saved_lines ... ok
+test term::tests::clearing_viewport_keeps_history_position ... ok
+test term::tests::clearing_scrollback_resets_display_offset ... ok
+test term::tests::damage_public_usage ... ok
+test term::search::tests::wrapping_into_fullwidth ... ok
+test term::search::tests::regex_left ... ok
+test term::search::tests::wide_without_spacer ... ok
+test term::search::tests::wrapping ... ok
+test term::search::tests::nested_regex ... ok
+test term::tests::clearing_scrollback_sets_vi_cursor_into_viewport ... ok
+test term::tests::input_line_drawing_character ... ok
+test term::tests::scroll_display_page_down ... ok
+test term::tests::line_selection_works ... ok
+test term::tests::scroll_display_page_up ... ok
+test term::tests::parse_cargo_version ... ok
+test term::tests::semantic_selection_works ... ok
+test term::tests::simple_selection_works ... FAILED
+test tty::unix::test_get_pw_entry ... ok
+test vi_mode::tests::motion_bracket ... ok
+test term::tests::clearing_viewport_with_vi_mode_keeps_history_position ... ok
+test vi_mode::tests::motion_first_occupied ... ok
+test vi_mode::tests::motion_high_middle_low ... ok
+test vi_mode::tests::motion_semantic_left_end ... ok
+test term::tests::vi_cursor_keep_pos_on_scrollback_buffer ... ok
+test term::tests::window_title ... ok
+test vi_mode::tests::motion_semantic_left_start ... ok
+test vi_mode::tests::motion_semantic_right_end ... ok
+test vi_mode::tests::motion_semantic_right_start ... ok
+test vi_mode::tests::motion_simple ... ok
+test vi_mode::tests::motion_start_end ... ok
+test vi_mode::tests::semantic_wide ... ok
+test vi_mode::tests::motion_word ... ok
+test vi_mode::tests::simple_wide ... ok
+test vi_mode::tests::scroll_simple ... ok
+test vi_mode::tests::scroll_word ... ok
+test vi_mode::tests::wide_semantic_char ... ok
+test vi_mode::tests::word_wide ... ok
+test vi_mode::tests::scroll_semantic ... ok
+test vi_mode::tests::scroll_over_top ... ok
+test vi_mode::tests::scroll_over_bottom ... ok
+test term::tests::full_damage ... ok
+test term::tests::shrink_lines_updates_active_cursor_pos ... ok
+test term::tests::shrink_lines_updates_inactive_cursor_pos ... ok
+test term::search::tests::nfa_compile_error ... ok
+test term::tests::grid_serde ... ok
+test term::tests::grow_lines_updates_active_cursor_pos ... ok
+test term::tests::grow_lines_updates_inactive_cursor_pos ... ok
+test term::search::tests::runtime_cache_error ... ok
+
+failures:
+
+---- term::tests::block_selection_works stdout ----
+
+thread 'term::tests::block_selection_works' (121880) panicked at alacritty_terminal/src/index.rs:350:1:
+attempt to subtract with overflow
+
+---- term::tests::simple_selection_works stdout ----
+
+thread 'term::tests::simple_selection_works' (121900) panicked at alacritty_terminal/src/index.rs:350:1:
+attempt to subtract with overflow
+
+
+failures:
+    term::tests::block_selection_works
+    term::tests::simple_selection_works
+
+test result: FAILED. 130 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+error: test failed, to rerun pass `-p alacritty_terminal --lib`
+
+*** result: Failure(101)

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace && with || in Term<T>::scroll_down_relative
+@@ -748,17 +748,17 @@
+         let region = origin..self.scroll_region.end;
+ 
+         // Scroll selection.
+         self.selection =
+             self.selection.take().and_then(|s| s.rotate(self, &region, -(lines as i32)));
+ 
+         // Scroll vi mode cursor.
+         let line = &mut self.vi_mode_cursor.point.line;
+-        if region.start <= *line && region.end > *line {
++        if region.start <= *line || /* ~ changed by cargo-mutants ~ */ region.end > *line {
+             *line = cmp::min(*line + lines, region.end - 1);
+         }
+ 
+         // Scroll between origin and bottom
+         self.grid.scroll_down(&region, lines);
+         self.mark_fully_damaged();
+     }
+ 

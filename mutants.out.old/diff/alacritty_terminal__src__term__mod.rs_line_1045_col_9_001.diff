@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace <impl Dimensions for Term<T>>::columns -> usize with 1
+@@ -1037,17 +1037,17 @@
+         trace!("Setting keyboard mode to {new_mode:?}");
+         self.mode |= new_mode;
+     }
+ }
+ 
+ impl<T> Dimensions for Term<T> {
+     #[inline]
+     fn columns(&self) -> usize {
+-        self.grid.columns()
++        1 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn screen_lines(&self) -> usize {
+         self.grid.screen_lines()
+     }
+ 
+     #[inline]

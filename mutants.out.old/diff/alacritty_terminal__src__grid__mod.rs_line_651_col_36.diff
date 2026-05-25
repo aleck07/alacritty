@@ -1,0 +1,18 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace -= with += in <impl BidirectionalIterator for GridIterator<'_, T>>::prev
+@@ -643,14 +643,14 @@
+             return None;
+         }
+ 
+         match self.point {
+             Point { column: Column(0), .. } => {
+                 self.point.column = last_column;
+                 self.point.line -= 1;
+             },
+-            _ => self.point.column -= Column(1),
++            _ => self.point.column += /* ~ changed by cargo-mutants ~ */ Column(1),
+         }
+ 
+         Some(Indexed { cell: &self.grid[self.point], point: self.point })
+     }
+ }

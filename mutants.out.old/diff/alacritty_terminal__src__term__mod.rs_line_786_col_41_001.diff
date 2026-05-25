@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace > with < in Term<T>::scroll_up_relative
+@@ -778,17 +778,17 @@
+         self.selection = self.selection.take().and_then(|s| s.rotate(self, &region, lines as i32));
+ 
+         self.grid.scroll_up(&region, lines);
+ 
+         // Scroll vi mode cursor.
+         let viewport_top = Line(-(self.grid.display_offset() as i32));
+         let top = if region.start == 0 { viewport_top } else { region.start };
+         let line = &mut self.vi_mode_cursor.point.line;
+-        if (top <= *line) && region.end > *line {
++        if (top <= *line) && region.end < /* ~ changed by cargo-mutants ~ */ *line {
+             *line = cmp::max(*line - lines, top);
+         }
+         self.mark_fully_damaged();
+     }
+ 
+     fn deccolm(&mut self)
+     where
+         T: EventListener,

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace - with + in Term<T>::scroll_down_relative
+@@ -738,17 +738,17 @@
+     ///
+     /// Text moves down; clear at bottom
+     /// Expects origin to be in scroll range.
+     #[inline]
+     fn scroll_down_relative(&mut self, origin: Line, mut lines: usize) {
+         trace!("Scrolling down relative: origin={origin}, lines={lines}");
+ 
+         lines = cmp::min(lines, (self.scroll_region.end - self.scroll_region.start).0 as usize);
+-        lines = cmp::min(lines, (self.scroll_region.end - origin).0 as usize);
++        lines = cmp::min(lines, (self.scroll_region.end + /* ~ changed by cargo-mutants ~ */ origin).0 as usize);
+ 
+         let region = origin..self.scroll_region.end;
+ 
+         // Scroll selection.
+         self.selection =
+             self.selection.take().and_then(|s| s.rotate(self, &region, -(lines as i32)));
+ 
+         // Scroll vi mode cursor.

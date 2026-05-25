@@ -1,0 +1,70 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::scroll_down with ()
+@@ -189,66 +189,17 @@
+ 
+     #[inline]
+     pub fn scroll_down<D>(&mut self, region: &Range<Line>, positions: usize)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {
+         // When rotating the entire region, just reset everything.
+-        if region.end - region.start <= positions {
+-            for i in (region.start.0..region.end.0).map(Line::from) {
+-                self.raw[i].reset(&self.cursor.template);
+-            }
+-
+-            return;
+-        }
+-
+-        // Which implementation we can use depends on the existence of a scrollback history.
+-        //
+-        // Since a scrollback history prevents us from rotating the entire buffer downwards, we
+-        // instead have to rely on a slower, swap-based implementation.
+-        if self.max_scroll_limit == 0 {
+-            // Swap the lines fixed at the bottom to their target positions after rotation.
+-            //
+-            // Since we've made sure that the rotation will never rotate away the entire region, we
+-            // know that the position of the fixed lines before the rotation must already be
+-            // visible.
+-            //
+-            // We need to start from the top, to make sure the fixed lines aren't swapped with each
+-            // other.
+-            let screen_lines = self.screen_lines() as i32;
+-            for i in (region.end.0..screen_lines).map(Line::from) {
+-                self.raw.swap(i, i - positions as i32);
+-            }
+-
+-            // Rotate the entire line buffer downward.
+-            self.raw.rotate_down(positions);
+-
+-            // Ensure all new lines are fully cleared.
+-            for i in (0..positions).map(Line::from) {
+-                self.raw[i].reset(&self.cursor.template);
+-            }
+-
+-            // Swap the fixed lines at the top back into position.
+-            for i in (0..region.start.0).map(Line::from) {
+-                self.raw.swap(i, i + positions);
+-            }
+-        } else {
+-            // Subregion rotation.
+-            let range = (region.start + positions).0..region.end.0;
+-            for line in range.rev().map(Line::from) {
+-                self.raw.swap(line, line - positions);
+-            }
+-
+-            let range = region.start.0..(region.start + positions).0;
+-            for line in range.rev().map(Line::from) {
+-                self.raw[line].reset(&self.cursor.template);
+-            }
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Move lines at the bottom toward the top.
+     ///
+     /// This is the performance-sensitive part of scrolling.
+     pub fn scroll_up<D>(&mut self, region: &Range<Line>, positions: usize)
+     where
+         T: ResetDiscriminant<D>,

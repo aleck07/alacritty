@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new(Default::default())))
+@@ -457,17 +457,17 @@
+     fn index(&self, index: Line) -> &Row<T> {
+         &self.raw[index]
+     }
+ }
+ 
+ impl<T> IndexMut<Line> for Grid<T> {
+     #[inline]
+     fn index_mut(&mut self, index: Line) -> &mut Row<T> {
+-        &mut self.raw[index]
++        Box::leak(Box::new(Row::new(Default::default()))) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl<T> Index<Point> for Grid<T> {
+     type Output = T;
+ 
+     #[inline]
+     fn index(&self, point: Point) -> &T {

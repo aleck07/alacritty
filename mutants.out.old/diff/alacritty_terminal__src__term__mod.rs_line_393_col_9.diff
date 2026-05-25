@@ -1,0 +1,35 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::scroll_display with ()
+@@ -385,31 +385,17 @@
+ }
+ 
+ impl<T> Term<T> {
+     #[inline]
+     pub fn scroll_display(&mut self, scroll: Scroll)
+     where
+         T: EventListener,
+     {
+-        let old_display_offset = self.grid.display_offset();
+-        self.grid.scroll_display(scroll);
+-        self.event_proxy.send_event(Event::MouseCursorDirty);
+-
+-        // Clamp vi mode cursor to the viewport.
+-        let viewport_start = -(self.grid.display_offset() as i32);
+-        let viewport_end = viewport_start + self.bottommost_line().0;
+-        let vi_cursor_line = &mut self.vi_mode_cursor.point.line.0;
+-        *vi_cursor_line = cmp::min(viewport_end, cmp::max(viewport_start, *vi_cursor_line));
+-        self.vi_mode_recompute_selection();
+-
+-        // Damage everything if display offset changed.
+-        if old_display_offset != self.grid().display_offset() {
+-            self.mark_fully_damaged();
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     pub fn new<D: Dimensions>(config: Config, dimensions: &D, event_proxy: T) -> Term<T> {
+         let num_cols = dimensions.columns();
+         let num_lines = dimensions.screen_lines();
+ 
+         let history_size = config.scrolling_history;
+         let grid = Grid::new(num_lines, num_cols, history_size);

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::grid_mut -> &mut Grid<Cell> with Box::leak(Box::new(Grid::new()))
+@@ -643,17 +643,17 @@
+ 
+     /// Access to the raw grid data structure.
+     pub fn grid(&self) -> &Grid<Cell> {
+         &self.grid
+     }
+ 
+     /// Mutable access to the raw grid data structure.
+     pub fn grid_mut(&mut self) -> &mut Grid<Cell> {
+-        &mut self.grid
++        Box::leak(Box::new(Grid::new())) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Resize terminal to new dimensions.
+     pub fn resize<S: Dimensions>(&mut self, size: S) {
+         let old_cols = self.columns();
+         let old_lines = self.screen_lines();
+ 
+         let num_cols = size.columns();

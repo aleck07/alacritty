@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace - with + in Term<T>::line_to_string
+@@ -621,17 +621,17 @@
+         }
+ 
+         // If wide char is not part of the selection, but leading spacer is, include it.
+         if line_length == self.columns()
+             && line_length.0 >= 2
+             && grid_line[line_length - 1].flags.contains(Flags::LEADING_WIDE_CHAR_SPACER)
+             && include_wrapped_wide
+         {
+-            text.push(self.grid[line - 1i32][Column(0)].c);
++            text.push(self.grid[line + /* ~ changed by cargo-mutants ~ */ 1i32][Column(0)].c);
+         }
+ 
+         text
+     }
+ 
+     /// Terminal content required for rendering.
+     #[inline]
+     pub fn renderable_content(&self) -> RenderableContent<'_>

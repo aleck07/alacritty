@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Dimensions::bottommost_line -> Line with Default::default()
+@@ -503,17 +503,17 @@
+     #[inline]
+     fn topmost_line(&self) -> Line {
+         Line(-(self.history_size() as i32))
+     }
+ 
+     /// Line farthest down in the grid history.
+     #[inline]
+     fn bottommost_line(&self) -> Line {
+-        Line(self.screen_lines() as i32 - 1)
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Number of invisible lines part of the scrollback history.
+     #[inline]
+     fn history_size(&self) -> usize {
+         self.total_lines().saturating_sub(self.screen_lines())
+     }
+ }

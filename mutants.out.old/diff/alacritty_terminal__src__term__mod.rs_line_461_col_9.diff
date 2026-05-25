@@ -1,0 +1,45 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::damage -> TermDamage<'_> with Default::default()
+@@ -453,41 +453,17 @@
+     ///
+     /// After reading damage [`reset_damage`] should be called.
+     ///
+     /// [`reset_damage`]: Self::reset_damage
+     #[must_use]
+     pub fn damage(&mut self) -> TermDamage<'_> {
+         // Ensure the entire terminal is damaged after entering insert mode.
+         // Leaving is handled in the ansi handler.
+-        if self.mode.contains(TermMode::INSERT) {
+-            self.mark_fully_damaged();
+-        }
+-
+-        let previous_cursor = mem::replace(&mut self.damage.last_cursor, self.grid.cursor.point);
+-
+-        if self.damage.full {
+-            return TermDamage::Full;
+-        }
+-
+-        // Add information about old cursor position and new one if they are not the same, so we
+-        // cover everything that was produced by `Term::input`.
+-        if self.damage.last_cursor != previous_cursor {
+-            // Cursor coordinates are always inside viewport even if you have `display_offset`.
+-            let point = Point::new(previous_cursor.line.0 as usize, previous_cursor.column);
+-            self.damage.damage_point(point);
+-        }
+-
+-        // Always damage current cursor.
+-        self.damage_cursor();
+-
+-        // NOTE: damage which changes all the content when the display offset is non-zero (e.g.
+-        // scrolling) is handled via full damage.
+-        let display_offset = self.grid().display_offset();
+-        TermDamage::Partial(TermDamageIterator::new(&self.damage.lines, display_offset))
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Resets the terminal damage information.
+     pub fn reset_damage(&mut self) {
+         self.damage.reset(self.columns());
+     }
+ 
+     #[inline]

@@ -1,0 +1,22 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace TermDamageState::reset with ()
+@@ -255,18 +255,17 @@
+     /// Expand `line`'s damage to span at least `left` to `right` column.
+     #[inline]
+     fn damage_line(&mut self, line: usize, left: usize, right: usize) {
+         self.lines[line].expand(left, right);
+     }
+ 
+     /// Reset information about terminal damage.
+     fn reset(&mut self, num_cols: usize) {
+-        self.full = false;
+-        self.lines.iter_mut().for_each(|line| line.reset(num_cols));
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ pub struct Term<T> {
+     /// Terminal focus controlling the cursor shape.
+     pub is_focused: bool,
+ 
+     /// Cursor for keyboard selection.

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace += with *= in Term<T>::wrapline
+@@ -966,17 +966,17 @@
+         trace!("Wrapping input");
+ 
+         self.grid.cursor_cell().flags.insert(Flags::WRAPLINE);
+ 
+         if self.grid.cursor.point.line + 1 >= self.scroll_region.end {
+             self.linefeed();
+         } else {
+             self.damage_cursor();
+-            self.grid.cursor.point.line += 1;
++            self.grid.cursor.point.line *= /* ~ changed by cargo-mutants ~ */ 1;
+         }
+ 
+         self.grid.cursor.point.column = Column(0);
+         self.grid.cursor.input_needs_wrap = false;
+         self.damage_cursor();
+     }
+ 
+     /// Write `c` to the cell at the cursor position.

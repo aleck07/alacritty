@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl IndexMut<CharsetIndex> for Charsets>::index_mut -> &mut StandardCharset with Box::leak(Box::new(Default::default()))
+@@ -60,17 +60,17 @@
+ 
+     fn index(&self, index: CharsetIndex) -> &StandardCharset {
+         &self.0[index as usize]
+     }
+ }
+ 
+ impl IndexMut<CharsetIndex> for Charsets {
+     fn index_mut(&mut self, index: CharsetIndex) -> &mut StandardCharset {
+-        &mut self.0[index as usize]
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ #[derive(Debug, Copy, Clone)]
+ pub enum Scroll {
+     Delta(i32),
+     PageUp,
+     PageDown,

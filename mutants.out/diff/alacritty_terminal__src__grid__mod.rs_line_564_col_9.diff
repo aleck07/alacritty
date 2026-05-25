@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl Deref for Indexed<T>>::deref -> &T with Box::leak(Box::new(Default::default()))
+@@ -556,17 +556,17 @@
+     pub cell: T,
+ }
+ 
+ impl<T> Deref for Indexed<T> {
+     type Target = T;
+ 
+     #[inline]
+     fn deref(&self) -> &T {
+-        &self.cell
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// Grid cell iterator.
+ pub struct GridIterator<'a, T> {
+     /// Immutable grid reference.
+     grid: &'a Grid<T>,
+ 

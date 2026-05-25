@@ -1,0 +1,22 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::cursor_cell -> &mut T with Box::leak(Box::new(Default::default()))
+@@ -430,18 +430,17 @@
+ 
+     #[inline]
+     pub fn display_offset(&self) -> usize {
+         self.display_offset
+     }
+ 
+     #[inline]
+     pub fn cursor_cell(&mut self) -> &mut T {
+-        let point = self.cursor.point;
+-        &mut self[point.line][point.column]
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl<T: PartialEq> PartialEq for Grid<T> {
+     fn eq(&self, other: &Self) -> bool {
+         // Compare struct fields and check result of grid comparison.
+         self.raw.eq(&other.raw)
+             && self.columns.eq(&other.columns)

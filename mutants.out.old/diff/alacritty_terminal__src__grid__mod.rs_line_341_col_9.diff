@@ -1,0 +1,31 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::reset with ()
+@@ -333,27 +333,17 @@
+     }
+ 
+     /// Completely reset the grid state.
+     pub fn reset<D>(&mut self)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {
+-        self.clear_history();
+-
+-        self.saved_cursor = Cursor::default();
+-        self.cursor = Cursor::default();
+-        self.display_offset = 0;
+-
+-        // Reset all visible lines.
+-        let range = self.topmost_line().0..(self.screen_lines() as i32);
+-        for line in range.map(Line::from) {
+-            self.raw[line].reset(&self.cursor.template);
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl<T> Grid<T> {
+     /// Reset a visible region within the grid.
+     pub fn reset_region<D, R: RangeBounds<Line>>(&mut self, bounds: R)
+     where
+         T: ResetDiscriminant<D> + GridCell + Default,

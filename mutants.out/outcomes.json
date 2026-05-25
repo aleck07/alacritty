@@ -1,0 +1,4410 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 6.317635622,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.004913677,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:369:44: replace + with * in Grid<T>::reset_region",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::reset_region",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 356,
+                "column": 5
+              },
+              "end": {
+                "line": 380,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 369,
+              "column": 44
+            },
+            "end": {
+              "line": 369,
+              "column": 45
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_369_col_44.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_369_col_44.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251088511,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:385:9: replace Grid<T>::clear_history with ()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::clear_history",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 382,
+                "column": 5
+              },
+              "end": {
+                "line": 389,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 385,
+              "column": 9
+            },
+            "end": {
+              "line": 388,
+              "column": 33
+            }
+          },
+          "replacement": "()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_385_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_385_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902765702,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002887589,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:398:9: replace Grid<T>::initialize_all with ()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::initialize_all",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 391,
+                "column": 5
+              },
+              "end": {
+                "line": 402,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 398,
+              "column": 9
+            },
+            "end": {
+              "line": 401,
+              "column": 88
+            }
+          },
+          "replacement": "()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_398_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_398_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902746581,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.5540858549999998,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:401:51: replace - with + in Grid<T>::initialize_all",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::initialize_all",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 391,
+                "column": 5
+              },
+              "end": {
+                "line": 402,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 401,
+              "column": 51
+            },
+            "end": {
+              "line": 401,
+              "column": 52
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_401_col_51.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_401_col_51.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.852507719,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.554040232,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:401:51: replace - with / in Grid<T>::initialize_all",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::initialize_all",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 391,
+                "column": 5
+              },
+              "end": {
+                "line": 402,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 401,
+              "column": 51
+            },
+            "end": {
+              "line": 401,
+              "column": 52
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_401_col_51_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_401_col_51_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752077382,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.553839019,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:407:9: replace Grid<T>::truncate with ()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::truncate",
+            "return_type": "",
+            "span": {
+              "start": {
+                "line": 404,
+                "column": 5
+              },
+              "end": {
+                "line": 408,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 407,
+              "column": 9
+            },
+            "end": {
+              "line": 407,
+              "column": 29
+            }
+          },
+          "replacement": "()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_407_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_407_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802555499,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.003033,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::iter_from",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 410,
+                "column": 5
+              },
+              "end": {
+                "line": 415,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 413,
+              "column": 9
+            },
+            "end": {
+              "line": 414,
+              "column": 48
+            }
+          },
+          "replacement": "GridIterator::new()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_413_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_413_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301474156,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::iter_from",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 410,
+                "column": 5
+              },
+              "end": {
+                "line": 415,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 413,
+              "column": 9
+            },
+            "end": {
+              "line": 414,
+              "column": 48
+            }
+          },
+          "replacement": "GridIterator::from_iter([Default::default()])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_413_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_413_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301324573,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new(Default::default())",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::iter_from",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 410,
+                "column": 5
+              },
+              "end": {
+                "line": 415,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 413,
+              "column": 9
+            },
+            "end": {
+              "line": 414,
+              "column": 48
+            }
+          },
+          "replacement": "GridIterator::new(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_413_col_9_002.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_413_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301260073,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from(Default::default())",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::iter_from",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 410,
+                "column": 5
+              },
+              "end": {
+                "line": 415,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 413,
+              "column": 9
+            },
+            "end": {
+              "line": 414,
+              "column": 48
+            }
+          },
+          "replacement": "GridIterator::from(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_413_col_9_003.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_413_col_9_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301444155,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 423,
+              "column": 9
+            },
+            "end": {
+              "line": 428,
+              "column": 55
+            }
+          },
+          "replacement": "GridIterator::new()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_423_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_423_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301260746,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 423,
+              "column": 9
+            },
+            "end": {
+              "line": 428,
+              "column": 55
+            }
+          },
+          "replacement": "GridIterator::from_iter([Default::default()])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_423_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_423_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301490534,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new(Default::default())",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 423,
+              "column": 9
+            },
+            "end": {
+              "line": 428,
+              "column": 55
+            }
+          },
+          "replacement": "GridIterator::new(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_423_col_9_002.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_423_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301183741,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from(Default::default())",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 423,
+              "column": 9
+            },
+            "end": {
+              "line": 428,
+              "column": 55
+            }
+          },
+          "replacement": "GridIterator::from(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_423_col_9_003.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_423_col_9_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251076391,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:424:69: replace - with + in Grid<T>::display_iter",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 424,
+              "column": 69
+            },
+            "end": {
+              "line": 424,
+              "column": 70
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_424_col_69.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_424_col_69.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802383753,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.05458985,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:424:69: replace - with / in Grid<T>::display_iter",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 424,
+              "column": 69
+            },
+            "end": {
+              "line": 424,
+              "column": 70
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_424_col_69_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_424_col_69_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802356533,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.005144799,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:424:37: delete - in Grid<T>::display_iter",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 424,
+              "column": 37
+            },
+            "end": {
+              "line": 424,
+              "column": 38
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_424_col_37.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_424_col_37.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.8021517,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.055247455,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:425:39: replace + with - in Grid<T>::display_iter",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 425,
+              "column": 39
+            },
+            "end": {
+              "line": 425,
+              "column": 40
+            }
+          },
+          "replacement": "-",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_425_col_39.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_425_col_39.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752351944,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.056646331,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:425:39: replace + with * in Grid<T>::display_iter",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_iter",
+            "return_type": "-> GridIterator<'_, T>",
+            "span": {
+              "start": {
+                "line": 417,
+                "column": 5
+              },
+              "end": {
+                "line": 429,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 425,
+              "column": 39
+            },
+            "end": {
+              "line": 425,
+              "column": 40
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_425_col_39_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_425_col_39_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251342019,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:433:9: replace Grid<T>::display_offset -> usize with 0",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_offset",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 431,
+                "column": 5
+              },
+              "end": {
+                "line": 434,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 433,
+              "column": 9
+            },
+            "end": {
+              "line": 433,
+              "column": 28
+            }
+          },
+          "replacement": "0",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_433_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_433_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802552227,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.00291914,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:433:9: replace Grid<T>::display_offset -> usize with 1",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::display_offset",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 431,
+                "column": 5
+              },
+              "end": {
+                "line": 434,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 433,
+              "column": 9
+            },
+            "end": {
+              "line": 433,
+              "column": 28
+            }
+          },
+          "replacement": "1",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_433_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_433_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802434244,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.052979948,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:438:9: replace Grid<T>::cursor_cell -> &mut T with Box::leak(Box::new(Default::default()))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Grid<T>::cursor_cell",
+            "return_type": "-> &mut T",
+            "span": {
+              "start": {
+                "line": 436,
+                "column": 5
+              },
+              "end": {
+                "line": 440,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 438,
+              "column": 9
+            },
+            "end": {
+              "line": 439,
+              "column": 44
+            }
+          },
+          "replacement": "Box::leak(Box::new(Default::default()))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_438_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_438_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301212525,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:446:9: replace <impl PartialEq for Grid<T>>::eq -> bool with true",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl PartialEq for Grid<T>>::eq",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 444,
+                "column": 5
+              },
+              "end": {
+                "line": 450,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 446,
+              "column": 9
+            },
+            "end": {
+              "line": 449,
+              "column": 61
+            }
+          },
+          "replacement": "true",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_446_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_446_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.952740742,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.05872382,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:446:9: replace <impl PartialEq for Grid<T>>::eq -> bool with false",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl PartialEq for Grid<T>>::eq",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 444,
+                "column": 5
+              },
+              "end": {
+                "line": 450,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 446,
+              "column": 9
+            },
+            "end": {
+              "line": 449,
+              "column": 61
+            }
+          },
+          "replacement": "false",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_446_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_446_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802243651,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002687607,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:449:13: replace && with || in <impl PartialEq for Grid<T>>::eq",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl PartialEq for Grid<T>>::eq",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 444,
+                "column": 5
+              },
+              "end": {
+                "line": 450,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 449,
+              "column": 13
+            },
+            "end": {
+              "line": 449,
+              "column": 15
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_449_col_13.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_449_col_13.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.002768619,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.055106148,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:448:13: replace && with || in <impl PartialEq for Grid<T>>::eq",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl PartialEq for Grid<T>>::eq",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 444,
+                "column": 5
+              },
+              "end": {
+                "line": 450,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 448,
+              "column": 13
+            },
+            "end": {
+              "line": 448,
+              "column": 15
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_448_col_13.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_448_col_13.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802349183,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.055092201,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:447:13: replace && with || in <impl PartialEq for Grid<T>>::eq",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl PartialEq for Grid<T>>::eq",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 444,
+                "column": 5
+              },
+              "end": {
+                "line": 450,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 447,
+              "column": 13
+            },
+            "end": {
+              "line": 447,
+              "column": 15
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "MissedMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_447_col_13.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_447_col_13.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802315987,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.004717124,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new()))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Index<Line> for Grid<T>>::index",
+            "return_type": "-> &Row<T>",
+            "span": {
+              "start": {
+                "line": 456,
+                "column": 5
+              },
+              "end": {
+                "line": 459,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 458,
+              "column": 9
+            },
+            "end": {
+              "line": 458,
+              "column": 25
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::new()))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_458_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_458_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251146178,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Index<Line> for Grid<T>>::index",
+            "return_type": "-> &Row<T>",
+            "span": {
+              "start": {
+                "line": 456,
+                "column": 5
+              },
+              "end": {
+                "line": 459,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 458,
+              "column": 9
+            },
+            "end": {
+              "line": 458,
+              "column": 25
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::from_iter([Default::default()])))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_458_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_458_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251084458,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new(Default::default())))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Index<Line> for Grid<T>>::index",
+            "return_type": "-> &Row<T>",
+            "span": {
+              "start": {
+                "line": 456,
+                "column": 5
+              },
+              "end": {
+                "line": 459,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 458,
+              "column": 9
+            },
+            "end": {
+              "line": 458,
+              "column": 25
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::new(Default::default())))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_458_col_9_002.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_458_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251277221,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from(Default::default())))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Index<Line> for Grid<T>>::index",
+            "return_type": "-> &Row<T>",
+            "span": {
+              "start": {
+                "line": 456,
+                "column": 5
+              },
+              "end": {
+                "line": 459,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 458,
+              "column": 9
+            },
+            "end": {
+              "line": 458,
+              "column": 25
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::from(Default::default())))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_458_col_9_003.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_458_col_9_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251117287,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new()))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+            "return_type": "-> &mut Row<T>",
+            "span": {
+              "start": {
+                "line": 463,
+                "column": 5
+              },
+              "end": {
+                "line": 466,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 465,
+              "column": 9
+            },
+            "end": {
+              "line": 465,
+              "column": 29
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::new()))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_465_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_465_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251078858,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+            "return_type": "-> &mut Row<T>",
+            "span": {
+              "start": {
+                "line": 463,
+                "column": 5
+              },
+              "end": {
+                "line": 466,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 465,
+              "column": 9
+            },
+            "end": {
+              "line": 465,
+              "column": 29
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::from_iter([Default::default()])))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_465_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_465_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251292421,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new(Default::default())))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+            "return_type": "-> &mut Row<T>",
+            "span": {
+              "start": {
+                "line": 463,
+                "column": 5
+              },
+              "end": {
+                "line": 466,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 465,
+              "column": 9
+            },
+            "end": {
+              "line": 465,
+              "column": 29
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::new(Default::default())))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_465_col_9_002.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_465_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251178211,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from(Default::default())))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+            "return_type": "-> &mut Row<T>",
+            "span": {
+              "start": {
+                "line": 463,
+                "column": 5
+              },
+              "end": {
+                "line": 466,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 465,
+              "column": 9
+            },
+            "end": {
+              "line": 465,
+              "column": 29
+            }
+          },
+          "replacement": "Box::leak(Box::new(Row::from(Default::default())))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_465_col_9_003.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_465_col_9_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251173559,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:474:9: replace <impl Index<Point> for Grid<T>>::index -> &T with Box::leak(Box::new(Default::default()))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Index<Point> for Grid<T>>::index",
+            "return_type": "-> &T",
+            "span": {
+              "start": {
+                "line": 472,
+                "column": 5
+              },
+              "end": {
+                "line": 475,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 474,
+              "column": 9
+            },
+            "end": {
+              "line": 474,
+              "column": 40
+            }
+          },
+          "replacement": "Box::leak(Box::new(Default::default()))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_474_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_474_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251402033,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:481:9: replace <impl IndexMut<Point> for Grid<T>>::index_mut -> &mut T with Box::leak(Box::new(Default::default()))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl IndexMut<Point> for Grid<T>>::index_mut",
+            "return_type": "-> &mut T",
+            "span": {
+              "start": {
+                "line": 479,
+                "column": 5
+              },
+              "end": {
+                "line": 482,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 481,
+              "column": 9
+            },
+            "end": {
+              "line": 481,
+              "column": 44
+            }
+          },
+          "replacement": "Box::leak(Box::new(Default::default()))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_481_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_481_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251122188,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:499:9: replace Dimensions::last_column -> Column with Default::default()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::last_column",
+            "return_type": "-> Column",
+            "span": {
+              "start": {
+                "line": 496,
+                "column": 5
+              },
+              "end": {
+                "line": 500,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 499,
+              "column": 9
+            },
+            "end": {
+              "line": 499,
+              "column": 35
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_499_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_499_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902569939,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.05006324,
+          "process_status": "Timeout",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:499:31: replace - with + in Dimensions::last_column",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::last_column",
+            "return_type": "-> Column",
+            "span": {
+              "start": {
+                "line": 496,
+                "column": 5
+              },
+              "end": {
+                "line": 500,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 499,
+              "column": 31
+            },
+            "end": {
+              "line": 499,
+              "column": 32
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_499_col_31.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_499_col_31.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902571134,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.003092851,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:499:31: replace - with / in Dimensions::last_column",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::last_column",
+            "return_type": "-> Column",
+            "span": {
+              "start": {
+                "line": 496,
+                "column": 5
+              },
+              "end": {
+                "line": 500,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 499,
+              "column": 31
+            },
+            "end": {
+              "line": 499,
+              "column": 32
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_499_col_31_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_499_col_31_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802256242,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002942075,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:505:9: replace Dimensions::topmost_line -> Line with Default::default()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::topmost_line",
+            "return_type": "-> Line",
+            "span": {
+              "start": {
+                "line": 502,
+                "column": 5
+              },
+              "end": {
+                "line": 506,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 505,
+              "column": 9
+            },
+            "end": {
+              "line": 505,
+              "column": 44
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_505_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_505_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902662044,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.003458453,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:505:14: delete - in Dimensions::topmost_line",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::topmost_line",
+            "return_type": "-> Line",
+            "span": {
+              "start": {
+                "line": 502,
+                "column": 5
+              },
+              "end": {
+                "line": 506,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 505,
+              "column": 14
+            },
+            "end": {
+              "line": 505,
+              "column": 15
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_505_col_14.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_505_col_14.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902488248,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002807196,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:511:9: replace Dimensions::bottommost_line -> Line with Default::default()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::bottommost_line",
+            "return_type": "-> Line",
+            "span": {
+              "start": {
+                "line": 508,
+                "column": 5
+              },
+              "end": {
+                "line": 512,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 511,
+              "column": 9
+            },
+            "end": {
+              "line": 511,
+              "column": 45
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_511_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_511_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902679616,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.046083659,
+          "process_status": "Timeout",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:511:41: replace - with + in Dimensions::bottommost_line",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::bottommost_line",
+            "return_type": "-> Line",
+            "span": {
+              "start": {
+                "line": 508,
+                "column": 5
+              },
+              "end": {
+                "line": 512,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 511,
+              "column": 41
+            },
+            "end": {
+              "line": 511,
+              "column": 42
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_511_col_41.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_511_col_41.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.852402262,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002940889,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:511:41: replace - with / in Dimensions::bottommost_line",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::bottommost_line",
+            "return_type": "-> Line",
+            "span": {
+              "start": {
+                "line": 508,
+                "column": 5
+              },
+              "end": {
+                "line": 512,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 511,
+              "column": 41
+            },
+            "end": {
+              "line": 511,
+              "column": 42
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_511_col_41_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_511_col_41_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.852436862,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002788846,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:517:9: replace Dimensions::history_size -> usize with 0",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::history_size",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 514,
+                "column": 5
+              },
+              "end": {
+                "line": 518,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 517,
+              "column": 9
+            },
+            "end": {
+              "line": 517,
+              "column": 63
+            }
+          },
+          "replacement": "0",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_517_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_517_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902763228,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002706446,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:517:9: replace Dimensions::history_size -> usize with 1",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "Dimensions::history_size",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 514,
+                "column": 5
+              },
+              "end": {
+                "line": 518,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 517,
+              "column": 9
+            },
+            "end": {
+              "line": 517,
+              "column": 63
+            }
+          },
+          "replacement": "1",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_517_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_517_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802488144,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002512549,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:524:9: replace <impl Dimensions for Grid<G>>::total_lines -> usize with 0",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Dimensions for Grid<G>>::total_lines",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 522,
+                "column": 5
+              },
+              "end": {
+                "line": 525,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 524,
+              "column": 9
+            },
+            "end": {
+              "line": 524,
+              "column": 23
+            }
+          },
+          "replacement": "0",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_524_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_524_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.902855231,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002818376,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:524:9: replace <impl Dimensions for Grid<G>>::total_lines -> usize with 1",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Dimensions for Grid<G>>::total_lines",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 522,
+                "column": 5
+              },
+              "end": {
+                "line": 525,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 524,
+              "column": 9
+            },
+            "end": {
+              "line": 524,
+              "column": 23
+            }
+          },
+          "replacement": "1",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_524_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_524_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802322981,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002862522,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:529:9: replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 0",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Dimensions for Grid<G>>::screen_lines",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 527,
+                "column": 5
+              },
+              "end": {
+                "line": 530,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 529,
+              "column": 9
+            },
+            "end": {
+              "line": 529,
+              "column": 19
+            }
+          },
+          "replacement": "0",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_529_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_529_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.852721017,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.100864779,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:529:9: replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 1",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Dimensions for Grid<G>>::screen_lines",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 527,
+                "column": 5
+              },
+              "end": {
+                "line": 530,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 529,
+              "column": 9
+            },
+            "end": {
+              "line": 529,
+              "column": 19
+            }
+          },
+          "replacement": "1",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_529_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_529_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752167412,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002705068,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:534:9: replace <impl Dimensions for Grid<G>>::columns -> usize with 0",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Dimensions for Grid<G>>::columns",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 532,
+                "column": 5
+              },
+              "end": {
+                "line": 535,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 534,
+              "column": 9
+            },
+            "end": {
+              "line": 534,
+              "column": 21
+            }
+          },
+          "replacement": "0",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_534_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_534_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752339064,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.100778939,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:534:9: replace <impl Dimensions for Grid<G>>::columns -> usize with 1",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Dimensions for Grid<G>>::columns",
+            "return_type": "-> usize",
+            "span": {
+              "start": {
+                "line": 532,
+                "column": 5
+              },
+              "end": {
+                "line": 535,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 534,
+              "column": 9
+            },
+            "end": {
+              "line": 534,
+              "column": 21
+            }
+          },
+          "replacement": "1",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_534_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_534_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752174303,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.052057502,
+          "process_status": "Timeout",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:564:9: replace <impl Deref for Indexed<T>>::deref -> &T with Box::leak(Box::new(Default::default()))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Deref for Indexed<T>>::deref",
+            "return_type": "-> &T",
+            "span": {
+              "start": {
+                "line": 562,
+                "column": 5
+              },
+              "end": {
+                "line": 565,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 564,
+              "column": 9
+            },
+            "end": {
+              "line": 564,
+              "column": 19
+            }
+          },
+          "replacement": "Box::leak(Box::new(Default::default()))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_564_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_564_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301253388,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:583:9: replace GridIterator<'a, T>::point -> Point with Default::default()",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "GridIterator<'a, T>::point",
+            "return_type": "-> Point",
+            "span": {
+              "start": {
+                "line": 581,
+                "column": 5
+              },
+              "end": {
+                "line": 584,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 583,
+              "column": 9
+            },
+            "end": {
+              "line": 583,
+              "column": 19
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_583_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_583_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802270511,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.046530313,
+          "process_status": "Timeout",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:588:9: replace GridIterator<'a, T>::cell -> &'a T with Box::leak(Box::new(Default::default()))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "GridIterator<'a, T>::cell",
+            "return_type": "-> &'a T",
+            "span": {
+              "start": {
+                "line": 586,
+                "column": 5
+              },
+              "end": {
+                "line": 589,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 588,
+              "column": 9
+            },
+            "end": {
+              "line": 588,
+              "column": 31
+            }
+          },
+          "replacement": "Box::leak(Box::new(Default::default()))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_588_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_588_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251224947,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:597:9: replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with None",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 597,
+              "column": 9
+            },
+            "end": {
+              "line": 609,
+              "column": 74
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_597_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_597_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802283342,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.045454637,
+          "process_status": "Timeout",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:597:9: replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with Some(Default::default())",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 597,
+              "column": 9
+            },
+            "end": {
+              "line": 609,
+              "column": 74
+            }
+          },
+          "replacement": "Some(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_597_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_597_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301250359,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:597:23: replace >= with < in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 597,
+              "column": 23
+            },
+            "end": {
+              "line": 597,
+              "column": 25
+            }
+          },
+          "replacement": "<",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Timeout",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_597_col_23.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_597_col_23.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.852467121,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.046849244,
+          "process_status": "Timeout",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:602:37: replace match guard column >= self.grid.last_column() with true in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 602,
+              "column": 37
+            },
+            "end": {
+              "line": 602,
+              "column": 70
+            }
+          },
+          "replacement": "true",
+          "genre": "MatchArmGuard"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_602_col_37.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_602_col_37.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802457744,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.100877863,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:602:37: replace match guard column >= self.grid.last_column() with false in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 602,
+              "column": 37
+            },
+            "end": {
+              "line": 602,
+              "column": 70
+            }
+          },
+          "replacement": "false",
+          "genre": "MatchArmGuard"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_602_col_37_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_602_col_37_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802319261,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002771174,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:602:44: replace >= with < in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 602,
+              "column": 44
+            },
+            "end": {
+              "line": 602,
+              "column": 46
+            }
+          },
+          "replacement": "<",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_602_col_44.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_602_col_44.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802352372,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.100952993,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:604:33: replace += with -= in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 604,
+              "column": 33
+            },
+            "end": {
+              "line": 604,
+              "column": 35
+            }
+          },
+          "replacement": "-=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_604_col_33.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_604_col_33.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802350742,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.052828987,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:604:33: replace += with *= in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 604,
+              "column": 33
+            },
+            "end": {
+              "line": 604,
+              "column": 35
+            }
+          },
+          "replacement": "*=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_604_col_33_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_604_col_33_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.301284457,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:606:36: replace += with -= in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 606,
+              "column": 36
+            },
+            "end": {
+              "line": 606,
+              "column": 38
+            }
+          },
+          "replacement": "-=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_606_col_36.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_606_col_36.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802257554,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 0.100936794,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:606:36: replace += with *= in <impl Iterator for GridIterator<'a, T>>::next",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+            "return_type": "-> Option<Self::Item>",
+            "span": {
+              "start": {
+                "line": 595,
+                "column": 5
+              },
+              "end": {
+                "line": 610,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 606,
+              "column": 36
+            },
+            "end": {
+              "line": 606,
+              "column": 38
+            }
+          },
+          "replacement": "*=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_606_col_36_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_606_col_36_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.251183457,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, None)",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+            "return_type": "-> (usize, Option<usize>)",
+            "span": {
+              "start": {
+                "line": 612,
+                "column": 5
+              },
+              "end": {
+                "line": 628,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 613,
+              "column": 9
+            },
+            "end": {
+              "line": 627,
+              "column": 27
+            }
+          },
+          "replacement": "(0, None)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_613_col_9.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_613_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802351675,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.003161776,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(0))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+            "return_type": "-> (usize, Option<usize>)",
+            "span": {
+              "start": {
+                "line": 612,
+                "column": 5
+              },
+              "end": {
+                "line": 628,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 613,
+              "column": 9
+            },
+            "end": {
+              "line": 627,
+              "column": 27
+            }
+          },
+          "replacement": "(0, Some(0))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_613_col_9_001.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_613_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802295983,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002844799,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(1))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+            "return_type": "-> (usize, Option<usize>)",
+            "span": {
+              "start": {
+                "line": 612,
+                "column": 5
+              },
+              "end": {
+                "line": 628,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 613,
+              "column": 9
+            },
+            "end": {
+              "line": 627,
+              "column": 27
+            }
+          },
+          "replacement": "(0, Some(1))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_613_col_9_002.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_613_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.802338225,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.052995142,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, None)",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+            "return_type": "-> (usize, Option<usize>)",
+            "span": {
+              "start": {
+                "line": 612,
+                "column": 5
+              },
+              "end": {
+                "line": 628,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 613,
+              "column": 9
+            },
+            "end": {
+              "line": 627,
+              "column": 27
+            }
+          },
+          "replacement": "(1, None)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_613_col_9_003.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_613_col_9_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752337597,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.002906089,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(0))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+            "return_type": "-> (usize, Option<usize>)",
+            "span": {
+              "start": {
+                "line": 612,
+                "column": 5
+              },
+              "end": {
+                "line": 628,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 613,
+              "column": 9
+            },
+            "end": {
+              "line": 627,
+              "column": 27
+            }
+          },
+          "replacement": "(1, Some(0))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_613_col_9_004.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_613_col_9_004.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752125884,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.00286378,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(1))",
+          "package": "alacritty_terminal",
+          "file": "alacritty_terminal/src/grid/mod.rs",
+          "function": {
+            "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+            "return_type": "-> (usize, Option<usize>)",
+            "span": {
+              "start": {
+                "line": 612,
+                "column": 5
+              },
+              "end": {
+                "line": 628,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 613,
+              "column": 9
+            },
+            "end": {
+              "line": 627,
+              "column": 27
+            }
+          },
+          "replacement": "(1, Some(1))",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/alacritty_terminal__src__grid__mod.rs_line_613_col_9_005.log",
+      "diff_path": "diff/alacritty_terminal__src__grid__mod.rs_line_613_col_9_005.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.752245214,
+          "process_status": "Success",
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.00280882,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/usr/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=alacritty_terminal@0.26.1-dev"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 72,
+  "missed": 8,
+  "caught": 32,
+  "timeout": 6,
+  "unviable": 26,
+  "success": 0,
+  "start_time": "2026-05-25T04:23:49.471305356Z",
+  "end_time": "2026-05-25T04:27:29.015421671Z",
+  "cargo_mutants_version": "27.0.0"
+}

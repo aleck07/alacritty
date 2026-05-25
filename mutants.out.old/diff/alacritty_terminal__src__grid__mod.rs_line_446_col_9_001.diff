@@ -1,0 +1,24 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl PartialEq for Grid<T>>::eq -> bool with false
+@@ -438,20 +438,17 @@
+         let point = self.cursor.point;
+         &mut self[point.line][point.column]
+     }
+ }
+ 
+ impl<T: PartialEq> PartialEq for Grid<T> {
+     fn eq(&self, other: &Self) -> bool {
+         // Compare struct fields and check result of grid comparison.
+-        self.raw.eq(&other.raw)
+-            && self.columns.eq(&other.columns)
+-            && self.lines.eq(&other.lines)
+-            && self.display_offset.eq(&other.display_offset)
++        false /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl<T> Index<Line> for Grid<T> {
+     type Output = Row<T>;
+ 
+     #[inline]
+     fn index(&self, index: Line) -> &Row<T> {

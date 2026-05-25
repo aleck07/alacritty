@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <= with > in Grid<T>::scroll_down
+@@ -189,17 +189,17 @@
+ 
+     #[inline]
+     pub fn scroll_down<D>(&mut self, region: &Range<Line>, positions: usize)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {
+         // When rotating the entire region, just reset everything.
+-        if region.end - region.start <= positions {
++        if region.end - region.start > /* ~ changed by cargo-mutants ~ */ positions {
+             for i in (region.start.0..region.end.0).map(Line::from) {
+                 self.raw[i].reset(&self.cursor.template);
+             }
+ 
+             return;
+         }
+ 
+         // Which implementation we can use depends on the existence of a scrollback history.

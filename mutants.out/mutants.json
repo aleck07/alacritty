@@ -1,0 +1,2306 @@
+[
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace + with * in Grid<T>::reset_region\n@@ -361,17 +361,17 @@\n     {\n         let start = match bounds.start_bound() {\n             Bound::Included(line) => *line,\n             Bound::Excluded(line) => *line + 1,\n             Bound::Unbounded => Line(0),\n         };\n \n         let end = match bounds.end_bound() {\n-            Bound::Included(line) => *line + 1,\n+            Bound::Included(line) => *line * /* ~ changed by cargo-mutants ~ */ 1,\n             Bound::Excluded(line) => *line,\n             Bound::Unbounded => Line(self.screen_lines() as i32),\n         };\n \n         debug_assert!(start < self.screen_lines() as i32);\n         debug_assert!(end <= self.screen_lines() as i32);\n \n         for line in (start.0..end.0).map(Line::from) {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::reset_region",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 380
+        },
+        "start": {
+          "column": 5,
+          "line": 356
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:369:44: replace + with * in Grid<T>::reset_region",
+    "package": "alacritty_terminal",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 369
+      },
+      "start": {
+        "column": 44,
+        "line": 369
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::clear_history with ()\n@@ -377,20 +377,17 @@\n         for line in (start.0..end.0).map(Line::from) {\n             self.raw[line].reset(&self.cursor.template);\n         }\n     }\n \n     #[inline]\n     pub fn clear_history(&mut self) {\n         // Explicitly purge all lines from history.\n-        self.raw.shrink_lines(self.history_size());\n-\n-        // Reset display offset.\n-        self.display_offset = 0;\n+        () /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// This is used only for initializing after loading ref-tests.\n     #[inline]\n     pub fn initialize_all(&mut self)\n     where\n         T: GridCell + Default,\n     {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::clear_history",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 389
+        },
+        "start": {
+          "column": 5,
+          "line": 382
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:385:9: replace Grid<T>::clear_history with ()",
+    "package": "alacritty_terminal",
+    "replacement": "()",
+    "span": {
+      "end": {
+        "column": 33,
+        "line": 388
+      },
+      "start": {
+        "column": 9,
+        "line": 385
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::initialize_all with ()\n@@ -390,20 +390,17 @@\n \n     /// This is used only for initializing after loading ref-tests.\n     #[inline]\n     pub fn initialize_all(&mut self)\n     where\n         T: GridCell + Default,\n     {\n         // Remove all cached lines to clear them of any content.\n-        self.truncate();\n-\n-        // Initialize everything with empty new lines.\n-        self.raw.initialize(self.max_scroll_limit - self.history_size(), self.columns);\n+        () /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// This is used only for truncating before saving ref-tests.\n     #[inline]\n     pub fn truncate(&mut self) {\n         self.raw.truncate();\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::initialize_all",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 402
+        },
+        "start": {
+          "column": 5,
+          "line": 391
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:398:9: replace Grid<T>::initialize_all with ()",
+    "package": "alacritty_terminal",
+    "replacement": "()",
+    "span": {
+      "end": {
+        "column": 88,
+        "line": 401
+      },
+      "start": {
+        "column": 9,
+        "line": 398
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with + in Grid<T>::initialize_all\n@@ -393,17 +393,17 @@\n     pub fn initialize_all(&mut self)\n     where\n         T: GridCell + Default,\n     {\n         // Remove all cached lines to clear them of any content.\n         self.truncate();\n \n         // Initialize everything with empty new lines.\n-        self.raw.initialize(self.max_scroll_limit - self.history_size(), self.columns);\n+        self.raw.initialize(self.max_scroll_limit + /* ~ changed by cargo-mutants ~ */ self.history_size(), self.columns);\n     }\n \n     /// This is used only for truncating before saving ref-tests.\n     #[inline]\n     pub fn truncate(&mut self) {\n         self.raw.truncate();\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::initialize_all",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 402
+        },
+        "start": {
+          "column": 5,
+          "line": 391
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:401:51: replace - with + in Grid<T>::initialize_all",
+    "package": "alacritty_terminal",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 401
+      },
+      "start": {
+        "column": 51,
+        "line": 401
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with / in Grid<T>::initialize_all\n@@ -393,17 +393,17 @@\n     pub fn initialize_all(&mut self)\n     where\n         T: GridCell + Default,\n     {\n         // Remove all cached lines to clear them of any content.\n         self.truncate();\n \n         // Initialize everything with empty new lines.\n-        self.raw.initialize(self.max_scroll_limit - self.history_size(), self.columns);\n+        self.raw.initialize(self.max_scroll_limit / /* ~ changed by cargo-mutants ~ */ self.history_size(), self.columns);\n     }\n \n     /// This is used only for truncating before saving ref-tests.\n     #[inline]\n     pub fn truncate(&mut self) {\n         self.raw.truncate();\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::initialize_all",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 402
+        },
+        "start": {
+          "column": 5,
+          "line": 391
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:401:51: replace - with / in Grid<T>::initialize_all",
+    "package": "alacritty_terminal",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 401
+      },
+      "start": {
+        "column": 51,
+        "line": 401
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::truncate with ()\n@@ -399,17 +399,17 @@\n \n         // Initialize everything with empty new lines.\n         self.raw.initialize(self.max_scroll_limit - self.history_size(), self.columns);\n     }\n \n     /// This is used only for truncating before saving ref-tests.\n     #[inline]\n     pub fn truncate(&mut self) {\n-        self.raw.truncate();\n+        () /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Iterate over all cells in the grid starting at a specific point.\n     #[inline]\n     pub fn iter_from(&self, point: Point) -> GridIterator<'_, T> {\n         let end = Point::new(self.bottommost_line(), self.last_column());\n         GridIterator { grid: self, point, end }\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::truncate",
+      "return_type": "",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 408
+        },
+        "start": {
+          "column": 5,
+          "line": 404
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:407:9: replace Grid<T>::truncate with ()",
+    "package": "alacritty_terminal",
+    "replacement": "()",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 407
+      },
+      "start": {
+        "column": 9,
+        "line": 407
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new()\n@@ -405,18 +405,17 @@\n     #[inline]\n     pub fn truncate(&mut self) {\n         self.raw.truncate();\n     }\n \n     /// Iterate over all cells in the grid starting at a specific point.\n     #[inline]\n     pub fn iter_from(&self, point: Point) -> GridIterator<'_, T> {\n-        let end = Point::new(self.bottommost_line(), self.last_column());\n-        GridIterator { grid: self, point, end }\n+        GridIterator::new() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::iter_from",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 415
+        },
+        "start": {
+          "column": 5,
+          "line": 410
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new()",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::new()",
+    "span": {
+      "end": {
+        "column": 48,
+        "line": 414
+      },
+      "start": {
+        "column": 9,
+        "line": 413
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])\n@@ -405,18 +405,17 @@\n     #[inline]\n     pub fn truncate(&mut self) {\n         self.raw.truncate();\n     }\n \n     /// Iterate over all cells in the grid starting at a specific point.\n     #[inline]\n     pub fn iter_from(&self, point: Point) -> GridIterator<'_, T> {\n-        let end = Point::new(self.bottommost_line(), self.last_column());\n-        GridIterator { grid: self, point, end }\n+        GridIterator::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::iter_from",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 415
+        },
+        "start": {
+          "column": 5,
+          "line": 410
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::from_iter([Default::default()])",
+    "span": {
+      "end": {
+        "column": 48,
+        "line": 414
+      },
+      "start": {
+        "column": 9,
+        "line": 413
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new(Default::default())\n@@ -405,18 +405,17 @@\n     #[inline]\n     pub fn truncate(&mut self) {\n         self.raw.truncate();\n     }\n \n     /// Iterate over all cells in the grid starting at a specific point.\n     #[inline]\n     pub fn iter_from(&self, point: Point) -> GridIterator<'_, T> {\n-        let end = Point::new(self.bottommost_line(), self.last_column());\n-        GridIterator { grid: self, point, end }\n+        GridIterator::new(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::iter_from",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 415
+        },
+        "start": {
+          "column": 5,
+          "line": 410
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new(Default::default())",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::new(Default::default())",
+    "span": {
+      "end": {
+        "column": 48,
+        "line": 414
+      },
+      "start": {
+        "column": 9,
+        "line": 413
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from(Default::default())\n@@ -405,18 +405,17 @@\n     #[inline]\n     pub fn truncate(&mut self) {\n         self.raw.truncate();\n     }\n \n     /// Iterate over all cells in the grid starting at a specific point.\n     #[inline]\n     pub fn iter_from(&self, point: Point) -> GridIterator<'_, T> {\n-        let end = Point::new(self.bottommost_line(), self.last_column());\n-        GridIterator { grid: self, point, end }\n+        GridIterator::from(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::iter_from",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 415
+        },
+        "start": {
+          "column": 5,
+          "line": 410
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from(Default::default())",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::from(Default::default())",
+    "span": {
+      "end": {
+        "column": 48,
+        "line": 414
+      },
+      "start": {
+        "column": 9,
+        "line": 413
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new()\n@@ -415,22 +415,17 @@\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n-        let last_column = self.last_column();\n-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n-        let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n-        let end = Point::new(end_line, last_column);\n-\n-        GridIterator { grid: self, point: start, end }\n+        GridIterator::new() /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n         self.display_offset\n     }\n \n     #[inline]\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new()",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::new()",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 428
+      },
+      "start": {
+        "column": 9,
+        "line": 423
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])\n@@ -415,22 +415,17 @@\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n-        let last_column = self.last_column();\n-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n-        let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n-        let end = Point::new(end_line, last_column);\n-\n-        GridIterator { grid: self, point: start, end }\n+        GridIterator::from_iter([Default::default()]) /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n         self.display_offset\n     }\n \n     #[inline]\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::from_iter([Default::default()])",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 428
+      },
+      "start": {
+        "column": 9,
+        "line": 423
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new(Default::default())\n@@ -415,22 +415,17 @@\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n-        let last_column = self.last_column();\n-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n-        let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n-        let end = Point::new(end_line, last_column);\n-\n-        GridIterator { grid: self, point: start, end }\n+        GridIterator::new(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n         self.display_offset\n     }\n \n     #[inline]\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new(Default::default())",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::new(Default::default())",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 428
+      },
+      "start": {
+        "column": 9,
+        "line": 423
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from(Default::default())\n@@ -415,22 +415,17 @@\n     }\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n-        let last_column = self.last_column();\n-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n-        let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n-        let end = Point::new(end_line, last_column);\n-\n-        GridIterator { grid: self, point: start, end }\n+        GridIterator::from(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n         self.display_offset\n     }\n \n     #[inline]\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from(Default::default())",
+    "package": "alacritty_terminal",
+    "replacement": "GridIterator::from(Default::default())",
+    "span": {
+      "end": {
+        "column": 55,
+        "line": 428
+      },
+      "start": {
+        "column": 9,
+        "line": 423
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with + in Grid<T>::display_iter\n@@ -416,17 +416,17 @@\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n         let last_column = self.last_column();\n-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n+        let start = Point::new(Line(-(self.display_offset() as i32) + /* ~ changed by cargo-mutants ~ */ 1), last_column);\n         let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n         let end = Point::new(end_line, last_column);\n \n         GridIterator { grid: self, point: start, end }\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:424:69: replace - with + in Grid<T>::display_iter",
+    "package": "alacritty_terminal",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 70,
+        "line": 424
+      },
+      "start": {
+        "column": 69,
+        "line": 424
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with / in Grid<T>::display_iter\n@@ -416,17 +416,17 @@\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n         let last_column = self.last_column();\n-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n+        let start = Point::new(Line(-(self.display_offset() as i32) / /* ~ changed by cargo-mutants ~ */ 1), last_column);\n         let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n         let end = Point::new(end_line, last_column);\n \n         GridIterator { grid: self, point: start, end }\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:424:69: replace - with / in Grid<T>::display_iter",
+    "package": "alacritty_terminal",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 70,
+        "line": 424
+      },
+      "start": {
+        "column": 69,
+        "line": 424
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ delete - in Grid<T>::display_iter\n@@ -416,17 +416,17 @@\n \n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n         let last_column = self.last_column();\n-        let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n+        let start = Point::new(Line( /* ~ changed by cargo-mutants ~ */(self.display_offset() as i32) - 1), last_column);\n         let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n         let end = Point::new(end_line, last_column);\n \n         GridIterator { grid: self, point: start, end }\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:424:37: delete - in Grid<T>::display_iter",
+    "package": "alacritty_terminal",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 38,
+        "line": 424
+      },
+      "start": {
+        "column": 37,
+        "line": 424
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace + with - in Grid<T>::display_iter\n@@ -417,17 +417,17 @@\n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n         let last_column = self.last_column();\n         let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n-        let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n+        let end_line = min(start.line - /* ~ changed by cargo-mutants ~ */ self.screen_lines(), self.bottommost_line());\n         let end = Point::new(end_line, last_column);\n \n         GridIterator { grid: self, point: start, end }\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n         self.display_offset\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:425:39: replace + with - in Grid<T>::display_iter",
+    "package": "alacritty_terminal",
+    "replacement": "-",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 425
+      },
+      "start": {
+        "column": 39,
+        "line": 425
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace + with * in Grid<T>::display_iter\n@@ -417,17 +417,17 @@\n     /// Iterate over all visible cells.\n     ///\n     /// This is slightly more optimized than calling `Grid::iter_from` in combination with\n     /// `Iterator::take_while`.\n     #[inline]\n     pub fn display_iter(&self) -> GridIterator<'_, T> {\n         let last_column = self.last_column();\n         let start = Point::new(Line(-(self.display_offset() as i32) - 1), last_column);\n-        let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n+        let end_line = min(start.line * /* ~ changed by cargo-mutants ~ */ self.screen_lines(), self.bottommost_line());\n         let end = Point::new(end_line, last_column);\n \n         GridIterator { grid: self, point: start, end }\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n         self.display_offset\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_iter",
+      "return_type": "-> GridIterator<'_, T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 429
+        },
+        "start": {
+          "column": 5,
+          "line": 417
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:425:39: replace + with * in Grid<T>::display_iter",
+    "package": "alacritty_terminal",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 425
+      },
+      "start": {
+        "column": 39,
+        "line": 425
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::display_offset -> usize with 0\n@@ -425,17 +425,17 @@\n         let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n         let end = Point::new(end_line, last_column);\n \n         GridIterator { grid: self, point: start, end }\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n-        self.display_offset\n+        0 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     pub fn cursor_cell(&mut self) -> &mut T {\n         let point = self.cursor.point;\n         &mut self[point.line][point.column]\n     }\n }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_offset",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 434
+        },
+        "start": {
+          "column": 5,
+          "line": 431
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:433:9: replace Grid<T>::display_offset -> usize with 0",
+    "package": "alacritty_terminal",
+    "replacement": "0",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 433
+      },
+      "start": {
+        "column": 9,
+        "line": 433
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::display_offset -> usize with 1\n@@ -425,17 +425,17 @@\n         let end_line = min(start.line + self.screen_lines(), self.bottommost_line());\n         let end = Point::new(end_line, last_column);\n \n         GridIterator { grid: self, point: start, end }\n     }\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n-        self.display_offset\n+        1 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     pub fn cursor_cell(&mut self) -> &mut T {\n         let point = self.cursor.point;\n         &mut self[point.line][point.column]\n     }\n }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::display_offset",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 434
+        },
+        "start": {
+          "column": 5,
+          "line": 431
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:433:9: replace Grid<T>::display_offset -> usize with 1",
+    "package": "alacritty_terminal",
+    "replacement": "1",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 433
+      },
+      "start": {
+        "column": 9,
+        "line": 433
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Grid<T>::cursor_cell -> &mut T with Box::leak(Box::new(Default::default()))\n@@ -430,18 +430,17 @@\n \n     #[inline]\n     pub fn display_offset(&self) -> usize {\n         self.display_offset\n     }\n \n     #[inline]\n     pub fn cursor_cell(&mut self) -> &mut T {\n-        let point = self.cursor.point;\n-        &mut self[point.line][point.column]\n+        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T: PartialEq> PartialEq for Grid<T> {\n     fn eq(&self, other: &Self) -> bool {\n         // Compare struct fields and check result of grid comparison.\n         self.raw.eq(&other.raw)\n             && self.columns.eq(&other.columns)\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Grid<T>::cursor_cell",
+      "return_type": "-> &mut T",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 440
+        },
+        "start": {
+          "column": 5,
+          "line": 436
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:438:9: replace Grid<T>::cursor_cell -> &mut T with Box::leak(Box::new(Default::default()))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Default::default()))",
+    "span": {
+      "end": {
+        "column": 44,
+        "line": 439
+      },
+      "start": {
+        "column": 9,
+        "line": 438
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl PartialEq for Grid<T>>::eq -> bool with true\n@@ -438,20 +438,17 @@\n         let point = self.cursor.point;\n         &mut self[point.line][point.column]\n     }\n }\n \n impl<T: PartialEq> PartialEq for Grid<T> {\n     fn eq(&self, other: &Self) -> bool {\n         // Compare struct fields and check result of grid comparison.\n-        self.raw.eq(&other.raw)\n-            && self.columns.eq(&other.columns)\n-            && self.lines.eq(&other.lines)\n-            && self.display_offset.eq(&other.display_offset)\n+        true /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n     fn index(&self, index: Line) -> &Row<T> {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl PartialEq for Grid<T>>::eq",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 450
+        },
+        "start": {
+          "column": 5,
+          "line": 444
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:446:9: replace <impl PartialEq for Grid<T>>::eq -> bool with true",
+    "package": "alacritty_terminal",
+    "replacement": "true",
+    "span": {
+      "end": {
+        "column": 61,
+        "line": 449
+      },
+      "start": {
+        "column": 9,
+        "line": 446
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl PartialEq for Grid<T>>::eq -> bool with false\n@@ -438,20 +438,17 @@\n         let point = self.cursor.point;\n         &mut self[point.line][point.column]\n     }\n }\n \n impl<T: PartialEq> PartialEq for Grid<T> {\n     fn eq(&self, other: &Self) -> bool {\n         // Compare struct fields and check result of grid comparison.\n-        self.raw.eq(&other.raw)\n-            && self.columns.eq(&other.columns)\n-            && self.lines.eq(&other.lines)\n-            && self.display_offset.eq(&other.display_offset)\n+        false /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n     fn index(&self, index: Line) -> &Row<T> {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl PartialEq for Grid<T>>::eq",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 450
+        },
+        "start": {
+          "column": 5,
+          "line": 444
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:446:9: replace <impl PartialEq for Grid<T>>::eq -> bool with false",
+    "package": "alacritty_terminal",
+    "replacement": "false",
+    "span": {
+      "end": {
+        "column": 61,
+        "line": 449
+      },
+      "start": {
+        "column": 9,
+        "line": 446
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace && with || in <impl PartialEq for Grid<T>>::eq\n@@ -441,17 +441,17 @@\n }\n \n impl<T: PartialEq> PartialEq for Grid<T> {\n     fn eq(&self, other: &Self) -> bool {\n         // Compare struct fields and check result of grid comparison.\n         self.raw.eq(&other.raw)\n             && self.columns.eq(&other.columns)\n             && self.lines.eq(&other.lines)\n-            && self.display_offset.eq(&other.display_offset)\n+            || /* ~ changed by cargo-mutants ~ */ self.display_offset.eq(&other.display_offset)\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n     fn index(&self, index: Line) -> &Row<T> {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl PartialEq for Grid<T>>::eq",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 450
+        },
+        "start": {
+          "column": 5,
+          "line": 444
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:449:13: replace && with || in <impl PartialEq for Grid<T>>::eq",
+    "package": "alacritty_terminal",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 449
+      },
+      "start": {
+        "column": 13,
+        "line": 449
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace && with || in <impl PartialEq for Grid<T>>::eq\n@@ -440,17 +440,17 @@\n     }\n }\n \n impl<T: PartialEq> PartialEq for Grid<T> {\n     fn eq(&self, other: &Self) -> bool {\n         // Compare struct fields and check result of grid comparison.\n         self.raw.eq(&other.raw)\n             && self.columns.eq(&other.columns)\n-            && self.lines.eq(&other.lines)\n+            || /* ~ changed by cargo-mutants ~ */ self.lines.eq(&other.lines)\n             && self.display_offset.eq(&other.display_offset)\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl PartialEq for Grid<T>>::eq",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 450
+        },
+        "start": {
+          "column": 5,
+          "line": 444
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:448:13: replace && with || in <impl PartialEq for Grid<T>>::eq",
+    "package": "alacritty_terminal",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 448
+      },
+      "start": {
+        "column": 13,
+        "line": 448
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace && with || in <impl PartialEq for Grid<T>>::eq\n@@ -439,17 +439,17 @@\n         &mut self[point.line][point.column]\n     }\n }\n \n impl<T: PartialEq> PartialEq for Grid<T> {\n     fn eq(&self, other: &Self) -> bool {\n         // Compare struct fields and check result of grid comparison.\n         self.raw.eq(&other.raw)\n-            && self.columns.eq(&other.columns)\n+            || /* ~ changed by cargo-mutants ~ */ self.columns.eq(&other.columns)\n             && self.lines.eq(&other.lines)\n             && self.display_offset.eq(&other.display_offset)\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl PartialEq for Grid<T>>::eq",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 450
+        },
+        "start": {
+          "column": 5,
+          "line": 444
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:447:13: replace && with || in <impl PartialEq for Grid<T>>::eq",
+    "package": "alacritty_terminal",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 447
+      },
+      "start": {
+        "column": 13,
+        "line": 447
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new()))\n@@ -450,17 +450,17 @@\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n     fn index(&self, index: Line) -> &Row<T> {\n-        &self.raw[index]\n+        Box::leak(Box::new(Row::new())) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n         &mut self.raw[index]\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Index<Line> for Grid<T>>::index",
+      "return_type": "-> &Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 459
+        },
+        "start": {
+          "column": 5,
+          "line": 456
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new()))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::new()))",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 458
+      },
+      "start": {
+        "column": 9,
+        "line": 458
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))\n@@ -450,17 +450,17 @@\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n     fn index(&self, index: Line) -> &Row<T> {\n-        &self.raw[index]\n+        Box::leak(Box::new(Row::from_iter([Default::default()]))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n         &mut self.raw[index]\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Index<Line> for Grid<T>>::index",
+      "return_type": "-> &Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 459
+        },
+        "start": {
+          "column": 5,
+          "line": 456
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::from_iter([Default::default()])))",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 458
+      },
+      "start": {
+        "column": 9,
+        "line": 458
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new(Default::default())))\n@@ -450,17 +450,17 @@\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n     fn index(&self, index: Line) -> &Row<T> {\n-        &self.raw[index]\n+        Box::leak(Box::new(Row::new(Default::default()))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n         &mut self.raw[index]\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Index<Line> for Grid<T>>::index",
+      "return_type": "-> &Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 459
+        },
+        "start": {
+          "column": 5,
+          "line": 456
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new(Default::default())))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::new(Default::default())))",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 458
+      },
+      "start": {
+        "column": 9,
+        "line": 458
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from(Default::default())))\n@@ -450,17 +450,17 @@\n     }\n }\n \n impl<T> Index<Line> for Grid<T> {\n     type Output = Row<T>;\n \n     #[inline]\n     fn index(&self, index: Line) -> &Row<T> {\n-        &self.raw[index]\n+        Box::leak(Box::new(Row::from(Default::default()))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n         &mut self.raw[index]\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Index<Line> for Grid<T>>::index",
+      "return_type": "-> &Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 459
+        },
+        "start": {
+          "column": 5,
+          "line": 456
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from(Default::default())))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::from(Default::default())))",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 458
+      },
+      "start": {
+        "column": 9,
+        "line": 458
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new()))\n@@ -457,17 +457,17 @@\n     fn index(&self, index: Line) -> &Row<T> {\n         &self.raw[index]\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n-        &mut self.raw[index]\n+        Box::leak(Box::new(Row::new())) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> Index<Point> for Grid<T> {\n     type Output = T;\n \n     #[inline]\n     fn index(&self, point: Point) -> &T {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+      "return_type": "-> &mut Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 466
+        },
+        "start": {
+          "column": 5,
+          "line": 463
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new()))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::new()))",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 465
+      },
+      "start": {
+        "column": 9,
+        "line": 465
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))\n@@ -457,17 +457,17 @@\n     fn index(&self, index: Line) -> &Row<T> {\n         &self.raw[index]\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n-        &mut self.raw[index]\n+        Box::leak(Box::new(Row::from_iter([Default::default()]))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> Index<Point> for Grid<T> {\n     type Output = T;\n \n     #[inline]\n     fn index(&self, point: Point) -> &T {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+      "return_type": "-> &mut Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 466
+        },
+        "start": {
+          "column": 5,
+          "line": 463
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::from_iter([Default::default()])))",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 465
+      },
+      "start": {
+        "column": 9,
+        "line": 465
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new(Default::default())))\n@@ -457,17 +457,17 @@\n     fn index(&self, index: Line) -> &Row<T> {\n         &self.raw[index]\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n-        &mut self.raw[index]\n+        Box::leak(Box::new(Row::new(Default::default()))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> Index<Point> for Grid<T> {\n     type Output = T;\n \n     #[inline]\n     fn index(&self, point: Point) -> &T {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+      "return_type": "-> &mut Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 466
+        },
+        "start": {
+          "column": 5,
+          "line": 463
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new(Default::default())))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::new(Default::default())))",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 465
+      },
+      "start": {
+        "column": 9,
+        "line": 465
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from(Default::default())))\n@@ -457,17 +457,17 @@\n     fn index(&self, index: Line) -> &Row<T> {\n         &self.raw[index]\n     }\n }\n \n impl<T> IndexMut<Line> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, index: Line) -> &mut Row<T> {\n-        &mut self.raw[index]\n+        Box::leak(Box::new(Row::from(Default::default()))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> Index<Point> for Grid<T> {\n     type Output = T;\n \n     #[inline]\n     fn index(&self, point: Point) -> &T {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl IndexMut<Line> for Grid<T>>::index_mut",
+      "return_type": "-> &mut Row<T>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 466
+        },
+        "start": {
+          "column": 5,
+          "line": 463
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from(Default::default())))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Row::from(Default::default())))",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 465
+      },
+      "start": {
+        "column": 9,
+        "line": 465
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Index<Point> for Grid<T>>::index -> &T with Box::leak(Box::new(Default::default()))\n@@ -466,17 +466,17 @@\n     }\n }\n \n impl<T> Index<Point> for Grid<T> {\n     type Output = T;\n \n     #[inline]\n     fn index(&self, point: Point) -> &T {\n-        &self[point.line][point.column]\n+        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<T> IndexMut<Point> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, point: Point) -> &mut T {\n         &mut self[point.line][point.column]\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Index<Point> for Grid<T>>::index",
+      "return_type": "-> &T",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 475
+        },
+        "start": {
+          "column": 5,
+          "line": 472
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:474:9: replace <impl Index<Point> for Grid<T>>::index -> &T with Box::leak(Box::new(Default::default()))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Default::default()))",
+    "span": {
+      "end": {
+        "column": 40,
+        "line": 474
+      },
+      "start": {
+        "column": 9,
+        "line": 474
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl IndexMut<Point> for Grid<T>>::index_mut -> &mut T with Box::leak(Box::new(Default::default()))\n@@ -473,17 +473,17 @@\n     fn index(&self, point: Point) -> &T {\n         &self[point.line][point.column]\n     }\n }\n \n impl<T> IndexMut<Point> for Grid<T> {\n     #[inline]\n     fn index_mut(&mut self, point: Point) -> &mut T {\n-        &mut self[point.line][point.column]\n+        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Grid dimensions.\n pub trait Dimensions {\n     /// Total number of lines in the buffer, this includes scrollback and visible lines.\n     fn total_lines(&self) -> usize;\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl IndexMut<Point> for Grid<T>>::index_mut",
+      "return_type": "-> &mut T",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 482
+        },
+        "start": {
+          "column": 5,
+          "line": 479
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:481:9: replace <impl IndexMut<Point> for Grid<T>>::index_mut -> &mut T with Box::leak(Box::new(Default::default()))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Default::default()))",
+    "span": {
+      "end": {
+        "column": 44,
+        "line": 481
+      },
+      "start": {
+        "column": 9,
+        "line": 481
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Dimensions::last_column -> Column with Default::default()\n@@ -491,17 +491,17 @@\n     fn screen_lines(&self) -> usize;\n \n     /// Width of the terminal in columns.\n     fn columns(&self) -> usize;\n \n     /// Index for the last column.\n     #[inline]\n     fn last_column(&self) -> Column {\n-        Column(self.columns() - 1)\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Line farthest up in the grid history.\n     #[inline]\n     fn topmost_line(&self) -> Line {\n         Line(-(self.history_size() as i32))\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::last_column",
+      "return_type": "-> Column",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 500
+        },
+        "start": {
+          "column": 5,
+          "line": 496
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:499:9: replace Dimensions::last_column -> Column with Default::default()",
+    "package": "alacritty_terminal",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 35,
+        "line": 499
+      },
+      "start": {
+        "column": 9,
+        "line": 499
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with + in Dimensions::last_column\n@@ -491,17 +491,17 @@\n     fn screen_lines(&self) -> usize;\n \n     /// Width of the terminal in columns.\n     fn columns(&self) -> usize;\n \n     /// Index for the last column.\n     #[inline]\n     fn last_column(&self) -> Column {\n-        Column(self.columns() - 1)\n+        Column(self.columns() + /* ~ changed by cargo-mutants ~ */ 1)\n     }\n \n     /// Line farthest up in the grid history.\n     #[inline]\n     fn topmost_line(&self) -> Line {\n         Line(-(self.history_size() as i32))\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::last_column",
+      "return_type": "-> Column",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 500
+        },
+        "start": {
+          "column": 5,
+          "line": 496
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:499:31: replace - with + in Dimensions::last_column",
+    "package": "alacritty_terminal",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 499
+      },
+      "start": {
+        "column": 31,
+        "line": 499
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with / in Dimensions::last_column\n@@ -491,17 +491,17 @@\n     fn screen_lines(&self) -> usize;\n \n     /// Width of the terminal in columns.\n     fn columns(&self) -> usize;\n \n     /// Index for the last column.\n     #[inline]\n     fn last_column(&self) -> Column {\n-        Column(self.columns() - 1)\n+        Column(self.columns() / /* ~ changed by cargo-mutants ~ */ 1)\n     }\n \n     /// Line farthest up in the grid history.\n     #[inline]\n     fn topmost_line(&self) -> Line {\n         Line(-(self.history_size() as i32))\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::last_column",
+      "return_type": "-> Column",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 500
+        },
+        "start": {
+          "column": 5,
+          "line": 496
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:499:31: replace - with / in Dimensions::last_column",
+    "package": "alacritty_terminal",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 499
+      },
+      "start": {
+        "column": 31,
+        "line": 499
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Dimensions::topmost_line -> Line with Default::default()\n@@ -497,17 +497,17 @@\n     #[inline]\n     fn last_column(&self) -> Column {\n         Column(self.columns() - 1)\n     }\n \n     /// Line farthest up in the grid history.\n     #[inline]\n     fn topmost_line(&self) -> Line {\n-        Line(-(self.history_size() as i32))\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Line farthest down in the grid history.\n     #[inline]\n     fn bottommost_line(&self) -> Line {\n         Line(self.screen_lines() as i32 - 1)\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::topmost_line",
+      "return_type": "-> Line",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 506
+        },
+        "start": {
+          "column": 5,
+          "line": 502
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:505:9: replace Dimensions::topmost_line -> Line with Default::default()",
+    "package": "alacritty_terminal",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 44,
+        "line": 505
+      },
+      "start": {
+        "column": 9,
+        "line": 505
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ delete - in Dimensions::topmost_line\n@@ -497,17 +497,17 @@\n     #[inline]\n     fn last_column(&self) -> Column {\n         Column(self.columns() - 1)\n     }\n \n     /// Line farthest up in the grid history.\n     #[inline]\n     fn topmost_line(&self) -> Line {\n-        Line(-(self.history_size() as i32))\n+        Line( /* ~ changed by cargo-mutants ~ */(self.history_size() as i32))\n     }\n \n     /// Line farthest down in the grid history.\n     #[inline]\n     fn bottommost_line(&self) -> Line {\n         Line(self.screen_lines() as i32 - 1)\n     }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::topmost_line",
+      "return_type": "-> Line",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 506
+        },
+        "start": {
+          "column": 5,
+          "line": 502
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:505:14: delete - in Dimensions::topmost_line",
+    "package": "alacritty_terminal",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 505
+      },
+      "start": {
+        "column": 14,
+        "line": 505
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Dimensions::bottommost_line -> Line with Default::default()\n@@ -503,17 +503,17 @@\n     #[inline]\n     fn topmost_line(&self) -> Line {\n         Line(-(self.history_size() as i32))\n     }\n \n     /// Line farthest down in the grid history.\n     #[inline]\n     fn bottommost_line(&self) -> Line {\n-        Line(self.screen_lines() as i32 - 1)\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Number of invisible lines part of the scrollback history.\n     #[inline]\n     fn history_size(&self) -> usize {\n         self.total_lines().saturating_sub(self.screen_lines())\n     }\n }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::bottommost_line",
+      "return_type": "-> Line",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 512
+        },
+        "start": {
+          "column": 5,
+          "line": 508
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:511:9: replace Dimensions::bottommost_line -> Line with Default::default()",
+    "package": "alacritty_terminal",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 511
+      },
+      "start": {
+        "column": 9,
+        "line": 511
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with + in Dimensions::bottommost_line\n@@ -503,17 +503,17 @@\n     #[inline]\n     fn topmost_line(&self) -> Line {\n         Line(-(self.history_size() as i32))\n     }\n \n     /// Line farthest down in the grid history.\n     #[inline]\n     fn bottommost_line(&self) -> Line {\n-        Line(self.screen_lines() as i32 - 1)\n+        Line(self.screen_lines() as i32 + /* ~ changed by cargo-mutants ~ */ 1)\n     }\n \n     /// Number of invisible lines part of the scrollback history.\n     #[inline]\n     fn history_size(&self) -> usize {\n         self.total_lines().saturating_sub(self.screen_lines())\n     }\n }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::bottommost_line",
+      "return_type": "-> Line",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 512
+        },
+        "start": {
+          "column": 5,
+          "line": 508
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:511:41: replace - with + in Dimensions::bottommost_line",
+    "package": "alacritty_terminal",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 42,
+        "line": 511
+      },
+      "start": {
+        "column": 41,
+        "line": 511
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace - with / in Dimensions::bottommost_line\n@@ -503,17 +503,17 @@\n     #[inline]\n     fn topmost_line(&self) -> Line {\n         Line(-(self.history_size() as i32))\n     }\n \n     /// Line farthest down in the grid history.\n     #[inline]\n     fn bottommost_line(&self) -> Line {\n-        Line(self.screen_lines() as i32 - 1)\n+        Line(self.screen_lines() as i32 / /* ~ changed by cargo-mutants ~ */ 1)\n     }\n \n     /// Number of invisible lines part of the scrollback history.\n     #[inline]\n     fn history_size(&self) -> usize {\n         self.total_lines().saturating_sub(self.screen_lines())\n     }\n }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::bottommost_line",
+      "return_type": "-> Line",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 512
+        },
+        "start": {
+          "column": 5,
+          "line": 508
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:511:41: replace - with / in Dimensions::bottommost_line",
+    "package": "alacritty_terminal",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 42,
+        "line": 511
+      },
+      "start": {
+        "column": 41,
+        "line": 511
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Dimensions::history_size -> usize with 0\n@@ -509,17 +509,17 @@\n     #[inline]\n     fn bottommost_line(&self) -> Line {\n         Line(self.screen_lines() as i32 - 1)\n     }\n \n     /// Number of invisible lines part of the scrollback history.\n     #[inline]\n     fn history_size(&self) -> usize {\n-        self.total_lines().saturating_sub(self.screen_lines())\n+        0 /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<G> Dimensions for Grid<G> {\n     #[inline]\n     fn total_lines(&self) -> usize {\n         self.raw.len()\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::history_size",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 518
+        },
+        "start": {
+          "column": 5,
+          "line": 514
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:517:9: replace Dimensions::history_size -> usize with 0",
+    "package": "alacritty_terminal",
+    "replacement": "0",
+    "span": {
+      "end": {
+        "column": 63,
+        "line": 517
+      },
+      "start": {
+        "column": 9,
+        "line": 517
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace Dimensions::history_size -> usize with 1\n@@ -509,17 +509,17 @@\n     #[inline]\n     fn bottommost_line(&self) -> Line {\n         Line(self.screen_lines() as i32 - 1)\n     }\n \n     /// Number of invisible lines part of the scrollback history.\n     #[inline]\n     fn history_size(&self) -> usize {\n-        self.total_lines().saturating_sub(self.screen_lines())\n+        1 /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<G> Dimensions for Grid<G> {\n     #[inline]\n     fn total_lines(&self) -> usize {\n         self.raw.len()\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "Dimensions::history_size",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 518
+        },
+        "start": {
+          "column": 5,
+          "line": 514
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:517:9: replace Dimensions::history_size -> usize with 1",
+    "package": "alacritty_terminal",
+    "replacement": "1",
+    "span": {
+      "end": {
+        "column": 63,
+        "line": 517
+      },
+      "start": {
+        "column": 9,
+        "line": 517
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Dimensions for Grid<G>>::total_lines -> usize with 0\n@@ -516,17 +516,17 @@\n     fn history_size(&self) -> usize {\n         self.total_lines().saturating_sub(self.screen_lines())\n     }\n }\n \n impl<G> Dimensions for Grid<G> {\n     #[inline]\n     fn total_lines(&self) -> usize {\n-        self.raw.len()\n+        0 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     fn screen_lines(&self) -> usize {\n         self.lines\n     }\n \n     #[inline]\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Dimensions for Grid<G>>::total_lines",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 525
+        },
+        "start": {
+          "column": 5,
+          "line": 522
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:524:9: replace <impl Dimensions for Grid<G>>::total_lines -> usize with 0",
+    "package": "alacritty_terminal",
+    "replacement": "0",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 524
+      },
+      "start": {
+        "column": 9,
+        "line": 524
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Dimensions for Grid<G>>::total_lines -> usize with 1\n@@ -516,17 +516,17 @@\n     fn history_size(&self) -> usize {\n         self.total_lines().saturating_sub(self.screen_lines())\n     }\n }\n \n impl<G> Dimensions for Grid<G> {\n     #[inline]\n     fn total_lines(&self) -> usize {\n-        self.raw.len()\n+        1 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     fn screen_lines(&self) -> usize {\n         self.lines\n     }\n \n     #[inline]\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Dimensions for Grid<G>>::total_lines",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 525
+        },
+        "start": {
+          "column": 5,
+          "line": 522
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:524:9: replace <impl Dimensions for Grid<G>>::total_lines -> usize with 1",
+    "package": "alacritty_terminal",
+    "replacement": "1",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 524
+      },
+      "start": {
+        "column": 9,
+        "line": 524
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 0\n@@ -521,17 +521,17 @@\n impl<G> Dimensions for Grid<G> {\n     #[inline]\n     fn total_lines(&self) -> usize {\n         self.raw.len()\n     }\n \n     #[inline]\n     fn screen_lines(&self) -> usize {\n-        self.lines\n+        0 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     fn columns(&self) -> usize {\n         self.columns\n     }\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Dimensions for Grid<G>>::screen_lines",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 530
+        },
+        "start": {
+          "column": 5,
+          "line": 527
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:529:9: replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 0",
+    "package": "alacritty_terminal",
+    "replacement": "0",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 529
+      },
+      "start": {
+        "column": 9,
+        "line": 529
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 1\n@@ -521,17 +521,17 @@\n impl<G> Dimensions for Grid<G> {\n     #[inline]\n     fn total_lines(&self) -> usize {\n         self.raw.len()\n     }\n \n     #[inline]\n     fn screen_lines(&self) -> usize {\n-        self.lines\n+        1 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     fn columns(&self) -> usize {\n         self.columns\n     }\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Dimensions for Grid<G>>::screen_lines",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 530
+        },
+        "start": {
+          "column": 5,
+          "line": 527
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:529:9: replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 1",
+    "package": "alacritty_terminal",
+    "replacement": "1",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 529
+      },
+      "start": {
+        "column": 9,
+        "line": 529
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Dimensions for Grid<G>>::columns -> usize with 0\n@@ -526,17 +526,17 @@\n \n     #[inline]\n     fn screen_lines(&self) -> usize {\n         self.lines\n     }\n \n     #[inline]\n     fn columns(&self) -> usize {\n-        self.columns\n+        0 /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n #[cfg(test)]\n impl Dimensions for (usize, usize) {\n     fn total_lines(&self) -> usize {\n         self.0\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Dimensions for Grid<G>>::columns",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 535
+        },
+        "start": {
+          "column": 5,
+          "line": 532
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:534:9: replace <impl Dimensions for Grid<G>>::columns -> usize with 0",
+    "package": "alacritty_terminal",
+    "replacement": "0",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 534
+      },
+      "start": {
+        "column": 9,
+        "line": 534
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Dimensions for Grid<G>>::columns -> usize with 1\n@@ -526,17 +526,17 @@\n \n     #[inline]\n     fn screen_lines(&self) -> usize {\n         self.lines\n     }\n \n     #[inline]\n     fn columns(&self) -> usize {\n-        self.columns\n+        1 /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n #[cfg(test)]\n impl Dimensions for (usize, usize) {\n     fn total_lines(&self) -> usize {\n         self.0\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Dimensions for Grid<G>>::columns",
+      "return_type": "-> usize",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 535
+        },
+        "start": {
+          "column": 5,
+          "line": 532
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:534:9: replace <impl Dimensions for Grid<G>>::columns -> usize with 1",
+    "package": "alacritty_terminal",
+    "replacement": "1",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 534
+      },
+      "start": {
+        "column": 9,
+        "line": 534
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Deref for Indexed<T>>::deref -> &T with Box::leak(Box::new(Default::default()))\n@@ -556,17 +556,17 @@\n     pub cell: T,\n }\n \n impl<T> Deref for Indexed<T> {\n     type Target = T;\n \n     #[inline]\n     fn deref(&self) -> &T {\n-        &self.cell\n+        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Grid cell iterator.\n pub struct GridIterator<'a, T> {\n     /// Immutable grid reference.\n     grid: &'a Grid<T>,\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Deref for Indexed<T>>::deref",
+      "return_type": "-> &T",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 565
+        },
+        "start": {
+          "column": 5,
+          "line": 562
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:564:9: replace <impl Deref for Indexed<T>>::deref -> &T with Box::leak(Box::new(Default::default()))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Default::default()))",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 564
+      },
+      "start": {
+        "column": 9,
+        "line": 564
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace GridIterator<'a, T>::point -> Point with Default::default()\n@@ -575,17 +575,17 @@\n \n     /// Last cell included in the iterator.\n     end: Point,\n }\n \n impl<'a, T> GridIterator<'a, T> {\n     /// Current iterator position.\n     pub fn point(&self) -> Point {\n-        self.point\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Cell at the current iterator position.\n     pub fn cell(&self) -> &'a T {\n         &self.grid[self.point]\n     }\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "GridIterator<'a, T>::point",
+      "return_type": "-> Point",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 584
+        },
+        "start": {
+          "column": 5,
+          "line": 581
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:583:9: replace GridIterator<'a, T>::point -> Point with Default::default()",
+    "package": "alacritty_terminal",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 583
+      },
+      "start": {
+        "column": 9,
+        "line": 583
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace GridIterator<'a, T>::cell -> &'a T with Box::leak(Box::new(Default::default()))\n@@ -580,17 +580,17 @@\n impl<'a, T> GridIterator<'a, T> {\n     /// Current iterator position.\n     pub fn point(&self) -> Point {\n         self.point\n     }\n \n     /// Cell at the current iterator position.\n     pub fn cell(&self) -> &'a T {\n-        &self.grid[self.point]\n+        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl<'a, T> Iterator for GridIterator<'a, T> {\n     type Item = Indexed<&'a T>;\n \n     fn next(&mut self) -> Option<Self::Item> {\n         // Stop once we've reached the end of the grid.\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "GridIterator<'a, T>::cell",
+      "return_type": "-> &'a T",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 589
+        },
+        "start": {
+          "column": 5,
+          "line": 586
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:588:9: replace GridIterator<'a, T>::cell -> &'a T with Box::leak(Box::new(Default::default()))",
+    "package": "alacritty_terminal",
+    "replacement": "Box::leak(Box::new(Default::default()))",
+    "span": {
+      "end": {
+        "column": 31,
+        "line": 588
+      },
+      "start": {
+        "column": 9,
+        "line": 588
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with None\n@@ -589,29 +589,17 @@\n     }\n }\n \n impl<'a, T> Iterator for GridIterator<'a, T> {\n     type Item = Indexed<&'a T>;\n \n     fn next(&mut self) -> Option<Self::Item> {\n         // Stop once we've reached the end of the grid.\n-        if self.point >= self.end {\n-            return None;\n-        }\n-\n-        match self.point {\n-            Point { column, .. } if column >= self.grid.last_column() => {\n-                self.point.column = Column(0);\n-                self.point.line += 1;\n-            },\n-            _ => self.point.column += Column(1),\n-        }\n-\n-        Some(Indexed { cell: &self.grid[self.point], point: self.point })\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n         if self.point >= self.end {\n             return (0, Some(0));\n         }\n \n         let size = if self.point.line == self.end.line {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:597:9: replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with None",
+    "package": "alacritty_terminal",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 74,
+        "line": 609
+      },
+      "start": {
+        "column": 9,
+        "line": 597
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with Some(Default::default())\n@@ -589,29 +589,17 @@\n     }\n }\n \n impl<'a, T> Iterator for GridIterator<'a, T> {\n     type Item = Indexed<&'a T>;\n \n     fn next(&mut self) -> Option<Self::Item> {\n         // Stop once we've reached the end of the grid.\n-        if self.point >= self.end {\n-            return None;\n-        }\n-\n-        match self.point {\n-            Point { column, .. } if column >= self.grid.last_column() => {\n-                self.point.column = Column(0);\n-                self.point.line += 1;\n-            },\n-            _ => self.point.column += Column(1),\n-        }\n-\n-        Some(Indexed { cell: &self.grid[self.point], point: self.point })\n+        Some(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n         if self.point >= self.end {\n             return (0, Some(0));\n         }\n \n         let size = if self.point.line == self.end.line {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:597:9: replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with Some(Default::default())",
+    "package": "alacritty_terminal",
+    "replacement": "Some(Default::default())",
+    "span": {
+      "end": {
+        "column": 74,
+        "line": 609
+      },
+      "start": {
+        "column": 9,
+        "line": 597
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace >= with < in <impl Iterator for GridIterator<'a, T>>::next\n@@ -589,17 +589,17 @@\n     }\n }\n \n impl<'a, T> Iterator for GridIterator<'a, T> {\n     type Item = Indexed<&'a T>;\n \n     fn next(&mut self) -> Option<Self::Item> {\n         // Stop once we've reached the end of the grid.\n-        if self.point >= self.end {\n+        if self.point < /* ~ changed by cargo-mutants ~ */ self.end {\n             return None;\n         }\n \n         match self.point {\n             Point { column, .. } if column >= self.grid.last_column() => {\n                 self.point.column = Column(0);\n                 self.point.line += 1;\n             },\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:597:23: replace >= with < in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "<",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 597
+      },
+      "start": {
+        "column": 23,
+        "line": 597
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace match guard column >= self.grid.last_column() with true in <impl Iterator for GridIterator<'a, T>>::next\n@@ -594,17 +594,17 @@\n \n     fn next(&mut self) -> Option<Self::Item> {\n         // Stop once we've reached the end of the grid.\n         if self.point >= self.end {\n             return None;\n         }\n \n         match self.point {\n-            Point { column, .. } if column >= self.grid.last_column() => {\n+            Point { column, .. } if true /* ~ changed by cargo-mutants ~ */ => {\n                 self.point.column = Column(0);\n                 self.point.line += 1;\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "MatchArmGuard",
+    "name": "alacritty_terminal/src/grid/mod.rs:602:37: replace match guard column >= self.grid.last_column() with true in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "true",
+    "span": {
+      "end": {
+        "column": 70,
+        "line": 602
+      },
+      "start": {
+        "column": 37,
+        "line": 602
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace match guard column >= self.grid.last_column() with false in <impl Iterator for GridIterator<'a, T>>::next\n@@ -594,17 +594,17 @@\n \n     fn next(&mut self) -> Option<Self::Item> {\n         // Stop once we've reached the end of the grid.\n         if self.point >= self.end {\n             return None;\n         }\n \n         match self.point {\n-            Point { column, .. } if column >= self.grid.last_column() => {\n+            Point { column, .. } if false /* ~ changed by cargo-mutants ~ */ => {\n                 self.point.column = Column(0);\n                 self.point.line += 1;\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "MatchArmGuard",
+    "name": "alacritty_terminal/src/grid/mod.rs:602:37: replace match guard column >= self.grid.last_column() with false in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "false",
+    "span": {
+      "end": {
+        "column": 70,
+        "line": 602
+      },
+      "start": {
+        "column": 37,
+        "line": 602
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace >= with < in <impl Iterator for GridIterator<'a, T>>::next\n@@ -594,17 +594,17 @@\n \n     fn next(&mut self) -> Option<Self::Item> {\n         // Stop once we've reached the end of the grid.\n         if self.point >= self.end {\n             return None;\n         }\n \n         match self.point {\n-            Point { column, .. } if column >= self.grid.last_column() => {\n+            Point { column, .. } if column < /* ~ changed by cargo-mutants ~ */ self.grid.last_column() => {\n                 self.point.column = Column(0);\n                 self.point.line += 1;\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:602:44: replace >= with < in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "<",
+    "span": {
+      "end": {
+        "column": 46,
+        "line": 602
+      },
+      "start": {
+        "column": 44,
+        "line": 602
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace += with -= in <impl Iterator for GridIterator<'a, T>>::next\n@@ -596,17 +596,17 @@\n         // Stop once we've reached the end of the grid.\n         if self.point >= self.end {\n             return None;\n         }\n \n         match self.point {\n             Point { column, .. } if column >= self.grid.last_column() => {\n                 self.point.column = Column(0);\n-                self.point.line += 1;\n+                self.point.line -= /* ~ changed by cargo-mutants ~ */ 1;\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:604:33: replace += with -= in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "-=",
+    "span": {
+      "end": {
+        "column": 35,
+        "line": 604
+      },
+      "start": {
+        "column": 33,
+        "line": 604
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace += with *= in <impl Iterator for GridIterator<'a, T>>::next\n@@ -596,17 +596,17 @@\n         // Stop once we've reached the end of the grid.\n         if self.point >= self.end {\n             return None;\n         }\n \n         match self.point {\n             Point { column, .. } if column >= self.grid.last_column() => {\n                 self.point.column = Column(0);\n-                self.point.line += 1;\n+                self.point.line *= /* ~ changed by cargo-mutants ~ */ 1;\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:604:33: replace += with *= in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "*=",
+    "span": {
+      "end": {
+        "column": 35,
+        "line": 604
+      },
+      "start": {
+        "column": 33,
+        "line": 604
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace += with -= in <impl Iterator for GridIterator<'a, T>>::next\n@@ -598,17 +598,17 @@\n             return None;\n         }\n \n         match self.point {\n             Point { column, .. } if column >= self.grid.last_column() => {\n                 self.point.column = Column(0);\n                 self.point.line += 1;\n             },\n-            _ => self.point.column += Column(1),\n+            _ => self.point.column -= /* ~ changed by cargo-mutants ~ */ Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n         if self.point >= self.end {\n             return (0, Some(0));\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:606:36: replace += with -= in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "-=",
+    "span": {
+      "end": {
+        "column": 38,
+        "line": 606
+      },
+      "start": {
+        "column": 36,
+        "line": 606
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace += with *= in <impl Iterator for GridIterator<'a, T>>::next\n@@ -598,17 +598,17 @@\n             return None;\n         }\n \n         match self.point {\n             Point { column, .. } if column >= self.grid.last_column() => {\n                 self.point.column = Column(0);\n                 self.point.line += 1;\n             },\n-            _ => self.point.column += Column(1),\n+            _ => self.point.column *= /* ~ changed by cargo-mutants ~ */ Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n         if self.point >= self.end {\n             return (0, Some(0));\n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::next",
+      "return_type": "-> Option<Self::Item>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 610
+        },
+        "start": {
+          "column": 5,
+          "line": 595
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "alacritty_terminal/src/grid/mod.rs:606:36: replace += with *= in <impl Iterator for GridIterator<'a, T>>::next",
+    "package": "alacritty_terminal",
+    "replacement": "*=",
+    "span": {
+      "end": {
+        "column": 38,
+        "line": 606
+      },
+      "start": {
+        "column": 36,
+        "line": 606
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, None)\n@@ -605,31 +605,17 @@\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n-        if self.point >= self.end {\n-            return (0, Some(0));\n-        }\n-\n-        let size = if self.point.line == self.end.line {\n-            (self.end.column - self.point.column).0\n-        } else {\n-            let cols_on_first_line = self.grid.columns.saturating_sub(self.point.column.0 + 1);\n-            let middle_lines = (self.end.line - self.point.line).0 as usize - 1;\n-            let cols_on_last_line = self.end.column + 1;\n-\n-            cols_on_first_line + middle_lines * self.grid.columns + cols_on_last_line.0\n-        };\n-\n-        (size, Some(size))\n+        (0, None) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Bidirectional iterator.\n pub trait BidirectionalIterator: Iterator {\n     fn prev(&mut self) -> Option<Self::Item>;\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+      "return_type": "-> (usize, Option<usize>)",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 628
+        },
+        "start": {
+          "column": 5,
+          "line": 612
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, None)",
+    "package": "alacritty_terminal",
+    "replacement": "(0, None)",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 627
+      },
+      "start": {
+        "column": 9,
+        "line": 613
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(0))\n@@ -605,31 +605,17 @@\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n-        if self.point >= self.end {\n-            return (0, Some(0));\n-        }\n-\n-        let size = if self.point.line == self.end.line {\n-            (self.end.column - self.point.column).0\n-        } else {\n-            let cols_on_first_line = self.grid.columns.saturating_sub(self.point.column.0 + 1);\n-            let middle_lines = (self.end.line - self.point.line).0 as usize - 1;\n-            let cols_on_last_line = self.end.column + 1;\n-\n-            cols_on_first_line + middle_lines * self.grid.columns + cols_on_last_line.0\n-        };\n-\n-        (size, Some(size))\n+        (0, Some(0)) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Bidirectional iterator.\n pub trait BidirectionalIterator: Iterator {\n     fn prev(&mut self) -> Option<Self::Item>;\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+      "return_type": "-> (usize, Option<usize>)",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 628
+        },
+        "start": {
+          "column": 5,
+          "line": 612
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(0))",
+    "package": "alacritty_terminal",
+    "replacement": "(0, Some(0))",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 627
+      },
+      "start": {
+        "column": 9,
+        "line": 613
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(1))\n@@ -605,31 +605,17 @@\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n-        if self.point >= self.end {\n-            return (0, Some(0));\n-        }\n-\n-        let size = if self.point.line == self.end.line {\n-            (self.end.column - self.point.column).0\n-        } else {\n-            let cols_on_first_line = self.grid.columns.saturating_sub(self.point.column.0 + 1);\n-            let middle_lines = (self.end.line - self.point.line).0 as usize - 1;\n-            let cols_on_last_line = self.end.column + 1;\n-\n-            cols_on_first_line + middle_lines * self.grid.columns + cols_on_last_line.0\n-        };\n-\n-        (size, Some(size))\n+        (0, Some(1)) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Bidirectional iterator.\n pub trait BidirectionalIterator: Iterator {\n     fn prev(&mut self) -> Option<Self::Item>;\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+      "return_type": "-> (usize, Option<usize>)",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 628
+        },
+        "start": {
+          "column": 5,
+          "line": 612
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(1))",
+    "package": "alacritty_terminal",
+    "replacement": "(0, Some(1))",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 627
+      },
+      "start": {
+        "column": 9,
+        "line": 613
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, None)\n@@ -605,31 +605,17 @@\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n-        if self.point >= self.end {\n-            return (0, Some(0));\n-        }\n-\n-        let size = if self.point.line == self.end.line {\n-            (self.end.column - self.point.column).0\n-        } else {\n-            let cols_on_first_line = self.grid.columns.saturating_sub(self.point.column.0 + 1);\n-            let middle_lines = (self.end.line - self.point.line).0 as usize - 1;\n-            let cols_on_last_line = self.end.column + 1;\n-\n-            cols_on_first_line + middle_lines * self.grid.columns + cols_on_last_line.0\n-        };\n-\n-        (size, Some(size))\n+        (1, None) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Bidirectional iterator.\n pub trait BidirectionalIterator: Iterator {\n     fn prev(&mut self) -> Option<Self::Item>;\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+      "return_type": "-> (usize, Option<usize>)",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 628
+        },
+        "start": {
+          "column": 5,
+          "line": 612
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, None)",
+    "package": "alacritty_terminal",
+    "replacement": "(1, None)",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 627
+      },
+      "start": {
+        "column": 9,
+        "line": 613
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(0))\n@@ -605,31 +605,17 @@\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n-        if self.point >= self.end {\n-            return (0, Some(0));\n-        }\n-\n-        let size = if self.point.line == self.end.line {\n-            (self.end.column - self.point.column).0\n-        } else {\n-            let cols_on_first_line = self.grid.columns.saturating_sub(self.point.column.0 + 1);\n-            let middle_lines = (self.end.line - self.point.line).0 as usize - 1;\n-            let cols_on_last_line = self.end.column + 1;\n-\n-            cols_on_first_line + middle_lines * self.grid.columns + cols_on_last_line.0\n-        };\n-\n-        (size, Some(size))\n+        (1, Some(0)) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Bidirectional iterator.\n pub trait BidirectionalIterator: Iterator {\n     fn prev(&mut self) -> Option<Self::Item>;\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+      "return_type": "-> (usize, Option<usize>)",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 628
+        },
+        "start": {
+          "column": 5,
+          "line": 612
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(0))",
+    "package": "alacritty_terminal",
+    "replacement": "(1, Some(0))",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 627
+      },
+      "start": {
+        "column": 9,
+        "line": 613
+      }
+    }
+  },
+  {
+    "diff": "--- alacritty_terminal/src/grid/mod.rs\n+++ replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(1))\n@@ -605,31 +605,17 @@\n             },\n             _ => self.point.column += Column(1),\n         }\n \n         Some(Indexed { cell: &self.grid[self.point], point: self.point })\n     }\n \n     fn size_hint(&self) -> (usize, Option<usize>) {\n-        if self.point >= self.end {\n-            return (0, Some(0));\n-        }\n-\n-        let size = if self.point.line == self.end.line {\n-            (self.end.column - self.point.column).0\n-        } else {\n-            let cols_on_first_line = self.grid.columns.saturating_sub(self.point.column.0 + 1);\n-            let middle_lines = (self.end.line - self.point.line).0 as usize - 1;\n-            let cols_on_last_line = self.end.column + 1;\n-\n-            cols_on_first_line + middle_lines * self.grid.columns + cols_on_last_line.0\n-        };\n-\n-        (size, Some(size))\n+        (1, Some(1)) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Bidirectional iterator.\n pub trait BidirectionalIterator: Iterator {\n     fn prev(&mut self) -> Option<Self::Item>;\n }\n \n",
+    "file": "alacritty_terminal/src/grid/mod.rs",
+    "function": {
+      "function_name": "<impl Iterator for GridIterator<'a, T>>::size_hint",
+      "return_type": "-> (usize, Option<usize>)",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 628
+        },
+        "start": {
+          "column": 5,
+          "line": 612
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(1))",
+    "package": "alacritty_terminal",
+    "replacement": "(1, Some(1))",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 627
+      },
+      "start": {
+        "column": 9,
+        "line": 613
+      }
+    }
+  }
+]

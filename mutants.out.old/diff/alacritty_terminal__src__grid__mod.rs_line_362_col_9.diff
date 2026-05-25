@@ -1,0 +1,38 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::reset_region with ()
+@@ -354,34 +354,17 @@
+ 
+ impl<T> Grid<T> {
+     /// Reset a visible region within the grid.
+     pub fn reset_region<D, R: RangeBounds<Line>>(&mut self, bounds: R)
+     where
+         T: ResetDiscriminant<D> + GridCell + Default,
+         D: PartialEq,
+     {
+-        let start = match bounds.start_bound() {
+-            Bound::Included(line) => *line,
+-            Bound::Excluded(line) => *line + 1,
+-            Bound::Unbounded => Line(0),
+-        };
+-
+-        let end = match bounds.end_bound() {
+-            Bound::Included(line) => *line + 1,
+-            Bound::Excluded(line) => *line,
+-            Bound::Unbounded => Line(self.screen_lines() as i32),
+-        };
+-
+-        debug_assert!(start < self.screen_lines() as i32);
+-        debug_assert!(end <= self.screen_lines() as i32);
+-
+-        for line in (start.0..end.0).map(Line::from) {
+-            self.raw[line].reset(&self.cursor.template);
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     pub fn clear_history(&mut self) {
+         // Explicitly purge all lines from history.
+         self.raw.shrink_lines(self.history_size());
+ 
+         // Reset display offset.

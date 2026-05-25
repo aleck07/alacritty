@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::mode -> &TermMode with Box::leak(Box::new(Default::default()))
+@@ -702,17 +702,17 @@
+ 
+         // Resize damage information.
+         self.damage.resize(num_cols, num_lines);
+     }
+ 
+     /// Active terminal modes.
+     #[inline]
+     pub fn mode(&self) -> &TermMode {
+-        &self.mode
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Swap primary and alternate screen buffer.
+     pub fn swap_alt(&mut self) {
+         if !self.mode.contains(TermMode::ALT_SCREEN) {
+             // Set alt screen cursor to the current primary screen cursor.
+             self.inactive_grid.cursor = self.grid.cursor.clone();
+ 

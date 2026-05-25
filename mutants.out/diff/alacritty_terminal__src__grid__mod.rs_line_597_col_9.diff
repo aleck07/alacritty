@@ -1,0 +1,33 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with None
+@@ -589,29 +589,17 @@
+     }
+ }
+ 
+ impl<'a, T> Iterator for GridIterator<'a, T> {
+     type Item = Indexed<&'a T>;
+ 
+     fn next(&mut self) -> Option<Self::Item> {
+         // Stop once we've reached the end of the grid.
+-        if self.point >= self.end {
+-            return None;
+-        }
+-
+-        match self.point {
+-            Point { column, .. } if column >= self.grid.last_column() => {
+-                self.point.column = Column(0);
+-                self.point.line += 1;
+-            },
+-            _ => self.point.column += Column(1),
+-        }
+-
+-        Some(Indexed { cell: &self.grid[self.point], point: self.point })
++        None /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     fn size_hint(&self) -> (usize, Option<usize>) {
+         if self.point >= self.end {
+             return (0, Some(0));
+         }
+ 
+         let size = if self.point.line == self.end.line {

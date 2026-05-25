@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::exit with ()
+@@ -802,17 +802,17 @@
+         self.mark_fully_damaged();
+     }
+ 
+     #[inline]
+     pub fn exit(&mut self)
+     where
+         T: EventListener,
+     {
+-        self.event_proxy.send_event(Event::Exit);
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Toggle the vi mode.
+     #[inline]
+     pub fn toggle_vi_mode(&mut self)
+     where
+         T: EventListener,
+     {

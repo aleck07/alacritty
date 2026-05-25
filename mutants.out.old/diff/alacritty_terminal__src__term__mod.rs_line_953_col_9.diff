@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::colors -> &Colors with Box::leak(Box::new(Default::default()))
+@@ -945,17 +945,17 @@
+         if self.mode.contains(TermMode::VI) {
+             self.config.vi_mode_cursor_style.unwrap_or(cursor_style)
+         } else {
+             cursor_style
+         }
+     }
+ 
+     pub fn colors(&self) -> &Colors {
+-        &self.colors
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Insert a linebreak at the current cursor position.
+     #[inline]
+     fn wrapline(&mut self)
+     where
+         T: EventListener,
+     {

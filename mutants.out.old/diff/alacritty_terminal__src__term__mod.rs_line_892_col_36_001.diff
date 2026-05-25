@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace + with * in Term<T>::scroll_to_point
+@@ -884,17 +884,17 @@
+     pub fn scroll_to_point(&mut self, point: Point)
+     where
+         T: EventListener,
+     {
+         let display_offset = self.grid.display_offset() as i32;
+         let screen_lines = self.grid.screen_lines() as i32;
+ 
+         if point.line < -display_offset {
+-            let lines = point.line + display_offset;
++            let lines = point.line * /* ~ changed by cargo-mutants ~ */ display_offset;
+             self.scroll_display(Scroll::Delta(-lines.0));
+         } else if point.line >= (screen_lines - display_offset) {
+             let lines = point.line + display_offset - screen_lines + 1i32;
+             self.scroll_display(Scroll::Delta(-lines.0));
+         }
+     }
+ 
+     /// Jump to the end of a wide cell.

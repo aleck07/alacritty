@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace <impl Dimensions for Term<T>>::total_lines -> usize with 0
+@@ -1047,17 +1047,17 @@
+ 
+     #[inline]
+     fn screen_lines(&self) -> usize {
+         self.grid.screen_lines()
+     }
+ 
+     #[inline]
+     fn total_lines(&self) -> usize {
+-        self.grid.total_lines()
++        0 /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl<T: EventListener> Handler for Term<T> {
+     /// A character to be displayed.
+     #[inline(never)]
+     fn input(&mut self, c: char) {
+         // Number of cells the char will occupy.

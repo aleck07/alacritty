@@ -1,0 +1,91 @@
+
+*** alacritty_terminal/src/term/mod.rs:641:9: replace Term<T>::renderable_content -> RenderableContent<'_> with Default::default()
+
+*** mutation diff:
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::renderable_content -> RenderableContent<'_> with Default::default()
+@@ -633,17 +633,17 @@
+     }
+ 
+     /// Terminal content required for rendering.
+     #[inline]
+     pub fn renderable_content(&self) -> RenderableContent<'_>
+     where
+         T: EventListener,
+     {
+-        RenderableContent::new(self)
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Access to the raw grid data structure.
+     pub fn grid(&self) -> &Grid<Cell> {
+         &self.grid
+     }
+ 
+     /// Mutable access to the raw grid data structure.
+
+
+*** /usr/bin/cargo test --no-run --verbose --package=alacritty_terminal@0.26.1-dev
+       Fresh unicode-ident v1.0.19
+       Fresh proc-macro2 v1.0.101
+       Fresh quote v1.0.41
+       Fresh syn v2.0.106
+       Fresh serde_core v1.0.228
+       Fresh serde_derive v1.0.228
+       Fresh serde v1.0.228
+       Fresh memchr v2.7.6
+       Fresh linux-raw-sys v0.11.0
+       Fresh cfg-if v1.0.3
+       Fresh smallvec v1.15.1
+       Fresh scopeguard v1.2.0
+       Fresh regex-syntax v0.8.6
+       Fresh arrayvec v0.7.6
+       Fresh log v0.4.28
+       Fresh cursor-icon v1.2.0
+       Fresh itoa v1.0.15
+       Fresh base64 v0.22.1
+       Fresh bitflags v2.9.4
+       Fresh aho-corasick v1.1.3
+       Fresh lock_api v0.4.14
+       Fresh home v0.5.11
+       Fresh ryu v1.0.20
+       Fresh unicode-width v0.2.2
+       Fresh libc v0.2.176
+       Fresh rustix v1.1.2
+       Fresh regex-automata v0.4.11
+       Fresh vte v0.15.0
+       Fresh serde_json v1.0.145
+       Fresh signal-hook-registry v1.4.6
+       Fresh parking_lot_core v0.9.12
+       Fresh polling v3.11.0
+       Fresh rustix-openpty v0.2.0
+       Fresh signal-hook v0.4.3
+       Fresh parking_lot v0.12.5
+       Dirty alacritty_terminal v0.26.1-dev (/tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal): couldn't read metadata for file `target/debug/deps/libalacritty_terminal-6229d5949956ff13.rlib`
+   Compiling alacritty_terminal v0.26.1-dev (/tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal)
+     Running `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=d811fa027893fc62 -C extra-filename=-6229d5949956ff13 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rmeta --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rmeta --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rmeta --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rmeta --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rmeta --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rmeta --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rmeta --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rmeta --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rmeta --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rmeta --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rmeta --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rmeta --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rmeta --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rmeta`
+     Running `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=a475b2cee6ab0b99 -C extra-filename=-d7c97186e06105b6 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rlib --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rlib --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rlib --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rlib --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rlib --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rlib --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rlib --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rlib --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rlib --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rlib --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rlib --extern serde_json=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_json-820c9352692e393d.rlib --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rlib --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rlib --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rlib`
+error[E0277]: the trait bound `RenderableContent<'_>: std::default::Default` is not satisfied
+    --> alacritty_terminal/src/term/mod.rs:641:9
+     |
+ 641 |         Default::default() /* ~ changed by cargo-mutants ~ */
+     |         ^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+     |
+help: the trait `std::default::Default` is not implemented for `RenderableContent<'_>`
+    --> alacritty_terminal/src/term/mod.rs:2393:1
+     |
+2393 | pub struct RenderableContent<'a> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `alacritty_terminal` (lib) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=d811fa027893fc62 -C extra-filename=-6229d5949956ff13 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rmeta --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rmeta --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rmeta --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rmeta --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rmeta --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rmeta --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rmeta --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rmeta --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rmeta --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rmeta --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rmeta --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rmeta --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rmeta --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rmeta` (exit status: 1)
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `alacritty_terminal` (lib test) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=a475b2cee6ab0b99 -C extra-filename=-d7c97186e06105b6 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rlib --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rlib --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rlib --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rlib --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rlib --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rlib --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rlib --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rlib --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rlib --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rlib --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rlib --extern serde_json=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_json-820c9352692e393d.rlib --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rlib --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rlib --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rlib` (exit status: 1)
+
+*** result: Failure(101)

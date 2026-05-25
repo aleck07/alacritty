@@ -1,0 +1,40 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::swap_alt with ()
+@@ -707,36 +707,17 @@
+     /// Active terminal modes.
+     #[inline]
+     pub fn mode(&self) -> &TermMode {
+         &self.mode
+     }
+ 
+     /// Swap primary and alternate screen buffer.
+     pub fn swap_alt(&mut self) {
+-        if !self.mode.contains(TermMode::ALT_SCREEN) {
+-            // Set alt screen cursor to the current primary screen cursor.
+-            self.inactive_grid.cursor = self.grid.cursor.clone();
+-
+-            // Drop information about the primary screens saved cursor.
+-            self.grid.saved_cursor = self.grid.cursor.clone();
+-
+-            // Reset alternate screen contents.
+-            self.inactive_grid.reset_region(..);
+-        }
+-
+-        mem::swap(&mut self.keyboard_mode_stack, &mut self.inactive_keyboard_mode_stack);
+-        let keyboard_mode =
+-            self.keyboard_mode_stack.last().copied().unwrap_or(KeyboardModes::NO_MODE).into();
+-        self.set_keyboard_mode(keyboard_mode, KeyboardModesApplyBehavior::Replace);
+-
+-        mem::swap(&mut self.grid, &mut self.inactive_grid);
+-        self.mode ^= TermMode::ALT_SCREEN;
+-        self.selection = None;
+-        self.mark_fully_damaged();
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Scroll screen down.
+     ///
+     /// Text moves down; clear at bottom
+     /// Expects origin to be in scroll range.
+     #[inline]
+     fn scroll_down_relative(&mut self, origin: Line, mut lines: usize) {

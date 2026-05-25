@@ -1,0 +1,25 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::deccolm with ()
+@@ -790,21 +790,17 @@
+     }
+ 
+     fn deccolm(&mut self)
+     where
+         T: EventListener,
+     {
+         // Setting 132 column font makes no sense, but run the other side effects.
+         // Clear scrolling region.
+-        self.set_scrolling_region(1, None);
+-
+-        // Clear grid.
+-        self.grid.reset_region(..);
+-        self.mark_fully_damaged();
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     pub fn exit(&mut self)
+     where
+         T: EventListener,
+     {
+         self.event_proxy.send_event(Event::Exit);

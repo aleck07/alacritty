@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace && with || in <impl PartialEq for Grid<T>>::eq
+@@ -439,17 +439,17 @@
+         &mut self[point.line][point.column]
+     }
+ }
+ 
+ impl<T: PartialEq> PartialEq for Grid<T> {
+     fn eq(&self, other: &Self) -> bool {
+         // Compare struct fields and check result of grid comparison.
+         self.raw.eq(&other.raw)
+-            && self.columns.eq(&other.columns)
++            || /* ~ changed by cargo-mutants ~ */ self.columns.eq(&other.columns)
+             && self.lines.eq(&other.lines)
+             && self.display_offset.eq(&other.display_offset)
+     }
+ }
+ 
+ impl<T> Index<Line> for Grid<T> {
+     type Output = Row<T>;
+ 

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace <impl Dimensions for Term<T>>::screen_lines -> usize with 0
+@@ -1042,17 +1042,17 @@
+ impl<T> Dimensions for Term<T> {
+     #[inline]
+     fn columns(&self) -> usize {
+         self.grid.columns()
+     }
+ 
+     #[inline]
+     fn screen_lines(&self) -> usize {
+-        self.grid.screen_lines()
++        0 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn total_lines(&self) -> usize {
+         self.grid.total_lines()
+     }
+ }
+ 

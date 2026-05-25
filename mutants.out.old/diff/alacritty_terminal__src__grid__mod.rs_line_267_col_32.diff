@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace != with == in Grid<T>::scroll_up
+@@ -259,17 +259,17 @@
+             for i in (region.start.0..region.end.0).map(Line::from) {
+                 self.raw[i].reset(&self.cursor.template);
+             }
+ 
+             return;
+         }
+ 
+         // Update display offset when not pinned to active area.
+-        if self.display_offset != 0 {
++        if self.display_offset == /* ~ changed by cargo-mutants ~ */ 0 {
+             self.display_offset = min(self.display_offset + positions, self.max_scroll_limit);
+         }
+ 
+         // Only rotate the entire history if the active region starts at the top.
+         if region.start == 0 {
+             // Create scrollback for the new lines.
+             self.increase_scroll_limit(positions);
+ 

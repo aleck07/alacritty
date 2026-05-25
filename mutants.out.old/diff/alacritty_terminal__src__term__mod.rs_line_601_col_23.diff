@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace == with != in Term<T>::line_to_string
+@@ -593,17 +593,17 @@
+             if tab_mode {
+                 if self.tabs[column] || cell.c != ' ' {
+                     tab_mode = false;
+                 } else {
+                     continue;
+                 }
+             }
+ 
+-            if cell.c == '\t' {
++            if cell.c != /* ~ changed by cargo-mutants ~ */ '\t' {
+                 tab_mode = true;
+             }
+ 
+             if !cell.flags.intersects(Flags::WIDE_CHAR_SPACER | Flags::LEADING_WIDE_CHAR_SPACER) {
+                 // Push cells primary character.
+                 text.push(cell.c);
+ 
+                 // Push zero-width characters.

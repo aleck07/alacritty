@@ -1,0 +1,6 @@
+alacritty_terminal/src/grid/mod.rs:499:9: replace Dimensions::last_column -> Column with Default::default()
+alacritty_terminal/src/grid/mod.rs:511:9: replace Dimensions::bottommost_line -> Line with Default::default()
+alacritty_terminal/src/grid/mod.rs:534:9: replace <impl Dimensions for Grid<G>>::columns -> usize with 1
+alacritty_terminal/src/grid/mod.rs:583:9: replace GridIterator<'a, T>::point -> Point with Default::default()
+alacritty_terminal/src/grid/mod.rs:597:9: replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with None
+alacritty_terminal/src/grid/mod.rs:597:23: replace >= with < in <impl Iterator for GridIterator<'a, T>>::next

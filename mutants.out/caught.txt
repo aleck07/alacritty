@@ -1,0 +1,32 @@
+alacritty_terminal/src/grid/mod.rs:385:9: replace Grid<T>::clear_history with ()
+alacritty_terminal/src/grid/mod.rs:398:9: replace Grid<T>::initialize_all with ()
+alacritty_terminal/src/grid/mod.rs:401:51: replace - with + in Grid<T>::initialize_all
+alacritty_terminal/src/grid/mod.rs:401:51: replace - with / in Grid<T>::initialize_all
+alacritty_terminal/src/grid/mod.rs:407:9: replace Grid<T>::truncate with ()
+alacritty_terminal/src/grid/mod.rs:433:9: replace Grid<T>::display_offset -> usize with 0
+alacritty_terminal/src/grid/mod.rs:433:9: replace Grid<T>::display_offset -> usize with 1
+alacritty_terminal/src/grid/mod.rs:446:9: replace <impl PartialEq for Grid<T>>::eq -> bool with false
+alacritty_terminal/src/grid/mod.rs:499:31: replace - with + in Dimensions::last_column
+alacritty_terminal/src/grid/mod.rs:499:31: replace - with / in Dimensions::last_column
+alacritty_terminal/src/grid/mod.rs:505:9: replace Dimensions::topmost_line -> Line with Default::default()
+alacritty_terminal/src/grid/mod.rs:505:14: delete - in Dimensions::topmost_line
+alacritty_terminal/src/grid/mod.rs:511:41: replace - with + in Dimensions::bottommost_line
+alacritty_terminal/src/grid/mod.rs:511:41: replace - with / in Dimensions::bottommost_line
+alacritty_terminal/src/grid/mod.rs:517:9: replace Dimensions::history_size -> usize with 0
+alacritty_terminal/src/grid/mod.rs:517:9: replace Dimensions::history_size -> usize with 1
+alacritty_terminal/src/grid/mod.rs:524:9: replace <impl Dimensions for Grid<G>>::total_lines -> usize with 0
+alacritty_terminal/src/grid/mod.rs:524:9: replace <impl Dimensions for Grid<G>>::total_lines -> usize with 1
+alacritty_terminal/src/grid/mod.rs:529:9: replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 0
+alacritty_terminal/src/grid/mod.rs:529:9: replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 1
+alacritty_terminal/src/grid/mod.rs:534:9: replace <impl Dimensions for Grid<G>>::columns -> usize with 0
+alacritty_terminal/src/grid/mod.rs:602:37: replace match guard column >= self.grid.last_column() with true in <impl Iterator for GridIterator<'a, T>>::next
+alacritty_terminal/src/grid/mod.rs:602:37: replace match guard column >= self.grid.last_column() with false in <impl Iterator for GridIterator<'a, T>>::next
+alacritty_terminal/src/grid/mod.rs:602:44: replace >= with < in <impl Iterator for GridIterator<'a, T>>::next
+alacritty_terminal/src/grid/mod.rs:604:33: replace += with -= in <impl Iterator for GridIterator<'a, T>>::next
+alacritty_terminal/src/grid/mod.rs:606:36: replace += with -= in <impl Iterator for GridIterator<'a, T>>::next
+alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, None)
+alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(0))
+alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (0, Some(1))
+alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, None)
+alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(0))
+alacritty_terminal/src/grid/mod.rs:613:9: replace <impl Iterator for GridIterator<'a, T>>::size_hint -> (usize, Option<usize>) with (1, Some(1))

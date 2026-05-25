@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace - with / in Dimensions::last_column
+@@ -491,17 +491,17 @@
+     fn screen_lines(&self) -> usize;
+ 
+     /// Width of the terminal in columns.
+     fn columns(&self) -> usize;
+ 
+     /// Index for the last column.
+     #[inline]
+     fn last_column(&self) -> Column {
+-        Column(self.columns() - 1)
++        Column(self.columns() / /* ~ changed by cargo-mutants ~ */ 1)
+     }
+ 
+     /// Line farthest up in the grid history.
+     #[inline]
+     fn topmost_line(&self) -> Line {
+         Line(-(self.history_size() as i32))
+     }
+ 

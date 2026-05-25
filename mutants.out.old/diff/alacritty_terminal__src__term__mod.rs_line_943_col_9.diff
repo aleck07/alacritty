@@ -1,0 +1,27 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::cursor_style -> CursorStyle with Default::default()
+@@ -935,23 +935,17 @@
+         self.config.semantic_escape_chars = semantic_escape_chars.into();
+     }
+ 
+     /// Active terminal cursor style.
+     ///
+     /// While vi mode is active, this will automatically return the vi mode cursor style.
+     #[inline]
+     pub fn cursor_style(&self) -> CursorStyle {
+-        let cursor_style = self.cursor_style.unwrap_or(self.config.default_cursor_style);
+-
+-        if self.mode.contains(TermMode::VI) {
+-            self.config.vi_mode_cursor_style.unwrap_or(cursor_style)
+-        } else {
+-            cursor_style
+-        }
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     pub fn colors(&self) -> &Colors {
+         &self.colors
+     }
+ 
+     /// Insert a linebreak at the current cursor position.
+     #[inline]

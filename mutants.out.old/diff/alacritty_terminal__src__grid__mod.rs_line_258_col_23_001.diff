@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace - with / in Grid<T>::scroll_up
+@@ -250,17 +250,17 @@
+     ///
+     /// This is the performance-sensitive part of scrolling.
+     pub fn scroll_up<D>(&mut self, region: &Range<Line>, positions: usize)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {
+         // When rotating the entire region with fixed lines at the top, just reset everything.
+-        if region.end - region.start <= positions && region.start != 0 {
++        if region.end / /* ~ changed by cargo-mutants ~ */ region.start <= positions && region.start != 0 {
+             for i in (region.start.0..region.end.0).map(Line::from) {
+                 self.raw[i].reset(&self.cursor.template);
+             }
+ 
+             return;
+         }
+ 
+         // Update display offset when not pinned to active area.

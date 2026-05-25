@@ -1,0 +1,43 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::set_options with ()
+@@ -495,39 +495,17 @@
+         self.damage.full = true;
+     }
+ 
+     /// Set new options for the [`Term`].
+     pub fn set_options(&mut self, options: Config)
+     where
+         T: EventListener,
+     {
+-        let old_config = mem::replace(&mut self.config, options);
+-
+-        let title_event = match &self.title {
+-            Some(title) => Event::Title(title.clone()),
+-            None => Event::ResetTitle,
+-        };
+-
+-        self.event_proxy.send_event(title_event);
+-
+-        if self.mode.contains(TermMode::ALT_SCREEN) {
+-            self.inactive_grid.update_history(self.config.scrolling_history);
+-        } else {
+-            self.grid.update_history(self.config.scrolling_history);
+-        }
+-
+-        if self.config.kitty_keyboard != old_config.kitty_keyboard {
+-            self.keyboard_mode_stack = Vec::new();
+-            self.inactive_keyboard_mode_stack = Vec::new();
+-            self.mode.remove(TermMode::KITTY_KEYBOARD_PROTOCOL);
+-        }
+-
+-        // Damage everything on config updates.
+-        self.mark_fully_damaged();
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Convert the active selection to a String.
+     pub fn selection_to_string(&self) -> Option<String> {
+         let selection_range = self.selection.as_ref().and_then(|s| s.to_range(self))?;
+         let SelectionRange { start, end, .. } = selection_range;
+ 
+         let mut res = String::new();

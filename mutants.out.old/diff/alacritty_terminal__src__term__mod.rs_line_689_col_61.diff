@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete - in Term<T>::resize
+@@ -681,17 +681,17 @@
+         if old_cols != num_cols {
+             self.selection = None;
+ 
+             // Recreate tabs list.
+             self.tabs.resize(num_cols);
+         } else if let Some(selection) = self.selection.take() {
+             let max_lines = cmp::max(num_lines, old_lines) as i32;
+             let range = Line(0)..Line(max_lines);
+-            self.selection = selection.rotate(self, &range, -delta);
++            self.selection = selection.rotate(self, &range,  /* ~ changed by cargo-mutants ~ */delta);
+         }
+ 
+         // Clamp vi cursor to viewport.
+         let vi_point = self.vi_mode_cursor.point;
+         let viewport_top = Line(-(self.grid.display_offset() as i32));
+         let viewport_bottom = viewport_top + self.bottommost_line();
+         self.vi_mode_cursor.point.line =
+             cmp::max(cmp::min(vi_point.line, viewport_bottom), viewport_top);

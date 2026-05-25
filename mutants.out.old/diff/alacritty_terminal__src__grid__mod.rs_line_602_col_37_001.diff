@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace match guard column >= self.grid.last_column() with false in <impl Iterator for GridIterator<'a, T>>::next
+@@ -594,17 +594,17 @@
+ 
+     fn next(&mut self) -> Option<Self::Item> {
+         // Stop once we've reached the end of the grid.
+         if self.point >= self.end {
+             return None;
+         }
+ 
+         match self.point {
+-            Point { column, .. } if column >= self.grid.last_column() => {
++            Point { column, .. } if false /* ~ changed by cargo-mutants ~ */ => {
+                 self.point.column = Column(0);
+                 self.point.line += 1;
+             },
+             _ => self.point.column += Column(1),
+         }
+ 
+         Some(Indexed { cell: &self.grid[self.point], point: self.point })
+     }

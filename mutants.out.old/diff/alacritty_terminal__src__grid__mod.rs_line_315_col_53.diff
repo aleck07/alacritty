@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace - with + in Grid<T>::clear_viewport
+@@ -307,17 +307,17 @@
+     }
+ 
+     pub fn clear_viewport<D>(&mut self)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {
+         // Determine how many lines to scroll up by.
+-        let end = Point::new(Line(self.lines as i32 - 1), Column(self.columns()));
++        let end = Point::new(Line(self.lines as i32 + /* ~ changed by cargo-mutants ~ */ 1), Column(self.columns()));
+         let mut iter = self.iter_from(end);
+         while let Some(cell) = iter.prev() {
+             if !cell.is_empty() || cell.point.line < 0 {
+                 break;
+             }
+         }
+         debug_assert!(iter.point.line >= -1);
+         let positions = (iter.point.line.0 + 1) as usize;

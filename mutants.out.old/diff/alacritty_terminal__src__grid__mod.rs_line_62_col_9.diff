@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl Index<CharsetIndex> for Charsets>::index -> &StandardCharset with Box::leak(Box::new(Default::default()))
+@@ -54,17 +54,17 @@
+ 
+ #[derive(Debug, Default, Copy, Clone, PartialEq, Eq)]
+ pub struct Charsets([StandardCharset; 4]);
+ 
+ impl Index<CharsetIndex> for Charsets {
+     type Output = StandardCharset;
+ 
+     fn index(&self, index: CharsetIndex) -> &StandardCharset {
+-        &self.0[index as usize]
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl IndexMut<CharsetIndex> for Charsets {
+     fn index_mut(&mut self, index: CharsetIndex) -> &mut StandardCharset {
+         &mut self.0[index as usize]
+     }
+ }

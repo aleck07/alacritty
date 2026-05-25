@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace + with - in Grid<T>::scroll_down
+@@ -225,17 +225,17 @@
+ 
+             // Ensure all new lines are fully cleared.
+             for i in (0..positions).map(Line::from) {
+                 self.raw[i].reset(&self.cursor.template);
+             }
+ 
+             // Swap the fixed lines at the top back into position.
+             for i in (0..region.start.0).map(Line::from) {
+-                self.raw.swap(i, i + positions);
++                self.raw.swap(i, i - /* ~ changed by cargo-mutants ~ */ positions);
+             }
+         } else {
+             // Subregion rotation.
+             let range = (region.start + positions).0..region.end.0;
+             for line in range.rev().map(Line::from) {
+                 self.raw.swap(line, line - positions);
+             }
+ 

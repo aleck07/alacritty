@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace || with && in Term<T>::line_to_string
+@@ -610,17 +610,17 @@
+                 for c in cell.zerowidth().into_iter().flatten() {
+                     text.push(*c);
+                 }
+             }
+         }
+ 
+         if cols.end >= self.columns() - 1
+             && (line_length.0 == 0
+-                || !self.grid[line][line_length - 1].flags.contains(Flags::WRAPLINE))
++                && /* ~ changed by cargo-mutants ~ */ !self.grid[line][line_length - 1].flags.contains(Flags::WRAPLINE))
+         {
+             text.push('\n');
+         }
+ 
+         // If wide char is not part of the selection, but leading spacer is, include it.
+         if line_length == self.columns()
+             && line_length.0 >= 2
+             && grid_line[line_length - 1].flags.contains(Flags::LEADING_WIDE_CHAR_SPACER)

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::semantic_escape_chars -> &str with "xyzzy"
+@@ -922,17 +922,17 @@
+             _ => (),
+         }
+ 
+         point
+     }
+ 
+     #[inline]
+     pub fn semantic_escape_chars(&self) -> &str {
+-        &self.config.semantic_escape_chars
++        "xyzzy" /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[cfg(test)]
+     pub(crate) fn set_semantic_escape_chars(&mut self, semantic_escape_chars: &str) {
+         self.config.semantic_escape_chars = semantic_escape_chars.into();
+     }
+ 
+     /// Active terminal cursor style.

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace - with / in Grid<T>::clear_viewport
+@@ -322,17 +322,17 @@
+         debug_assert!(iter.point.line >= -1);
+         let positions = (iter.point.line.0 + 1) as usize;
+         let region = Line(0)..Line(self.lines as i32);
+ 
+         // Clear the viewport.
+         self.scroll_up(&region, positions);
+ 
+         // Reset rotated lines.
+-        for line in (0..(self.lines - positions)).map(Line::from) {
++        for line in (0..(self.lines / /* ~ changed by cargo-mutants ~ */ positions)).map(Line::from) {
+             self.raw[line].reset(&self.cursor.template);
+         }
+     }
+ 
+     /// Completely reset the grid state.
+     pub fn reset<D>(&mut self)
+     where
+         T: ResetDiscriminant<D>,

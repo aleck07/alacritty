@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace += with *= in Term<T>::expand_wide
+@@ -899,17 +899,17 @@
+ 
+     /// Jump to the end of a wide cell.
+     pub fn expand_wide(&self, mut point: Point, direction: Direction) -> Point {
+         let flags = self.grid[point.line][point.column].flags;
+ 
+         match direction {
+             Direction::Right if flags.contains(Flags::LEADING_WIDE_CHAR_SPACER) => {
+                 point.column = Column(1);
+-                point.line += 1;
++                point.line *= /* ~ changed by cargo-mutants ~ */ 1;
+             },
+             Direction::Right if flags.contains(Flags::WIDE_CHAR) => {
+                 point.column = cmp::min(point.column + 1, self.last_column());
+             },
+             Direction::Left if flags.intersects(Flags::WIDE_CHAR | Flags::WIDE_CHAR_SPACER) => {
+                 if flags.contains(Flags::WIDE_CHAR_SPACER) {
+                     point.column -= 1;
+                 }

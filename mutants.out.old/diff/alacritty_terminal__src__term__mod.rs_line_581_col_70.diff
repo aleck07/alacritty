@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace + with - in Term<T>::line_to_string
+@@ -573,17 +573,17 @@
+         &self,
+         line: Line,
+         mut cols: Range<Column>,
+         include_wrapped_wide: bool,
+     ) -> String {
+         let mut text = String::new();
+ 
+         let grid_line = &self.grid[line];
+-        let line_length = cmp::min(grid_line.line_length(), cols.end + 1);
++        let line_length = cmp::min(grid_line.line_length(), cols.end - /* ~ changed by cargo-mutants ~ */ 1);
+ 
+         // Include wide char when trailing spacer is selected.
+         if grid_line[cols.start].flags.contains(Flags::WIDE_CHAR_SPACER) {
+             cols.start -= 1;
+         }
+ 
+         let mut tab_mode = false;
+         for column in (cols.start.0..line_length.0).map(Column::from) {

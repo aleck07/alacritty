@@ -1,0 +1,30 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete match arm Some(Selection{ty:SelectionType::Block, ..}) in Term<T>::selection_to_string
+@@ -528,26 +528,17 @@
+     /// Convert the active selection to a String.
+     pub fn selection_to_string(&self) -> Option<String> {
+         let selection_range = self.selection.as_ref().and_then(|s| s.to_range(self))?;
+         let SelectionRange { start, end, .. } = selection_range;
+ 
+         let mut res = String::new();
+ 
+         match self.selection.as_ref() {
+-            Some(Selection { ty: SelectionType::Block, .. }) => {
+-                for line in (start.line.0..end.line.0).map(Line::from) {
+-                    res += self
+-                        .line_to_string(line, start.column..end.column, start.column.0 != 0)
+-                        .trim_end();
+-                    res += "\n";
+-                }
+-
+-                res += self.line_to_string(end.line, start.column..end.column, true).trim_end();
+-            },
++             /* ~ changed by cargo-mutants ~ */
+             Some(Selection { ty: SelectionType::Lines, .. }) => {
+                 res = self.bounds_to_string(start, end) + "\n";
+             },
+             _ => {
+                 res = self.bounds_to_string(start, end);
+             },
+         }
+ 

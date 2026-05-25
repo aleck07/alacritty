@@ -1,0 +1,106 @@
+alacritty_terminal/src/grid/mod.rs:155:9: replace Grid<T>::update_history with ()
+alacritty_terminal/src/grid/mod.rs:156:33: replace > with == in Grid<T>::update_history
+alacritty_terminal/src/grid/mod.rs:156:33: replace > with >= in Grid<T>::update_history
+alacritty_terminal/src/grid/mod.rs:157:56: replace - with + in Grid<T>::update_history
+alacritty_terminal/src/grid/mod.rs:157:56: replace - with / in Grid<T>::update_history
+alacritty_terminal/src/grid/mod.rs:197:23: replace - with + in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:209:34: replace == with != in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:258:23: replace - with + in Grid<T>::scroll_up
+alacritty_terminal/src/grid/mod.rs:258:67: replace != with == in Grid<T>::scroll_up
+alacritty_terminal/src/grid/mod.rs:285:36: replace + with - in Grid<T>::scroll_up
+alacritty_terminal/src/grid/mod.rs:364:44: replace + with - in Grid<T>::reset_region
+alacritty_terminal/src/grid/mod.rs:369:44: replace + with - in Grid<T>::reset_region
+alacritty_terminal/src/grid/mod.rs:424:69: replace - with + in Grid<T>::display_iter
+alacritty_terminal/src/grid/mod.rs:424:69: replace - with / in Grid<T>::display_iter
+alacritty_terminal/src/grid/mod.rs:424:37: delete - in Grid<T>::display_iter
+alacritty_terminal/src/grid/mod.rs:425:39: replace + with - in Grid<T>::display_iter
+alacritty_terminal/src/grid/mod.rs:446:9: replace <impl PartialEq for Grid<T>>::eq -> bool with true
+alacritty_terminal/src/grid/mod.rs:449:13: replace && with || in <impl PartialEq for Grid<T>>::eq
+alacritty_terminal/src/grid/mod.rs:448:13: replace && with || in <impl PartialEq for Grid<T>>::eq
+alacritty_terminal/src/grid/mod.rs:447:13: replace && with || in <impl PartialEq for Grid<T>>::eq
+alacritty_terminal/src/term/mod.rs:92:9: replace <impl From<KeyboardModes> for TermMode>::from -> Self with Default::default()
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with None
+alacritty_terminal/src/term/mod.rs:125:38: replace + with - in point_to_viewport
+alacritty_terminal/src/term/mod.rs:125:38: replace + with * in point_to_viewport
+alacritty_terminal/src/term/mod.rs:132:5: replace viewport_to_point -> Point with Default::default()
+alacritty_terminal/src/term/mod.rs:132:40: replace - with + in viewport_to_point
+alacritty_terminal/src/term/mod.rs:518:39: replace != with == in Term<T>::set_options
+alacritty_terminal/src/term/mod.rs:539:88: replace != with == in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:565:72: replace == with != in Term<T>::bounds_to_string
+alacritty_terminal/src/term/mod.rs:585:24: replace -= with += in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:594:38: replace || with && in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:594:48: replace != with == in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:605:63: replace | with & in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:605:63: replace | with ^ in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:624:24: replace == with != in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:625:30: replace >= with < in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:629:38: replace - with + in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:671:42: replace - with + in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:671:42: replace - with / in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:672:86: replace - with + in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:672:86: replace - with / in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:672:54: replace - with + in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:674:40: replace += with -= in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:677:26: delete ! in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:681:21: replace != with == in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:689:61: delete - in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:694:33: delete - in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:695:44: replace + with - in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:710:9: replace Term<T>::mode -> &TermMode with Box::leak(Box::new(Default::default()))
+alacritty_terminal/src/term/mod.rs:745:57: replace - with + in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:746:57: replace - with + in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:752:72: delete - in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:756:34: replace && with || in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:756:25: replace <= with > in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:756:48: replace > with == in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:756:48: replace > with < in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:756:48: replace > with >= in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:757:36: replace + with - in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:757:56: replace - with + in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:773:57: replace - with + in Term<T>::scroll_up_relative
+alacritty_terminal/src/term/mod.rs:786:27: replace && with || in Term<T>::scroll_up_relative
+alacritty_terminal/src/term/mod.rs:786:41: replace > with >= in Term<T>::scroll_up_relative
+alacritty_terminal/src/term/mod.rs:810:9: replace Term<T>::exit with ()
+alacritty_terminal/src/term/mod.rs:819:9: replace Term<T>::toggle_vi_mode with ()
+alacritty_terminal/src/term/mod.rs:819:19: replace ^= with |= in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:819:19: replace ^= with &= in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:823:44: replace > with == in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:823:44: replace > with < in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:823:44: replace > with >= in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:823:69: replace - with + in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:825:45: delete - in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:844:9: replace Term<T>::vi_motion with ()
+alacritty_terminal/src/term/mod.rs:844:12: delete ! in Term<T>::vi_motion
+alacritty_terminal/src/term/mod.rs:860:9: replace Term<T>::vi_goto_point with ()
+alacritty_terminal/src/term/mod.rs:872:9: replace Term<T>::vi_mode_recompute_selection with ()
+alacritty_terminal/src/term/mod.rs:872:12: delete ! in Term<T>::vi_mode_recompute_selection
+alacritty_terminal/src/term/mod.rs:877:69: delete ! in Term<T>::vi_mode_recompute_selection
+alacritty_terminal/src/term/mod.rs:891:23: replace < with <= in Term<T>::scroll_to_point
+alacritty_terminal/src/term/mod.rs:891:25: delete - in Term<T>::scroll_to_point
+alacritty_terminal/src/term/mod.rs:892:36: replace + with - in Term<T>::scroll_to_point
+alacritty_terminal/src/term/mod.rs:895:53: replace - with + in Term<T>::scroll_to_point
+alacritty_terminal/src/term/mod.rs:895:53: replace - with / in Term<T>::scroll_to_point
+alacritty_terminal/src/term/mod.rs:905:33: replace match guard flags.contains(Flags::LEADING_WIDE_CHAR_SPACER) with false in Term<T>::expand_wide
+alacritty_terminal/src/term/mod.rs:912:32: replace match guard flags.intersects(Flags::WIDE_CHAR | Flags::WIDE_CHAR_SPACER) with true in Term<T>::expand_wide
+alacritty_terminal/src/term/mod.rs:907:28: replace += with -= in Term<T>::expand_wide
+alacritty_terminal/src/term/mod.rs:912:66: replace | with ^ in Term<T>::expand_wide
+alacritty_terminal/src/term/mod.rs:943:9: replace Term<T>::cursor_style -> CursorStyle with Default::default()
+alacritty_terminal/src/term/mod.rs:953:9: replace Term<T>::colors -> &Colors with Box::leak(Box::new(Default::default()))
+alacritty_terminal/src/term/mod.rs:994:58: replace | with & in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:994:58: replace | with ^ in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:998:21: replace && with || in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:998:37: replace < with == in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:998:37: replace < with > in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:998:37: replace < with <= in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:999:52: replace + with - in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1000:36: replace > with == in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1000:36: replace > with < in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1000:36: replace > with >= in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1001:52: replace - with + in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1005:34: replace && with || in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1005:29: replace <= with > in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1005:48: replace != with == in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1007:38: replace - with + in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1030:9: replace Term<T>::set_keyboard_mode with ()
+alacritty_terminal/src/term/mod.rs:1030:37: replace & with | in Term<T>::set_keyboard_mode
+alacritty_terminal/src/term/mod.rs:1030:37: replace & with ^ in Term<T>::set_keyboard_mode

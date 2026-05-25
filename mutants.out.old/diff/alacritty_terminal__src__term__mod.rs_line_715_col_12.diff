@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete ! in Term<T>::swap_alt
+@@ -707,17 +707,17 @@
+     /// Active terminal modes.
+     #[inline]
+     pub fn mode(&self) -> &TermMode {
+         &self.mode
+     }
+ 
+     /// Swap primary and alternate screen buffer.
+     pub fn swap_alt(&mut self) {
+-        if !self.mode.contains(TermMode::ALT_SCREEN) {
++        if  /* ~ changed by cargo-mutants ~ */self.mode.contains(TermMode::ALT_SCREEN) {
+             // Set alt screen cursor to the current primary screen cursor.
+             self.inactive_grid.cursor = self.grid.cursor.clone();
+ 
+             // Drop information about the primary screens saved cursor.
+             self.grid.saved_cursor = self.grid.cursor.clone();
+ 
+             // Reset alternate screen contents.
+             self.inactive_grid.reset_region(..);

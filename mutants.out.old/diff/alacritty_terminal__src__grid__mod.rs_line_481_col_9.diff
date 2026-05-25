@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl IndexMut<Point> for Grid<T>>::index_mut -> &mut T with Box::leak(Box::new(Default::default()))
+@@ -473,17 +473,17 @@
+     fn index(&self, point: Point) -> &T {
+         &self[point.line][point.column]
+     }
+ }
+ 
+ impl<T> IndexMut<Point> for Grid<T> {
+     #[inline]
+     fn index_mut(&mut self, point: Point) -> &mut T {
+-        &mut self[point.line][point.column]
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// Grid dimensions.
+ pub trait Dimensions {
+     /// Total number of lines in the buffer, this includes scrollback and visible lines.
+     fn total_lines(&self) -> usize;
+ 

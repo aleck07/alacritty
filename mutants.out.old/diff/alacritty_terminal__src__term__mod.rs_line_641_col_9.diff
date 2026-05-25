@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::renderable_content -> RenderableContent<'_> with Default::default()
+@@ -633,17 +633,17 @@
+     }
+ 
+     /// Terminal content required for rendering.
+     #[inline]
+     pub fn renderable_content(&self) -> RenderableContent<'_>
+     where
+         T: EventListener,
+     {
+-        RenderableContent::new(self)
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Access to the raw grid data structure.
+     pub fn grid(&self) -> &Grid<Cell> {
+         &self.grid
+     }
+ 
+     /// Mutable access to the raw grid data structure.

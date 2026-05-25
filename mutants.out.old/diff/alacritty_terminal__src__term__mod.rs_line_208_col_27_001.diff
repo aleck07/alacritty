@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace + with * in <impl Iterator for TermDamageIterator<'_>>::next
+@@ -200,17 +200,17 @@
+ }
+ 
+ impl Iterator for TermDamageIterator<'_> {
+     type Item = LineDamageBounds;
+ 
+     fn next(&mut self) -> Option<Self::Item> {
+         self.line_damage.find_map(|line| {
+             line.is_damaged().then_some(LineDamageBounds::new(
+-                line.line + self.display_offset,
++                line.line * /* ~ changed by cargo-mutants ~ */ self.display_offset,
+                 line.left,
+                 line.right,
+             ))
+         })
+     }
+ }
+ 
+ /// State of the terminal damage.

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace >= with < in <impl Iterator for GridIterator<'a, T>>::next
+@@ -589,17 +589,17 @@
+     }
+ }
+ 
+ impl<'a, T> Iterator for GridIterator<'a, T> {
+     type Item = Indexed<&'a T>;
+ 
+     fn next(&mut self) -> Option<Self::Item> {
+         // Stop once we've reached the end of the grid.
+-        if self.point >= self.end {
++        if self.point < /* ~ changed by cargo-mutants ~ */ self.end {
+             return None;
+         }
+ 
+         match self.point {
+             Point { column, .. } if column >= self.grid.last_column() => {
+                 self.point.column = Column(0);
+                 self.point.line += 1;
+             },

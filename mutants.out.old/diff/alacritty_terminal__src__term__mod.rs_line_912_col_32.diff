@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace match guard flags.intersects(Flags::WIDE_CHAR | Flags::WIDE_CHAR_SPACER) with true in Term<T>::expand_wide
+@@ -904,17 +904,17 @@
+         match direction {
+             Direction::Right if flags.contains(Flags::LEADING_WIDE_CHAR_SPACER) => {
+                 point.column = Column(1);
+                 point.line += 1;
+             },
+             Direction::Right if flags.contains(Flags::WIDE_CHAR) => {
+                 point.column = cmp::min(point.column + 1, self.last_column());
+             },
+-            Direction::Left if flags.intersects(Flags::WIDE_CHAR | Flags::WIDE_CHAR_SPACER) => {
++            Direction::Left if true /* ~ changed by cargo-mutants ~ */ => {
+                 if flags.contains(Flags::WIDE_CHAR_SPACER) {
+                     point.column -= 1;
+                 }
+ 
+                 let prev = point.sub(self, Boundary::Grid, 1);
+                 if self.grid[prev].flags.contains(Flags::LEADING_WIDE_CHAR_SPACER) {
+                     point = prev;
+                 }

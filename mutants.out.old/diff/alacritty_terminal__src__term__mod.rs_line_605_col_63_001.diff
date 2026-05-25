@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace | with ^ in Term<T>::line_to_string
+@@ -597,17 +597,17 @@
+                     continue;
+                 }
+             }
+ 
+             if cell.c == '\t' {
+                 tab_mode = true;
+             }
+ 
+-            if !cell.flags.intersects(Flags::WIDE_CHAR_SPACER | Flags::LEADING_WIDE_CHAR_SPACER) {
++            if !cell.flags.intersects(Flags::WIDE_CHAR_SPACER ^ /* ~ changed by cargo-mutants ~ */ Flags::LEADING_WIDE_CHAR_SPACER) {
+                 // Push cells primary character.
+                 text.push(cell.c);
+ 
+                 // Push zero-width characters.
+                 for c in cell.zerowidth().into_iter().flatten() {
+                     text.push(*c);
+                 }
+             }

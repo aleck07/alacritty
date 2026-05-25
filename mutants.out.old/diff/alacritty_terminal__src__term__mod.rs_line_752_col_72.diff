@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete - in Term<T>::scroll_down_relative
+@@ -744,17 +744,17 @@
+ 
+         lines = cmp::min(lines, (self.scroll_region.end - self.scroll_region.start).0 as usize);
+         lines = cmp::min(lines, (self.scroll_region.end - origin).0 as usize);
+ 
+         let region = origin..self.scroll_region.end;
+ 
+         // Scroll selection.
+         self.selection =
+-            self.selection.take().and_then(|s| s.rotate(self, &region, -(lines as i32)));
++            self.selection.take().and_then(|s| s.rotate(self, &region,  /* ~ changed by cargo-mutants ~ */(lines as i32)));
+ 
+         // Scroll vi mode cursor.
+         let line = &mut self.vi_mode_cursor.point.line;
+         if region.start <= *line && region.end > *line {
+             *line = cmp::min(*line + lines, region.end - 1);
+         }
+ 
+         // Scroll between origin and bottom

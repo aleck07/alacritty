@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace TermDamageState::damage_line with ()
+@@ -250,17 +250,17 @@
+     #[inline]
+     fn damage_point(&mut self, point: Point<usize>) {
+         self.damage_line(point.line, point.column.0, point.column.0);
+     }
+ 
+     /// Expand `line`'s damage to span at least `left` to `right` column.
+     #[inline]
+     fn damage_line(&mut self, line: usize, left: usize, right: usize) {
+-        self.lines[line].expand(left, right);
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Reset information about terminal damage.
+     fn reset(&mut self, num_cols: usize) {
+         self.full = false;
+         self.lines.iter_mut().for_each(|line| line.reset(num_cols));
+     }
+ }

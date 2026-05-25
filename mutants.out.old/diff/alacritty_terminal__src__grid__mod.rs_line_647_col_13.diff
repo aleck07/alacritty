@@ -1,0 +1,22 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ delete match arm Point{column:Column(0), ..} in <impl BidirectionalIterator for GridIterator<'_, T>>::prev
+@@ -639,18 +639,15 @@
+         let last_column = self.grid.last_column();
+ 
+         // Stop once we've reached the end of the grid.
+         if self.point <= Point::new(topmost_line, Column(0)) {
+             return None;
+         }
+ 
+         match self.point {
+-            Point { column: Column(0), .. } => {
+-                self.point.column = last_column;
+-                self.point.line -= 1;
+-            },
++             /* ~ changed by cargo-mutants ~ */
+             _ => self.point.column -= Column(1),
+         }
+ 
+         Some(Indexed { cell: &self.grid[self.point], point: self.point })
+     }
+ }

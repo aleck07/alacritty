@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace == with != in Grid<T>::scroll_down
+@@ -201,17 +201,17 @@
+ 
+             return;
+         }
+ 
+         // Which implementation we can use depends on the existence of a scrollback history.
+         //
+         // Since a scrollback history prevents us from rotating the entire buffer downwards, we
+         // instead have to rely on a slower, swap-based implementation.
+-        if self.max_scroll_limit == 0 {
++        if self.max_scroll_limit != /* ~ changed by cargo-mutants ~ */ 0 {
+             // Swap the lines fixed at the bottom to their target positions after rotation.
+             //
+             // Since we've made sure that the rotation will never rotate away the entire region, we
+             // know that the position of the fixed lines before the rotation must already be
+             // visible.
+             //
+             // We need to start from the top, to make sure the fixed lines aren't swapped with each
+             // other.

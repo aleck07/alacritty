@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete - in Term<T>::resize
+@@ -686,17 +686,17 @@
+         } else if let Some(selection) = self.selection.take() {
+             let max_lines = cmp::max(num_lines, old_lines) as i32;
+             let range = Line(0)..Line(max_lines);
+             self.selection = selection.rotate(self, &range, -delta);
+         }
+ 
+         // Clamp vi cursor to viewport.
+         let vi_point = self.vi_mode_cursor.point;
+-        let viewport_top = Line(-(self.grid.display_offset() as i32));
++        let viewport_top = Line( /* ~ changed by cargo-mutants ~ */(self.grid.display_offset() as i32));
+         let viewport_bottom = viewport_top + self.bottommost_line();
+         self.vi_mode_cursor.point.line =
+             cmp::max(cmp::min(vi_point.line, viewport_bottom), viewport_top);
+         self.vi_mode_cursor.point.column = cmp::min(vi_point.column, self.last_column());
+ 
+         // Reset scrolling region.
+         self.scroll_region = Line(0)..Line(self.screen_lines() as i32);
+ 

@@ -1,0 +1,38 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::clear_viewport with ()
+@@ -307,34 +307,17 @@
+     }
+ 
+     pub fn clear_viewport<D>(&mut self)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {
+         // Determine how many lines to scroll up by.
+-        let end = Point::new(Line(self.lines as i32 - 1), Column(self.columns()));
+-        let mut iter = self.iter_from(end);
+-        while let Some(cell) = iter.prev() {
+-            if !cell.is_empty() || cell.point.line < 0 {
+-                break;
+-            }
+-        }
+-        debug_assert!(iter.point.line >= -1);
+-        let positions = (iter.point.line.0 + 1) as usize;
+-        let region = Line(0)..Line(self.lines as i32);
+-
+-        // Clear the viewport.
+-        self.scroll_up(&region, positions);
+-
+-        // Reset rotated lines.
+-        for line in (0..(self.lines - positions)).map(Line::from) {
+-            self.raw[line].reset(&self.cursor.template);
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Completely reset the grid state.
+     pub fn reset<D>(&mut self)
+     where
+         T: ResetDiscriminant<D>,
+         D: PartialEq,
+     {

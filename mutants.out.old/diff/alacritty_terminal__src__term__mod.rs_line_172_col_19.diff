@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace <= with > in LineDamageBounds::is_damaged
+@@ -164,17 +164,17 @@
+     #[inline]
+     pub fn expand(&mut self, left: usize, right: usize) {
+         self.left = cmp::min(self.left, left);
+         self.right = cmp::max(self.right, right);
+     }
+ 
+     #[inline]
+     pub fn is_damaged(&self) -> bool {
+-        self.left <= self.right
++        self.left > /* ~ changed by cargo-mutants ~ */ self.right
+     }
+ }
+ 
+ /// Terminal damage information collected since the last [`Term::reset_damage`] call.
+ #[derive(Debug)]
+ pub enum TermDamage<'a> {
+     /// The entire terminal is damaged.
+     Full,

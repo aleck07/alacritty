@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace |= with &= in Term<T>::set_keyboard_mode
+@@ -1030,17 +1030,17 @@
+         let active_mode = self.mode & TermMode::KITTY_KEYBOARD_PROTOCOL;
+         self.mode &= !TermMode::KITTY_KEYBOARD_PROTOCOL;
+         let new_mode = match apply {
+             KeyboardModesApplyBehavior::Replace => mode,
+             KeyboardModesApplyBehavior::Union => active_mode.union(mode),
+             KeyboardModesApplyBehavior::Difference => active_mode.difference(mode),
+         };
+         trace!("Setting keyboard mode to {new_mode:?}");
+-        self.mode |= new_mode;
++        self.mode &= /* ~ changed by cargo-mutants ~ */ new_mode;
+     }
+ }
+ 
+ impl<T> Dimensions for Term<T> {
+     #[inline]
+     fn columns(&self) -> usize {
+         self.grid.columns()
+     }

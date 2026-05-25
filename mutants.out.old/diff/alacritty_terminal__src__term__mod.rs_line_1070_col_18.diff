@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace == with != in <impl Handler for Term<T>>::input
+@@ -1062,17 +1062,17 @@
+     fn input(&mut self, c: char) {
+         // Number of cells the char will occupy.
+         let width = match c.width() {
+             Some(width) => width,
+             None => return,
+         };
+ 
+         // Handle zero-width characters.
+-        if width == 0 {
++        if width != /* ~ changed by cargo-mutants ~ */ 0 {
+             // Get previous column.
+             let mut column = self.grid.cursor.point.column;
+             if !self.grid.cursor.input_needs_wrap {
+                 column.0 = column.saturating_sub(1);
+             }
+ 
+             // Put zerowidth characters over first fullwidth character cell.
+             let line = self.grid.cursor.point.line;

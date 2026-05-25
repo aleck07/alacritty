@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace == with != in Term<T>::resize
+@@ -654,17 +654,17 @@
+     /// Resize terminal to new dimensions.
+     pub fn resize<S: Dimensions>(&mut self, size: S) {
+         let old_cols = self.columns();
+         let old_lines = self.screen_lines();
+ 
+         let num_cols = size.columns();
+         let num_lines = size.screen_lines();
+ 
+-        if old_cols == num_cols && old_lines == num_lines {
++        if old_cols != /* ~ changed by cargo-mutants ~ */ num_cols && old_lines == num_lines {
+             debug!("Term::resize dimensions unchanged");
+             return;
+         }
+ 
+         debug!("New num_cols is {num_cols} and num_lines is {num_lines}");
+ 
+         // Move vi mode cursor with the content.
+         let history_size = self.history_size();

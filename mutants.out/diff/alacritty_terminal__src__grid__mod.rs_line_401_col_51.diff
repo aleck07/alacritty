@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace - with + in Grid<T>::initialize_all
+@@ -393,17 +393,17 @@
+     pub fn initialize_all(&mut self)
+     where
+         T: GridCell + Default,
+     {
+         // Remove all cached lines to clear them of any content.
+         self.truncate();
+ 
+         // Initialize everything with empty new lines.
+-        self.raw.initialize(self.max_scroll_limit - self.history_size(), self.columns);
++        self.raw.initialize(self.max_scroll_limit + /* ~ changed by cargo-mutants ~ */ self.history_size(), self.columns);
+     }
+ 
+     /// This is used only for truncating before saving ref-tests.
+     #[inline]
+     pub fn truncate(&mut self) {
+         self.raw.truncate();
+     }
+ 

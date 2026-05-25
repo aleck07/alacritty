@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace LineDamageBounds::reset with ()
+@@ -153,17 +153,17 @@
+ 
+     #[inline]
+     pub fn undamaged(line: usize, num_cols: usize) -> Self {
+         Self { line, left: num_cols, right: 0 }
+     }
+ 
+     #[inline]
+     pub fn reset(&mut self, num_cols: usize) {
+-        *self = Self::undamaged(self.line, num_cols);
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     pub fn expand(&mut self, left: usize, right: usize) {
+         self.left = cmp::min(self.left, left);
+         self.right = cmp::max(self.right, right);
+     }
+ 

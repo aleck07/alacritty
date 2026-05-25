@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace LineDamageBounds::undamaged -> Self with Default::default()
+@@ -148,17 +148,17 @@
+ impl LineDamageBounds {
+     #[inline]
+     pub fn new(line: usize, left: usize, right: usize) -> Self {
+         Self { line, left, right }
+     }
+ 
+     #[inline]
+     pub fn undamaged(line: usize, num_cols: usize) -> Self {
+-        Self { line, left: num_cols, right: 0 }
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     pub fn reset(&mut self, num_cols: usize) {
+         *self = Self::undamaged(self.line, num_cols);
+     }
+ 
+     #[inline]

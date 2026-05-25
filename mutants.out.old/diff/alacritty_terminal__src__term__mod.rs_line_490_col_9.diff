@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::reset_damage with ()
+@@ -482,17 +482,17 @@
+         // NOTE: damage which changes all the content when the display offset is non-zero (e.g.
+         // scrolling) is handled via full damage.
+         let display_offset = self.grid().display_offset();
+         TermDamage::Partial(TermDamageIterator::new(&self.damage.lines, display_offset))
+     }
+ 
+     /// Resets the terminal damage information.
+     pub fn reset_damage(&mut self) {
+-        self.damage.reset(self.columns());
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn mark_fully_damaged(&mut self) {
+         self.damage.full = true;
+     }
+ 
+     /// Set new options for the [`Term`].

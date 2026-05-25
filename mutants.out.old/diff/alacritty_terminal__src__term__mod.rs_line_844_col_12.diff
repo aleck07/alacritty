@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete ! in Term<T>::vi_motion
+@@ -836,17 +836,17 @@
+ 
+     /// Move vi mode cursor.
+     #[inline]
+     pub fn vi_motion(&mut self, motion: ViMotion)
+     where
+         T: EventListener,
+     {
+         // Require vi mode to be active.
+-        if !self.mode.contains(TermMode::VI) {
++        if  /* ~ changed by cargo-mutants ~ */self.mode.contains(TermMode::VI) {
+             return;
+         }
+ 
+         // Move cursor.
+         self.vi_mode_cursor = self.vi_mode_cursor.motion(self, motion);
+         self.vi_mode_recompute_selection();
+     }
+ 

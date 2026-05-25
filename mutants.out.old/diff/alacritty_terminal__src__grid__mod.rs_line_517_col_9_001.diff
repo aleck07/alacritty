@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Dimensions::history_size -> usize with 1
+@@ -509,17 +509,17 @@
+     #[inline]
+     fn bottommost_line(&self) -> Line {
+         Line(self.screen_lines() as i32 - 1)
+     }
+ 
+     /// Number of invisible lines part of the scrollback history.
+     #[inline]
+     fn history_size(&self) -> usize {
+-        self.total_lines().saturating_sub(self.screen_lines())
++        1 /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl<G> Dimensions for Grid<G> {
+     #[inline]
+     fn total_lines(&self) -> usize {
+         self.raw.len()
+     }

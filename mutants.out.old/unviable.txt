@@ -1,0 +1,97 @@
+alacritty_terminal/src/grid/mod.rs:197:23: replace - with / in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:220:36: replace - with / in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:233:36: replace + with * in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:237:39: replace + with * in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:239:42: replace - with / in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:242:55: replace + with * in Grid<T>::scroll_down
+alacritty_terminal/src/grid/mod.rs:258:23: replace - with / in Grid<T>::scroll_up
+alacritty_terminal/src/grid/mod.rs:285:36: replace + with * in Grid<T>::scroll_up
+alacritty_terminal/src/grid/mod.rs:294:36: replace - with / in Grid<T>::scroll_up
+alacritty_terminal/src/grid/mod.rs:299:36: replace + with * in Grid<T>::scroll_up
+alacritty_terminal/src/grid/mod.rs:364:44: replace + with * in Grid<T>::reset_region
+alacritty_terminal/src/grid/mod.rs:369:44: replace + with * in Grid<T>::reset_region
+alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new()
+alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])
+alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::new(Default::default())
+alacritty_terminal/src/grid/mod.rs:413:9: replace Grid<T>::iter_from -> GridIterator<'_, T> with GridIterator::from(Default::default())
+alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new()
+alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from_iter([Default::default()])
+alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::new(Default::default())
+alacritty_terminal/src/grid/mod.rs:423:9: replace Grid<T>::display_iter -> GridIterator<'_, T> with GridIterator::from(Default::default())
+alacritty_terminal/src/grid/mod.rs:425:39: replace + with * in Grid<T>::display_iter
+alacritty_terminal/src/grid/mod.rs:438:9: replace Grid<T>::cursor_cell -> &mut T with Box::leak(Box::new(Default::default()))
+alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new()))
+alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))
+alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::new(Default::default())))
+alacritty_terminal/src/grid/mod.rs:458:9: replace <impl Index<Line> for Grid<T>>::index -> &Row<T> with Box::leak(Box::new(Row::from(Default::default())))
+alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new()))
+alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from_iter([Default::default()])))
+alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::new(Default::default())))
+alacritty_terminal/src/grid/mod.rs:465:9: replace <impl IndexMut<Line> for Grid<T>>::index_mut -> &mut Row<T> with Box::leak(Box::new(Row::from(Default::default())))
+alacritty_terminal/src/grid/mod.rs:474:9: replace <impl Index<Point> for Grid<T>>::index -> &T with Box::leak(Box::new(Default::default()))
+alacritty_terminal/src/grid/mod.rs:481:9: replace <impl IndexMut<Point> for Grid<T>>::index_mut -> &mut T with Box::leak(Box::new(Default::default()))
+alacritty_terminal/src/grid/mod.rs:564:9: replace <impl Deref for Indexed<T>>::deref -> &T with Box::leak(Box::new(Default::default()))
+alacritty_terminal/src/grid/mod.rs:588:9: replace GridIterator<'a, T>::cell -> &'a T with Box::leak(Box::new(Default::default()))
+alacritty_terminal/src/grid/mod.rs:597:9: replace <impl Iterator for GridIterator<'a, T>>::next -> Option<Self::Item> with Some(Default::default())
+alacritty_terminal/src/grid/mod.rs:604:33: replace += with *= in <impl Iterator for GridIterator<'a, T>>::next
+alacritty_terminal/src/grid/mod.rs:606:36: replace += with *= in <impl Iterator for GridIterator<'a, T>>::next
+alacritty_terminal/src/grid/mod.rs:618:30: replace - with / in <impl Iterator for GridIterator<'a, T>>::size_hint
+alacritty_terminal/src/grid/mod.rs:621:47: replace - with / in <impl Iterator for GridIterator<'a, T>>::size_hint
+alacritty_terminal/src/grid/mod.rs:622:53: replace + with * in <impl Iterator for GridIterator<'a, T>>::size_hint
+alacritty_terminal/src/grid/mod.rs:638:9: replace <impl BidirectionalIterator for GridIterator<'_, T>>::prev -> Option<Self::Item> with Some(Default::default())
+alacritty_terminal/src/grid/mod.rs:649:33: replace -= with /= in <impl BidirectionalIterator for GridIterator<'_, T>>::prev
+alacritty_terminal/src/grid/mod.rs:651:36: replace -= with /= in <impl BidirectionalIterator for GridIterator<'_, T>>::prev
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with Some(Point::new())
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with Some(Point::from_iter([0]))
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with Some(Point::new(0))
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with Some(Point::from(0))
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with Some(Point::from_iter([1]))
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with Some(Point::new(1))
+alacritty_terminal/src/term/mod.rs:125:5: replace point_to_viewport -> Option<Point<usize>> with Some(Point::from(1))
+alacritty_terminal/src/term/mod.rs:132:40: replace - with / in viewport_to_point
+alacritty_terminal/src/term/mod.rs:156:9: replace LineDamageBounds::undamaged -> Self with Default::default()
+alacritty_terminal/src/term/mod.rs:206:9: replace <impl Iterator for TermDamageIterator<'_>>::next -> Option<Self::Item> with Some(Default::default())
+alacritty_terminal/src/term/mod.rs:461:9: replace Term<T>::damage -> TermDamage<'_> with Default::default()
+alacritty_terminal/src/term/mod.rs:538:25: replace += with -= in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:538:25: replace += with *= in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:541:25: replace += with -= in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:541:25: replace += with *= in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:544:21: replace += with -= in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:544:21: replace += with *= in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:547:57: replace + with - in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:547:57: replace + with * in Term<T>::selection_to_string
+alacritty_terminal/src/term/mod.rs:565:17: replace += with -= in Term<T>::bounds_to_string
+alacritty_terminal/src/term/mod.rs:565:17: replace += with *= in Term<T>::bounds_to_string
+alacritty_terminal/src/term/mod.rs:581:70: replace + with * in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:585:24: replace -= with /= in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:618:49: replace - with / in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:626:38: replace - with / in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:629:38: replace - with / in Term<T>::line_to_string
+alacritty_terminal/src/term/mod.rs:641:9: replace Term<T>::renderable_content -> RenderableContent<'_> with Default::default()
+alacritty_terminal/src/term/mod.rs:646:9: replace Term<T>::grid -> &Grid<Cell> with Box::leak(Box::new(Grid::new()))
+alacritty_terminal/src/term/mod.rs:646:9: replace Term<T>::grid -> &Grid<Cell> with Box::leak(Box::new(Grid::from_iter([Default::default()])))
+alacritty_terminal/src/term/mod.rs:646:9: replace Term<T>::grid -> &Grid<Cell> with Box::leak(Box::new(Grid::new(Default::default())))
+alacritty_terminal/src/term/mod.rs:646:9: replace Term<T>::grid -> &Grid<Cell> with Box::leak(Box::new(Grid::from(Default::default())))
+alacritty_terminal/src/term/mod.rs:651:9: replace Term<T>::grid_mut -> &mut Grid<Cell> with Box::leak(Box::new(Grid::new()))
+alacritty_terminal/src/term/mod.rs:651:9: replace Term<T>::grid_mut -> &mut Grid<Cell> with Box::leak(Box::new(Grid::from_iter([Default::default()])))
+alacritty_terminal/src/term/mod.rs:651:9: replace Term<T>::grid_mut -> &mut Grid<Cell> with Box::leak(Box::new(Grid::new(Default::default())))
+alacritty_terminal/src/term/mod.rs:651:9: replace Term<T>::grid_mut -> &mut Grid<Cell> with Box::leak(Box::new(Grid::from(Default::default())))
+alacritty_terminal/src/term/mod.rs:674:40: replace += with *= in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:695:44: replace + with * in Term<T>::resize
+alacritty_terminal/src/term/mod.rs:745:57: replace - with / in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:746:57: replace - with / in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:757:36: replace + with * in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:757:56: replace - with / in Term<T>::scroll_down_relative
+alacritty_terminal/src/term/mod.rs:773:57: replace - with / in Term<T>::scroll_up_relative
+alacritty_terminal/src/term/mod.rs:787:36: replace - with / in Term<T>::scroll_up_relative
+alacritty_terminal/src/term/mod.rs:823:69: replace - with / in Term<T>::toggle_vi_mode
+alacritty_terminal/src/term/mod.rs:892:36: replace + with * in Term<T>::scroll_to_point
+alacritty_terminal/src/term/mod.rs:895:36: replace + with * in Term<T>::scroll_to_point
+alacritty_terminal/src/term/mod.rs:907:28: replace += with *= in Term<T>::expand_wide
+alacritty_terminal/src/term/mod.rs:910:54: replace + with * in Term<T>::expand_wide
+alacritty_terminal/src/term/mod.rs:914:34: replace -= with /= in Term<T>::expand_wide
+alacritty_terminal/src/term/mod.rs:970:40: replace + with * in Term<T>::wrapline
+alacritty_terminal/src/term/mod.rs:974:41: replace += with *= in Term<T>::wrapline
+alacritty_terminal/src/term/mod.rs:999:52: replace + with * in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1001:52: replace - with / in Term<T>::write_at_cursor
+alacritty_terminal/src/term/mod.rs:1007:38: replace - with / in Term<T>::write_at_cursor

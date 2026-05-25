@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace <impl Dimensions for Grid<G>>::screen_lines -> usize with 1
+@@ -521,17 +521,17 @@
+ impl<G> Dimensions for Grid<G> {
+     #[inline]
+     fn total_lines(&self) -> usize {
+         self.raw.len()
+     }
+ 
+     #[inline]
+     fn screen_lines(&self) -> usize {
+-        self.lines
++        1 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn columns(&self) -> usize {
+         self.columns
+     }
+ }
+ 

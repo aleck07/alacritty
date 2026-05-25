@@ -1,0 +1,29 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace Grid<T>::scroll_display with ()
+@@ -156,25 +156,17 @@
+         if current_history_size > history_size {
+             self.raw.shrink_lines(current_history_size - history_size);
+         }
+         self.display_offset = min(self.display_offset, history_size);
+         self.max_scroll_limit = history_size;
+     }
+ 
+     pub fn scroll_display(&mut self, scroll: Scroll) {
+-        self.display_offset = match scroll {
+-            Scroll::Delta(count) => {
+-                min(max((self.display_offset as i32) + count, 0) as usize, self.history_size())
+-            },
+-            Scroll::PageUp => min(self.display_offset + self.lines, self.history_size()),
+-            Scroll::PageDown => self.display_offset.saturating_sub(self.lines),
+-            Scroll::Top => self.history_size(),
+-            Scroll::Bottom => 0,
+-        };
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     fn increase_scroll_limit(&mut self, count: usize) {
+         let count = min(count, self.max_scroll_limit - self.history_size());
+         if count != 0 {
+             self.raw.initialize(count, self.columns);
+         }
+     }

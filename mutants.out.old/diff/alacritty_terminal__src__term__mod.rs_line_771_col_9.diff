@@ -1,0 +1,39 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::scroll_up_relative with ()
+@@ -763,35 +763,17 @@
+     }
+ 
+     /// Scroll screen up
+     ///
+     /// Text moves up; clear at top
+     /// Expects origin to be in scroll range.
+     #[inline]
+     fn scroll_up_relative(&mut self, origin: Line, mut lines: usize) {
+-        trace!("Scrolling up relative: origin={origin}, lines={lines}");
+-
+-        lines = cmp::min(lines, (self.scroll_region.end - self.scroll_region.start).0 as usize);
+-
+-        let region = origin..self.scroll_region.end;
+-
+-        // Scroll selection.
+-        self.selection = self.selection.take().and_then(|s| s.rotate(self, &region, lines as i32));
+-
+-        self.grid.scroll_up(&region, lines);
+-
+-        // Scroll vi mode cursor.
+-        let viewport_top = Line(-(self.grid.display_offset() as i32));
+-        let top = if region.start == 0 { viewport_top } else { region.start };
+-        let line = &mut self.vi_mode_cursor.point.line;
+-        if (top <= *line) && region.end > *line {
+-            *line = cmp::max(*line - lines, top);
+-        }
+-        self.mark_fully_damaged();
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     fn deccolm(&mut self)
+     where
+         T: EventListener,
+     {
+         // Setting 132 column font makes no sense, but run the other side effects.
+         // Clear scrolling region.

@@ -1,0 +1,340 @@
+
+*** baseline
+
+*** /usr/bin/cargo test --no-run --verbose --package=alacritty_terminal@0.26.1-dev
+   Compiling proc-macro2 v1.0.101
+   Compiling quote v1.0.41
+   Compiling unicode-ident v1.0.19
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling libc v0.2.176
+   Compiling rustix v1.1.2
+   Compiling memchr v2.7.6
+   Compiling parking_lot_core v0.9.12
+   Compiling cfg-if v1.0.3
+   Compiling linux-raw-sys v0.11.0
+   Compiling smallvec v1.15.1
+   Compiling scopeguard v1.2.0
+   Compiling signal-hook v0.4.3
+   Compiling arrayvec v0.7.6
+   Compiling log v0.4.28
+   Compiling serde_json v1.0.145
+     Running `rustc --crate-name build_script_build --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.101/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "nightly", "proc-macro", "span-locations"))' -C metadata=2ece52e0bead7c42 -C extra-filename=-ddb45498d69ecd21 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/proc-macro2-ddb45498d69ecd21 -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/quote-1.0.41/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "proc-macro"))' -C metadata=6f3970a3792e03f9 -C extra-filename=-47402b1da15ef9c8 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/quote-47402b1da15ef9c8 -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name unicode_ident --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.19/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c668178a5e7fda64 -C extra-filename=-7515363b9ba26880 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.228/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg 'feature="rc"' --cfg 'feature="result"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "rc", "result", "std", "unstable"))' -C metadata=d8b2099cbb8bec7d -C extra-filename=-c6a33010f1d11bac --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/serde_core-c6a33010f1d11bac -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg 'feature="default"' --cfg 'feature="derive"' --cfg 'feature="rc"' --cfg 'feature="serde_derive"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "derive", "rc", "serde_derive", "std", "unstable"))' -C metadata=ee4646b39e76ae64 -C extra-filename=-67858affa737c991 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/serde-67858affa737c991 -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.176/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no '--allow=clippy::used_underscore_binding' --allow=unused_qualifications '--warn=clippy::unnecessary_semicolon' '--allow=clippy::unnecessary_cast' '--allow=clippy::uninlined_format_args' '--warn=clippy::ptr_as_ptr' '--allow=clippy::non_minimal_cfg' '--allow=clippy::missing_safety_doc' '--warn=clippy::map_unwrap_or' '--warn=clippy::manual_assert' '--allow=clippy::identity_op' '--warn=clippy::explicit_iter_loop' '--allow=clippy::expl_impl_clone_on_copy' --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("align", "const-extern-fn", "default", "extra_traits", "rustc-dep-of-std", "rustc-std-workspace-core", "std", "use_std"))' -C metadata=9dc59acaa37ca0e1 -C extra-filename=-e9cd014f15ec94eb --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/libc-e9cd014f15ec94eb -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.2/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --warn=unexpected_cfgs --check-cfg 'cfg(alloc_c_string)' --check-cfg 'cfg(alloc_ffi)' --check-cfg 'cfg(apple)' --check-cfg 'cfg(asm_experimental_arch)' --check-cfg 'cfg(bsd)' --check-cfg 'cfg(core_c_str)' --check-cfg 'cfg(core_ffi_c)' --check-cfg 'cfg(core_intrinsics)' --check-cfg 'cfg(criterion)' --check-cfg 'cfg(document_experimental_runtime_api)' --check-cfg 'cfg(error_in_core)' --check-cfg 'cfg(fix_y2038)' --check-cfg 'cfg(freebsdlike)' --check-cfg 'cfg(libc)' --check-cfg 'cfg(linux_kernel)' --check-cfg 'cfg(linux_like)' --check-cfg 'cfg(linux_raw)' --check-cfg 'cfg(linux_raw_dep)' --check-cfg 'cfg(lower_upper_exp_for_non_zero)' --check-cfg 'cfg(netbsdlike)' --check-cfg 'cfg(rustc_attrs)' --check-cfg 'cfg(rustc_diagnostics)' --check-cfg 'cfg(solarish)' --check-cfg 'cfg(staged_api)' --check-cfg 'cfg(static_assertions)' --check-cfg 'cfg(thumb_mode)' --check-cfg 'cfg(wasi)' --check-cfg 'cfg(wasi_ext)' --check-cfg 'cfg(wasip2)' --check-cfg 'cfg(target_arch, values("xtensa"))' --check-cfg 'cfg(target_os, values("cygwin"))' --cfg 'feature="alloc"' --cfg 'feature="event"' --cfg 'feature="fs"' --cfg 'feature="pipe"' --cfg 'feature="process"' --cfg 'feature="pty"' --cfg 'feature="std"' --cfg 'feature="stdio"' --cfg 'feature="termios"' --cfg 'feature="time"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("all-apis", "alloc", "core", "default", "event", "fs", "io_uring", "libc", "libc_errno", "linux_4_11", "linux_5_1", "linux_5_11", "linux_latest", "mm", "mount", "net", "param", "pipe", "process", "pty", "rand", "runtime", "rustc-dep-of-std", "rustc-std-workspace-alloc", "shm", "std", "stdio", "system", "termios", "thread", "time", "try_close", "use-explicitly-provided-auxv", "use-libc", "use-libc-auxv"))' -C metadata=963df58decda2a10 -C extra-filename=-b240bbadc93b3d27 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/rustix-b240bbadc93b3d27 -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name memchr --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/memchr-2.7.6/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="alloc"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "core", "default", "libc", "logging", "rustc-dep-of-std", "std", "use_std"))' -C metadata=e6fb816ce89e92e4 -C extra-filename=-214111ec5393096c --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.9.12/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("backtrace", "deadlock_detection", "nightly", "petgraph"))' -C metadata=2fee8a213ef436df -C extra-filename=-c8d9fae7937ecef4 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/parking_lot_core-c8d9fae7937ecef4 -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name cfg_if --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cfg-if-1.0.3/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("core", "rustc-dep-of-std"))' -C metadata=048042aef96a521c -C extra-filename=-2e8bd697bc46a9da --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name linux_raw_sys --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.11.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --warn=unexpected_cfgs --check-cfg 'cfg(target_arch, values("xtensa"))' --cfg 'feature="auxvec"' --cfg 'feature="elf"' --cfg 'feature="errno"' --cfg 'feature="general"' --cfg 'feature="ioctl"' --cfg 'feature="no_std"' --cfg 'feature="prctl"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("auxvec", "bootparam", "btrfs", "core", "default", "elf", "elf_uapi", "errno", "general", "if_arp", "if_ether", "if_packet", "image", "io_uring", "ioctl", "landlock", "loop_device", "mempolicy", "net", "netlink", "no_std", "prctl", "ptrace", "rustc-dep-of-std", "std", "system", "xdp"))' -C metadata=c07d7eb28070af4f -C extra-filename=-b5e88eaa73e6299b --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name smallvec --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smallvec-1.15.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arbitrary", "bincode", "const_generics", "const_new", "debugger_visualizer", "drain_filter", "drain_keep_rest", "impl_bincode", "malloc_size_of", "may_dangle", "serde", "specialization", "union", "unty", "write"))' -C metadata=674ce5e38a51eea0 -C extra-filename=-7933b4a578e81283 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-0.4.3/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg 'feature="channel"' --cfg 'feature="default"' --cfg 'feature="iterator"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("cc", "channel", "default", "extended-siginfo", "extended-siginfo-raw", "iterator"))' -C metadata=df4b06790fb80cce -C extra-filename=-20f297a9548db1aa --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/signal-hook-20f297a9548db1aa -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name arrayvec --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.6/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("borsh", "default", "serde", "std", "zeroize"))' -C metadata=0760c2ca3d4c0319 -C extra-filename=-20541d1e2ffbadff --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name log --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.28/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("kv", "kv_serde", "kv_std", "kv_sval", "kv_unstable", "kv_unstable_serde", "kv_unstable_std", "kv_unstable_sval", "max_level_debug", "max_level_error", "max_level_info", "max_level_off", "max_level_trace", "max_level_warn", "release_max_level_debug", "release_max_level_error", "release_max_level_info", "release_max_level_off", "release_max_level_trace", "release_max_level_warn", "serde", "std", "sval", "sval_ref", "value-bag"))' -C metadata=0e14fe7f43e4a3fd -C extra-filename=-fdb1ad36af074149 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name build_script_build --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.145/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "arbitrary_precision", "default", "float_roundtrip", "indexmap", "preserve_order", "raw_value", "std", "unbounded_depth"))' -C metadata=9126086fb40bdf93 -C extra-filename=-b3f021134e498582 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/serde_json-b3f021134e498582 -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `rustc --crate-name scopeguard --edition=2015 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/scopeguard-1.2.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "use_std"))' -C metadata=6d0825471e7a073b -C extra-filename=-da354903778b0337 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+   Compiling cursor-icon v1.2.0
+     Running `rustc --crate-name cursor_icon --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cursor-icon-1.2.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "serde", "std"))' -C metadata=f11cdc433018fe32 -C extra-filename=-4ce9aa662e3adc96 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+   Compiling regex-syntax v0.8.6
+     Running `rustc --crate-name regex_syntax --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/regex-syntax-0.8.6/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="std"' --cfg 'feature="unicode"' --cfg 'feature="unicode-age"' --cfg 'feature="unicode-bool"' --cfg 'feature="unicode-case"' --cfg 'feature="unicode-gencat"' --cfg 'feature="unicode-perl"' --cfg 'feature="unicode-script"' --cfg 'feature="unicode-segment"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arbitrary", "default", "std", "unicode", "unicode-age", "unicode-bool", "unicode-case", "unicode-gencat", "unicode-perl", "unicode-script", "unicode-segment"))' -C metadata=2747b5a98c04c353 -C extra-filename=-0d7ebd9d89d430e4 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+   Compiling lock_api v0.4.14
+     Running `rustc --crate-name lock_api --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/lock_api-0.4.14/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="atomic_usize"' --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arc_lock", "atomic_usize", "default", "nightly", "owning_ref", "serde"))' -C metadata=35a73dabb655c79f -C extra-filename=-aaa41d218ac53dab --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern scopeguard=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libscopeguard-da354903778b0337.rmeta --cap-lints allow`
+   Compiling home v0.5.11
+     Running `rustc --crate-name home --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/home-0.5.11/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 '--allow=clippy::all' '--warn=clippy::correctness' '--warn=clippy::self_named_module_files' --warn=rust_2018_idioms '--allow=rustdoc::private_intra_doc_links' '--warn=clippy::print_stdout' '--warn=clippy::print_stderr' '--warn=clippy::disallowed_methods' '--warn=clippy::dbg_macro' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=407ca1ada7ff3823 -C extra-filename=-7b30456903ca39f5 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+   Compiling base64 v0.22.1
+     Running `rustc --crate-name base64 --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/base64-0.22.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="alloc"' --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "std"))' -C metadata=7ba2798cab10afe7 -C extra-filename=-316de82b0132d749 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+   Compiling ryu v1.0.20
+     Running `rustc --crate-name ryu --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ryu-1.0.20/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("no-panic", "small"))' -C metadata=1a9cb47894fd16f3 -C extra-filename=-a11c234f1f89613f --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+   Compiling unicode-width v0.2.2
+     Running `rustc --crate-name unicode_width --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-width-0.2.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="cjk"' --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("cjk", "core", "default", "no_std", "rustc-dep-of-std", "std"))' -C metadata=df8e303dcf9da06e -C extra-filename=-e937e9f7c0bdc1a3 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+   Compiling itoa v1.0.15
+     Running `rustc --crate-name itoa --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.15/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("no-panic"))' -C metadata=f8bed856975c886e -C extra-filename=-0598dc860437c1df --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/serde_json-b3f021134e498582/build-script-build`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/signal-hook-20f297a9548db1aa/build-script-build`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/serde-67858affa737c991/build-script-build`
+   Compiling aho-corasick v1.1.3
+     Running `rustc --crate-name aho_corasick --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/aho-corasick-1.1.3/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="perf-literal"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "logging", "perf-literal", "std"))' -C metadata=2bc78c7936907e8c -C extra-filename=-fc23bcbb7a02f3a2 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern memchr=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libmemchr-214111ec5393096c.rmeta --cap-lints allow`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/parking_lot_core-c8d9fae7937ecef4/build-script-build`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/proc-macro2-ddb45498d69ecd21/build-script-build`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/quote-47402b1da15ef9c8/build-script-build`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/serde_core-c6a33010f1d11bac/build-script-build`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/libc-e9cd014f15ec94eb/build-script-build`
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/build/rustix-b240bbadc93b3d27/build-script-build`
+     Running `rustc --crate-name serde_core --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.228/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="rc"' --cfg 'feature="result"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "rc", "result", "std", "unstable"))' -C metadata=283d9d3f7c128328 -C extra-filename=-a87b848b9b667eff --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow --check-cfg 'cfg(if_docsrs_then_no_serde_core)' --check-cfg 'cfg(no_core_cstr)' --check-cfg 'cfg(no_core_error)' --check-cfg 'cfg(no_core_net)' --check-cfg 'cfg(no_core_num_saturating)' --check-cfg 'cfg(no_diagnostic_namespace)' --check-cfg 'cfg(no_serde_derive)' --check-cfg 'cfg(no_std_atomic)' --check-cfg 'cfg(no_std_atomic64)' --check-cfg 'cfg(no_target_has_atomic)'`
+     Running `rustc --crate-name proc_macro2 --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.101/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "nightly", "proc-macro", "span-locations"))' -C metadata=4a2990c4e5ff3cd3 -C extra-filename=-78d1430ec1863aaf --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern unicode_ident=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_ident-7515363b9ba26880.rmeta --cap-lints allow --cfg wrap_proc_macro --cfg proc_macro_span_location --cfg proc_macro_span_file --check-cfg 'cfg(fuzzing)' --check-cfg 'cfg(no_is_available)' --check-cfg 'cfg(no_literal_byte_character)' --check-cfg 'cfg(no_literal_c_string)' --check-cfg 'cfg(no_source_text)' --check-cfg 'cfg(proc_macro_span)' --check-cfg 'cfg(proc_macro_span_file)' --check-cfg 'cfg(proc_macro_span_location)' --check-cfg 'cfg(procmacro2_backtrace)' --check-cfg 'cfg(procmacro2_build_probe)' --check-cfg 'cfg(procmacro2_nightly_testing)' --check-cfg 'cfg(procmacro2_semver_exempt)' --check-cfg 'cfg(randomize_layout)' --check-cfg 'cfg(span_locations)' --check-cfg 'cfg(super_unstable)' --check-cfg 'cfg(wrap_proc_macro)'`
+     Running `rustc --crate-name libc --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.176/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 '--allow=clippy::used_underscore_binding' --allow=unused_qualifications '--warn=clippy::unnecessary_semicolon' '--allow=clippy::unnecessary_cast' '--allow=clippy::uninlined_format_args' '--warn=clippy::ptr_as_ptr' '--allow=clippy::non_minimal_cfg' '--allow=clippy::missing_safety_doc' '--warn=clippy::map_unwrap_or' '--warn=clippy::manual_assert' '--allow=clippy::identity_op' '--warn=clippy::explicit_iter_loop' '--allow=clippy::expl_impl_clone_on_copy' --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("align", "const-extern-fn", "default", "extra_traits", "rustc-dep-of-std", "rustc-std-workspace-core", "std", "use_std"))' -C metadata=4728ed4d4571be67 -C extra-filename=-1a7c3dd5ef51ba11 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --cap-lints allow --cfg freebsd12 --check-cfg 'cfg(emscripten_old_stat_abi)' --check-cfg 'cfg(espidf_time32)' --check-cfg 'cfg(freebsd10)' --check-cfg 'cfg(freebsd11)' --check-cfg 'cfg(freebsd12)' --check-cfg 'cfg(freebsd13)' --check-cfg 'cfg(freebsd14)' --check-cfg 'cfg(freebsd15)' --check-cfg 'cfg(gnu_file_offset_bits64)' --check-cfg 'cfg(gnu_time_bits64)' --check-cfg 'cfg(libc_deny_warnings)' --check-cfg 'cfg(libc_thread_local)' --check-cfg 'cfg(linux_time_bits64)' --check-cfg 'cfg(musl_v1_2_3)' --check-cfg 'cfg(target_os,values("switch","aix","ohos","hurd","rtems","visionos","nuttx","cygwin"))' --check-cfg 'cfg(target_env,values("illumos","wasi","aix","ohos","nto71_iosock","nto80"))' --check-cfg 'cfg(target_arch,values("loongarch64","mips32r6","mips64r6","csky"))'`
+     Running `rustc --crate-name quote --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/quote-1.0.41/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "proc-macro"))' -C metadata=63ccb4b3a5292aee -C extra-filename=-881d6924d2f1be56 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern proc_macro2=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libproc_macro2-78d1430ec1863aaf.rmeta --cap-lints allow --check-cfg 'cfg(no_diagnostic_namespace)'`
+   Compiling syn v2.0.106
+     Running `rustc --crate-name syn --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/syn-2.0.106/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --cfg 'feature="clone-impls"' --cfg 'feature="derive"' --cfg 'feature="parsing"' --cfg 'feature="printing"' --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("clone-impls", "default", "derive", "extra-traits", "fold", "full", "parsing", "printing", "proc-macro", "test", "visit", "visit-mut"))' -C metadata=c63d9079536953ec -C extra-filename=-948f8d5aef639a75 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern proc_macro2=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libproc_macro2-78d1430ec1863aaf.rmeta --extern quote=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libquote-881d6924d2f1be56.rmeta --extern unicode_ident=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_ident-7515363b9ba26880.rmeta --cap-lints allow`
+   Compiling signal-hook-registry v1.4.6
+     Running `rustc --crate-name parking_lot_core --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot_core-0.9.12/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("backtrace", "deadlock_detection", "nightly", "petgraph"))' -C metadata=9c98e69d4a2f0208 -C extra-filename=-3b54e71ca0a3b47a --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern cfg_if=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libcfg_if-2e8bd697bc46a9da.rmeta --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rmeta --extern smallvec=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsmallvec-7933b4a578e81283.rmeta --cap-lints allow --check-cfg 'cfg(tsan_enabled)'`
+     Running `rustc --crate-name signal_hook_registry --edition=2015 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.6/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=52068a6f01511fa0 -C extra-filename=-8968ff9d1701098d --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rmeta --cap-lints allow`
+     Running `rustc --crate-name signal_hook --edition=2018 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-0.4.3/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="channel"' --cfg 'feature="default"' --cfg 'feature="iterator"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("cc", "channel", "default", "extended-siginfo", "extended-siginfo-raw", "iterator"))' -C metadata=76ead549fd0d5d2d -C extra-filename=-15dd87e9b7430c77 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rmeta --extern signal_hook_registry=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook_registry-8968ff9d1701098d.rmeta --cap-lints allow`
+   Compiling parking_lot v0.12.5
+     Running `rustc --crate-name parking_lot --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parking_lot-0.12.5/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arc_lock", "deadlock_detection", "default", "hardware-lock-elision", "nightly", "owning_ref", "send_guard", "serde"))' -C metadata=e89d6e19e8851ccf -C extra-filename=-e9e5e17b7ab3a8fb --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern lock_api=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblock_api-aaa41d218ac53dab.rmeta --extern parking_lot_core=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot_core-3b54e71ca0a3b47a.rmeta --cap-lints allow`
+   Compiling regex-automata v0.4.11
+     Running `rustc --crate-name regex_automata --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/regex-automata-0.4.11/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="alloc"' --cfg 'feature="default"' --cfg 'feature="dfa"' --cfg 'feature="dfa-build"' --cfg 'feature="dfa-onepass"' --cfg 'feature="dfa-search"' --cfg 'feature="hybrid"' --cfg 'feature="meta"' --cfg 'feature="nfa"' --cfg 'feature="nfa-backtrack"' --cfg 'feature="nfa-pikevm"' --cfg 'feature="nfa-thompson"' --cfg 'feature="perf"' --cfg 'feature="perf-inline"' --cfg 'feature="perf-literal"' --cfg 'feature="perf-literal-multisubstring"' --cfg 'feature="perf-literal-substring"' --cfg 'feature="std"' --cfg 'feature="syntax"' --cfg 'feature="unicode"' --cfg 'feature="unicode-age"' --cfg 'feature="unicode-bool"' --cfg 'feature="unicode-case"' --cfg 'feature="unicode-gencat"' --cfg 'feature="unicode-perl"' --cfg 'feature="unicode-script"' --cfg 'feature="unicode-segment"' --cfg 'feature="unicode-word-boundary"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "dfa", "dfa-build", "dfa-onepass", "dfa-search", "hybrid", "internal-instrument", "internal-instrument-pikevm", "logging", "meta", "nfa", "nfa-backtrack", "nfa-pikevm", "nfa-thompson", "perf", "perf-inline", "perf-literal", "perf-literal-multisubstring", "perf-literal-substring", "std", "syntax", "unicode", "unicode-age", "unicode-bool", "unicode-case", "unicode-gencat", "unicode-perl", "unicode-script", "unicode-segment", "unicode-word-boundary"))' -C metadata=a8abc0959bff5e10 -C extra-filename=-1096e88678764534 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern aho_corasick=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libaho_corasick-fc23bcbb7a02f3a2.rmeta --extern memchr=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libmemchr-214111ec5393096c.rmeta --extern regex_syntax=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_syntax-0d7ebd9d89d430e4.rmeta --cap-lints allow`
+     Running `rustc --crate-name serde_json --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.145/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "arbitrary_precision", "default", "float_roundtrip", "indexmap", "preserve_order", "raw_value", "std", "unbounded_depth"))' -C metadata=6f89e4b607a45362 -C extra-filename=-820c9352692e393d --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern itoa=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libitoa-0598dc860437c1df.rmeta --extern memchr=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libmemchr-214111ec5393096c.rmeta --extern ryu=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libryu-a11c234f1f89613f.rmeta --extern serde_core=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_core-a87b848b9b667eff.rmeta --cap-lints allow --cfg 'fast_arithmetic="64"' --check-cfg 'cfg(fast_arithmetic, values("32", "64"))'`
+   Compiling serde_derive v1.0.228
+     Running `rustc --crate-name serde_derive --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.228/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type proc-macro --emit=dep-info,link -C prefer-dynamic -C embed-bitcode=no --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "deserialize_in_place"))' -C metadata=1092243ec61bb24c -C extra-filename=-bb3500efbf18ecfd --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern proc_macro2=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libproc_macro2-78d1430ec1863aaf.rlib --extern quote=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libquote-881d6924d2f1be56.rlib --extern syn=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsyn-948f8d5aef639a75.rlib --extern proc_macro --cap-lints allow`
+     Running `rustc --crate-name serde --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --cfg 'feature="derive"' --cfg 'feature="rc"' --cfg 'feature="serde_derive"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "derive", "rc", "serde_derive", "std", "unstable"))' -C metadata=4f91cf096604f602 -C extra-filename=-6050bd1847f0ab84 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern serde_core=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_core-a87b848b9b667eff.rmeta --extern serde_derive=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_derive-bb3500efbf18ecfd.so --cap-lints allow --cfg if_docsrs_then_no_serde_core --check-cfg 'cfg(feature, values("result"))' --check-cfg 'cfg(if_docsrs_then_no_serde_core)' --check-cfg 'cfg(no_core_cstr)' --check-cfg 'cfg(no_core_error)' --check-cfg 'cfg(no_core_net)' --check-cfg 'cfg(no_core_num_saturating)' --check-cfg 'cfg(no_diagnostic_namespace)' --check-cfg 'cfg(no_serde_derive)' --check-cfg 'cfg(no_std_atomic)' --check-cfg 'cfg(no_std_atomic64)' --check-cfg 'cfg(no_target_has_atomic)'`
+   Compiling bitflags v2.9.4
+     Running `rustc --crate-name bitflags --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.9.4/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="serde"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arbitrary", "bytemuck", "example_generated", "serde", "std"))' -C metadata=7e32d2d7c722d4c8 -C extra-filename=-5172a8d6201a64f0 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rmeta --cap-lints allow`
+   Compiling vte v0.15.0
+     Running `rustc --crate-name rustix --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --warn=unexpected_cfgs --check-cfg 'cfg(alloc_c_string)' --check-cfg 'cfg(alloc_ffi)' --check-cfg 'cfg(apple)' --check-cfg 'cfg(asm_experimental_arch)' --check-cfg 'cfg(bsd)' --check-cfg 'cfg(core_c_str)' --check-cfg 'cfg(core_ffi_c)' --check-cfg 'cfg(core_intrinsics)' --check-cfg 'cfg(criterion)' --check-cfg 'cfg(document_experimental_runtime_api)' --check-cfg 'cfg(error_in_core)' --check-cfg 'cfg(fix_y2038)' --check-cfg 'cfg(freebsdlike)' --check-cfg 'cfg(libc)' --check-cfg 'cfg(linux_kernel)' --check-cfg 'cfg(linux_like)' --check-cfg 'cfg(linux_raw)' --check-cfg 'cfg(linux_raw_dep)' --check-cfg 'cfg(lower_upper_exp_for_non_zero)' --check-cfg 'cfg(netbsdlike)' --check-cfg 'cfg(rustc_attrs)' --check-cfg 'cfg(rustc_diagnostics)' --check-cfg 'cfg(solarish)' --check-cfg 'cfg(staged_api)' --check-cfg 'cfg(static_assertions)' --check-cfg 'cfg(thumb_mode)' --check-cfg 'cfg(wasi)' --check-cfg 'cfg(wasi_ext)' --check-cfg 'cfg(wasip2)' --check-cfg 'cfg(target_arch, values("xtensa"))' --check-cfg 'cfg(target_os, values("cygwin"))' --cfg 'feature="alloc"' --cfg 'feature="event"' --cfg 'feature="fs"' --cfg 'feature="pipe"' --cfg 'feature="process"' --cfg 'feature="pty"' --cfg 'feature="std"' --cfg 'feature="stdio"' --cfg 'feature="termios"' --cfg 'feature="time"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("all-apis", "alloc", "core", "default", "event", "fs", "io_uring", "libc", "libc_errno", "linux_4_11", "linux_5_1", "linux_5_11", "linux_latest", "mm", "mount", "net", "param", "pipe", "process", "pty", "rand", "runtime", "rustc-dep-of-std", "rustc-std-workspace-alloc", "shm", "std", "stdio", "system", "termios", "thread", "time", "try_close", "use-explicitly-provided-auxv", "use-libc", "use-libc-auxv"))' -C metadata=667b9d0538b67d07 -C extra-filename=-5668a5012a745bee --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rmeta --extern linux_raw_sys=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblinux_raw_sys-b5e88eaa73e6299b.rmeta --cap-lints allow --cfg static_assertions --cfg lower_upper_exp_for_non_zero --cfg rustc_diagnostics --cfg linux_raw_dep --cfg linux_raw --cfg linux_like --cfg linux_kernel`
+     Running `rustc --crate-name vte --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/vte-0.15.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="ansi"' --cfg 'feature="bitflags"' --cfg 'feature="cursor-icon"' --cfg 'feature="log"' --cfg 'feature="serde"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("ansi", "bitflags", "cursor-icon", "default", "log", "serde", "std"))' -C metadata=f94a32f6c3415aae -C extra-filename=-0ca197c6136adaa6 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern arrayvec=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libarrayvec-20541d1e2ffbadff.rmeta --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rmeta --extern cursor_icon=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libcursor_icon-4ce9aa662e3adc96.rmeta --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rmeta --extern memchr=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libmemchr-214111ec5393096c.rmeta --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rmeta --cap-lints allow`
+   Compiling polling v3.11.0
+   Compiling rustix-openpty v0.2.0
+     Running `rustc --crate-name polling --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/polling-3.11.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --warn=unexpected_cfgs --check-cfg 'cfg(polling_test_poll_backend)' --check-cfg 'cfg(polling_test_epoll_pipe)' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("tracing"))' -C metadata=d4cda1dabad187b2 -C extra-filename=-c0b1c78e88a70b67 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern cfg_if=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libcfg_if-2e8bd697bc46a9da.rmeta --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rmeta --cap-lints allow`
+     Running `rustc --crate-name rustix_openpty --edition=2021 /home/alec/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-openpty-0.2.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=2e679488b80d4f99 -C extra-filename=-8ee1984aa49a9f8b --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rmeta --cap-lints allow`
+   Compiling alacritty_terminal v0.26.1-dev (/tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal)
+     Running `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=d811fa027893fc62 -C extra-filename=-6229d5949956ff13 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rmeta --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rmeta --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rmeta --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rmeta --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rmeta --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rmeta --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rmeta --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rmeta --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rmeta --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rmeta --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rmeta --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rmeta --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rmeta --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rmeta`
+     Running `rustc --crate-name alacritty_terminal --edition=2024 alacritty_terminal/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=a475b2cee6ab0b99 -C extra-filename=-d7c97186e06105b6 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rlib --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rlib --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rlib --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rlib --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rlib --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rlib --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rlib --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rlib --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rlib --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rlib --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rlib --extern serde_json=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_json-820c9352692e393d.rlib --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rlib --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rlib --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rlib`
+     Running `rustc --crate-name ref --edition=2024 alacritty_terminal/tests/ref.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' -C metadata=238de3c65a4b4824 -C extra-filename=-45053b11cc131a47 --out-dir /tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C incremental=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/incremental -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps --extern alacritty_terminal=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libalacritty_terminal-6229d5949956ff13.rlib --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rlib --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rlib --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rlib --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rlib --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rlib --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rlib --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rlib --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rlib --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rlib --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rlib --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rlib --extern serde_json=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_json-820c9352692e393d.rlib --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rlib --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rlib --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rlib`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.58s
+  Executable `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/alacritty_terminal-d7c97186e06105b6`
+  Executable `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/ref-45053b11cc131a47`
+
+*** result: Success
+
+*** /usr/bin/cargo test --verbose --package=alacritty_terminal@0.26.1-dev
+       Fresh unicode-ident v1.0.19
+       Fresh proc-macro2 v1.0.101
+       Fresh memchr v2.7.6
+       Fresh quote v1.0.41
+       Fresh cfg-if v1.0.3
+       Fresh linux-raw-sys v0.11.0
+       Fresh smallvec v1.15.1
+       Fresh scopeguard v1.2.0
+       Fresh aho-corasick v1.1.3
+       Fresh log v0.4.28
+       Fresh cursor-icon v1.2.0
+       Fresh arrayvec v0.7.6
+       Fresh regex-syntax v0.8.6
+       Fresh syn v2.0.106
+       Fresh serde_core v1.0.228
+       Fresh libc v0.2.176
+       Fresh lock_api v0.4.14
+       Fresh regex-automata v0.4.11
+       Fresh base64 v0.22.1
+       Fresh home v0.5.11
+       Fresh ryu v1.0.20
+       Fresh itoa v1.0.15
+       Fresh unicode-width v0.2.2
+       Fresh serde_derive v1.0.228
+       Fresh signal-hook-registry v1.4.6
+       Fresh parking_lot_core v0.9.12
+       Fresh serde_json v1.0.145
+       Fresh serde v1.0.228
+       Fresh parking_lot v0.12.5
+       Fresh signal-hook v0.4.3
+       Fresh bitflags v2.9.4
+       Fresh rustix v1.1.2
+       Fresh vte v0.15.0
+       Fresh polling v3.11.0
+       Fresh rustix-openpty v0.2.0
+       Fresh alacritty_terminal v0.26.1-dev (/tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/alacritty_terminal-d7c97186e06105b6`
+
+running 132 tests
+test grid::storage::tests::indexing ... ok
+test grid::storage::tests::grow_after_zero ... ok
+test grid::storage::tests::grow_before_zero ... ok
+test grid::storage::tests::rotate ... ok
+test grid::storage::tests::rotate_wrap_zero ... ok
+test grid::storage::tests::shrink_before_and_after_zero ... ok
+test grid::storage::tests::shrink_after_zero ... ok
+test grid::storage::tests::initialize ... ok
+test grid::storage::tests::indexing_above_inner_len - should panic ... ok
+test grid::storage::tests::shrink_before_zero ... ok
+test grid::storage::tests::shrink_then_grow ... ok
+test grid::storage::tests::truncate_invisible_lines ... ok
+test grid::storage::tests::truncate_invisible_lines_beginning ... ok
+test grid::storage::tests::with_capacity ... ok
+test grid::tests::accurate_size_hint ... ok
+test grid::tests::grow_reflow ... ok
+test grid::tests::grow_reflow_disabled ... ok
+test grid::tests::grow_reflow_multiline ... ok
+test grid::tests::scroll_down ... ok
+test grid::tests::scroll_up ... ok
+test grid::tests::scroll_down_with_history ... ok
+test grid::tests::shrink_reflow ... ok
+test grid::tests::shrink_reflow_disabled ... ok
+test grid::tests::shrink_reflow_empty_cell_inside_line ... ok
+test grid::tests::shrink_reflow_twice ... ok
+test grid::tests::test_iter ... ok
+test index::tests::add ... ok
+test index::tests::add_clamp ... ok
+test index::tests::add_grid_clamp ... ok
+test index::tests::add_none_clamp ... ok
+test index::tests::add_wrap ... ok
+test index::tests::location_ordering ... ok
+test index::tests::sub ... ok
+test index::tests::sub_clamp ... ok
+test index::tests::sub_grid_clamp ... ok
+test index::tests::sub_none_clamp ... ok
+test index::tests::sub_wrap ... ok
+test selection::tests::across_adjacent_lines_upward_final_cell_exclusive ... ok
+test selection::tests::between_adjacent_cells_left_to_right ... ok
+test selection::tests::between_adjacent_cells_right_to_left ... ok
+test selection::tests::block_is_empty ... ok
+test selection::tests::block_selection ... ok
+test selection::tests::line_selection ... ok
+test selection::tests::range_intersection ... ok
+test selection::tests::rotate_in_region_down ... ok
+test selection::tests::rotate_in_region_up ... ok
+test selection::tests::rotate_in_region_up_block ... ok
+test selection::tests::selection_bigger_then_smaller ... ok
+test selection::tests::semantic_selection ... ok
+test selection::tests::simple_is_empty ... ok
+test selection::tests::simple_selection ... ok
+test selection::tests::single_cell_left_to_right ... ok
+test selection::tests::single_cell_right_to_left ... ok
+test term::cell::tests::cell_size_is_below_cap ... ok
+test term::cell::tests::line_length_works ... ok
+test term::cell::tests::line_length_works_with_wrapline ... ok
+test term::search::tests::fullwidth_semantic ... ok
+test term::search::tests::anchored_empty ... ok
+test term::search::tests::fullwidth_across_lines ... ok
+test term::search::tests::inline_word_search ... ok
+test term::search::tests::end_on_fullwidth ... ok
+test term::search::tests::fullwidth_into_halfwidth_across_lines ... ok
+test term::search::tests::empty_match_multibyte ... ok
+test term::search::tests::empty_match_multiline ... ok
+test term::search::tests::empty_match ... ok
+test term::search::tests::end_on_multibyte_unicode ... ok
+test term::search::tests::newline_breaking_semantic ... ok
+test term::search::tests::no_match_left ... ok
+test term::search::tests::no_match_right ... ok
+test term::search::tests::include_linebreak_right ... ok
+test term::search::tests::leading_spacer ... ok
+test term::search::tests::no_spacer_fullwidth_linewrap ... ok
+test term::search::tests::reverse_search_dead_recovery ... ok
+test term::search::tests::fullwidth ... ok
+test term::search::tests::skip_dead_cell ... ok
+test term::search::tests::include_linebreak_left ... ok
+test term::search::tests::singlecell_fullwidth ... ok
+test term::tests::block_selection_works ... ok
+test term::search::tests::regex_left ... ok
+test term::search::tests::multiline ... ok
+test term::search::tests::multibyte_unicode ... ok
+test term::search::tests::wrapping_into_fullwidth ... ok
+test term::search::tests::wrap_around_to_another_end ... ok
+test term::search::tests::regex_right ... ok
+test term::search::tests::wrapping ... ok
+test term::search::tests::greed_is_good ... ok
+test term::search::tests::wide_without_spacer ... ok
+test term::tests::clear_saved_lines ... ok
+test term::tests::clearing_scrollback_resets_display_offset ... ok
+test term::search::tests::nested_regex ... ok
+test term::tests::clearing_viewport_keeps_history_position ... ok
+test term::tests::clearing_viewport_with_vi_mode_keeps_history_position ... ok
+test term::tests::damage_public_usage ... ok
+test term::tests::clearing_scrollback_sets_vi_cursor_into_viewport ... ok
+test term::tests::input_line_drawing_character ... ok
+test term::tests::damage_cursor_movements ... ok
+test term::tests::parse_cargo_version ... ok
+test term::tests::line_selection_works ... ok
+test term::tests::scroll_display_page_down ... ok
+test term::tests::semantic_selection_works ... ok
+test term::tests::scroll_display_page_up ... ok
+test term::tests::vi_cursor_keep_pos_on_scrollback_buffer ... ok
+test vi_mode::tests::motion_bracket ... ok
+test term::tests::simple_selection_works ... ok
+test vi_mode::tests::motion_first_occupied ... ok
+test vi_mode::tests::motion_high_middle_low ... ok
+test vi_mode::tests::motion_semantic_left_end ... ok
+test term::tests::window_title ... ok
+test tty::unix::test_get_pw_entry ... ok
+test vi_mode::tests::motion_semantic_left_start ... ok
+test vi_mode::tests::motion_semantic_right_end ... ok
+test vi_mode::tests::motion_semantic_right_start ... ok
+test vi_mode::tests::motion_simple ... ok
+test vi_mode::tests::motion_start_end ... ok
+test vi_mode::tests::scroll_over_bottom ... ok
+test vi_mode::tests::motion_word ... ok
+test vi_mode::tests::scroll_semantic ... ok
+test vi_mode::tests::scroll_word ... ok
+test vi_mode::tests::semantic_wide ... ok
+test vi_mode::tests::simple_wide ... ok
+test vi_mode::tests::wide_semantic_char ... ok
+test vi_mode::tests::word_wide ... ok
+test vi_mode::tests::scroll_simple ... ok
+test vi_mode::tests::scroll_over_top ... ok
+test term::tests::full_damage ... ok
+test term::tests::shrink_lines_updates_inactive_cursor_pos ... ok
+test term::tests::shrink_lines_updates_active_cursor_pos ... ok
+test term::search::tests::nfa_compile_error ... ok
+test term::tests::grid_serde ... ok
+test term::tests::grow_lines_updates_active_cursor_pos ... ok
+test term::tests::grow_lines_updates_inactive_cursor_pos ... ok
+test term::search::tests::runtime_cache_error ... ok
+
+test result: ok. 132 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+     Running `/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/ref-45053b11cc131a47`
+
+running 45 tests
+test clear_underline ... ok
+test deccolm_reset ... ok
+test csi_rep ... ok
+test decaln_reset ... ok
+test delete_chars_reset ... ok
+test erase_chars_reset ... ok
+test fish_cc ... ok
+test alt_reset ... ok
+test indexed_256_colors ... ok
+test erase_in_line ... ok
+test hyperlinks ... ok
+test delete_lines ... ok
+test selective_erasure ... ok
+test ll ... ok
+test newline_with_cursor_beyond_scroll_region ... ok
+test issue_855 ... ok
+test colored_underline ... ok
+test insert_blank_reset ... ok
+test scroll_up_reset ... ok
+test colored_reset ... ok
+test origin_goto ... ok
+test saved_cursor_alt ... ok
+test saved_cursor ... ok
+test tmux_git_log ... ok
+test tmux_htop ... ok
+test vim_simple_edit ... ok
+test vttest_cursor_movement_1 ... ok
+test sgr ... ok
+test vttest_insert ... ok
+test tab_rendering ... ok
+test vttest_origin_mode_2 ... ok
+test vttest_origin_mode_1 ... ok
+test vttest_scroll ... ok
+test zsh_tab_completion ... ok
+test underline ... ok
+test vttest_tab_clear_set ... ok
+test wrapline_alt_toggle ... ok
+test zerowidth ... ok
+test scroll_in_region_up_preserves_history ... ok
+test region_scroll_down ... ok
+test grid_reset ... ok
+test vim_large_window_scroll ... ok
+test vim_24bitcolors_bce ... ok
+test history ... ok
+test row_reset ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+   Doc-tests alacritty_terminal
+     Running `rustdoc --edition=2024 --crate-type lib --color auto --crate-name alacritty_terminal --test alacritty_terminal/src/lib.rs --test-run-directory /tmp/cargo-mutants-alacritty-boLauE.tmp/alacritty_terminal --extern alacritty_terminal=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libalacritty_terminal-6229d5949956ff13.rlib --extern base64=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbase64-316de82b0132d749.rlib --extern bitflags=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libbitflags-5172a8d6201a64f0.rlib --extern home=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libhome-7b30456903ca39f5.rlib --extern libc=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblibc-1a7c3dd5ef51ba11.rlib --extern log=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/liblog-fdb1ad36af074149.rlib --extern parking_lot=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libparking_lot-e9e5e17b7ab3a8fb.rlib --extern polling=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libpolling-c0b1c78e88a70b67.rlib --extern regex_automata=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libregex_automata-1096e88678764534.rlib --extern rustix=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix-5668a5012a745bee.rlib --extern rustix_openpty=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/librustix_openpty-8ee1984aa49a9f8b.rlib --extern serde=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde-6050bd1847f0ab84.rlib --extern serde_json=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libserde_json-820c9352692e393d.rlib --extern signal_hook=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libsignal_hook-15dd87e9b7430c77.rlib --extern unicode_width=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libunicode_width-e937e9f7c0bdc1a3.rlib --extern vte=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps/libvte-0ca197c6136adaa6.rlib -L dependency=/tmp/cargo-mutants-alacritty-boLauE.tmp/target/debug/deps -C embed-bitcode=no --cfg 'feature="default"' --cfg 'feature="serde"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde"))' --error-format human`
+
+running 1 test
+test alacritty_terminal/src/term/mod.rs - term::test::mock_term (line 2456) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.41s; merged doctests compilation took 0.40s
+
+*** result: Success

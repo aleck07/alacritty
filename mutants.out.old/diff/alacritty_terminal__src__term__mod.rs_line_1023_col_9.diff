@@ -1,0 +1,23 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::damage_cursor with ()
+@@ -1015,19 +1015,17 @@
+         cursor_cell.bg = bg;
+         cursor_cell.flags = flags;
+         cursor_cell.extra = extra;
+     }
+ 
+     #[inline]
+     fn damage_cursor(&mut self) {
+         // The normal cursor coordinates are always in viewport.
+-        let point =
+-            Point::new(self.grid.cursor.point.line.0 as usize, self.grid.cursor.point.column);
+-        self.damage.damage_point(point);
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn set_keyboard_mode(&mut self, mode: TermMode, apply: KeyboardModesApplyBehavior) {
+         let active_mode = self.mode & TermMode::KITTY_KEYBOARD_PROTOCOL;
+         self.mode &= !TermMode::KITTY_KEYBOARD_PROTOCOL;
+         let new_mode = match apply {
+             KeyboardModesApplyBehavior::Replace => mode,

@@ -1,0 +1,28 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace TermDamageState::resize with ()
+@@ -231,24 +231,17 @@
+             (0..num_lines).map(|line| LineDamageBounds::undamaged(line, num_cols)).collect();
+ 
+         Self { full: true, lines, last_cursor: Default::default() }
+     }
+ 
+     #[inline]
+     fn resize(&mut self, num_cols: usize, num_lines: usize) {
+         // Reset point, so old cursor won't end up outside of the viewport.
+-        self.last_cursor = Default::default();
+-        self.full = true;
+-
+-        self.lines.clear();
+-        self.lines.reserve(num_lines);
+-        for line in 0..num_lines {
+-            self.lines.push(LineDamageBounds::undamaged(line, num_cols));
+-        }
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Damage point inside of the viewport.
+     #[inline]
+     fn damage_point(&mut self, point: Point<usize>) {
+         self.damage_line(point.line, point.column.0, point.column.0);
+     }
+ 

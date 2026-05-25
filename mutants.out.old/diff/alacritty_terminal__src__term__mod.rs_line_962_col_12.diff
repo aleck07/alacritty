@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete ! in Term<T>::wrapline
+@@ -954,17 +954,17 @@
+     }
+ 
+     /// Insert a linebreak at the current cursor position.
+     #[inline]
+     fn wrapline(&mut self)
+     where
+         T: EventListener,
+     {
+-        if !self.mode.contains(TermMode::LINE_WRAP) {
++        if  /* ~ changed by cargo-mutants ~ */self.mode.contains(TermMode::LINE_WRAP) {
+             return;
+         }
+ 
+         trace!("Wrapping input");
+ 
+         self.grid.cursor_cell().flags.insert(Flags::WRAPLINE);
+ 
+         if self.grid.cursor.point.line + 1 >= self.scroll_region.end {

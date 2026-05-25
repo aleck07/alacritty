@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace GridIterator<'a, T>::point -> Point with Default::default()
+@@ -575,17 +575,17 @@
+ 
+     /// Last cell included in the iterator.
+     end: Point,
+ }
+ 
+ impl<'a, T> GridIterator<'a, T> {
+     /// Current iterator position.
+     pub fn point(&self) -> Point {
+-        self.point
++        Default::default() /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Cell at the current iterator position.
+     pub fn cell(&self) -> &'a T {
+         &self.grid[self.point]
+     }
+ }
+ 

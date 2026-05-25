@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace -= with /= in Term<T>::line_to_string
+@@ -577,17 +577,17 @@
+     ) -> String {
+         let mut text = String::new();
+ 
+         let grid_line = &self.grid[line];
+         let line_length = cmp::min(grid_line.line_length(), cols.end + 1);
+ 
+         // Include wide char when trailing spacer is selected.
+         if grid_line[cols.start].flags.contains(Flags::WIDE_CHAR_SPACER) {
+-            cols.start -= 1;
++            cols.start /= /* ~ changed by cargo-mutants ~ */ 1;
+         }
+ 
+         let mut tab_mode = false;
+         for column in (cols.start.0..line_length.0).map(Column::from) {
+             let cell = &grid_line[column];
+ 
+             // Skip over cells until next tab-stop once a tab was found.
+             if tab_mode {

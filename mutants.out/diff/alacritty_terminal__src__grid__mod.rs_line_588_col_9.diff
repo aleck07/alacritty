@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace GridIterator<'a, T>::cell -> &'a T with Box::leak(Box::new(Default::default()))
+@@ -580,17 +580,17 @@
+ impl<'a, T> GridIterator<'a, T> {
+     /// Current iterator position.
+     pub fn point(&self) -> Point {
+         self.point
+     }
+ 
+     /// Cell at the current iterator position.
+     pub fn cell(&self) -> &'a T {
+-        &self.grid[self.point]
++        Box::leak(Box::new(Default::default())) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl<'a, T> Iterator for GridIterator<'a, T> {
+     type Item = Indexed<&'a T>;
+ 
+     fn next(&mut self) -> Option<Self::Item> {
+         // Stop once we've reached the end of the grid.

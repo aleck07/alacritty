@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace += with -= in Term<T>::bounds_to_string
+@@ -557,17 +557,17 @@
+     /// Convert range between two points to a String.
+     pub fn bounds_to_string(&self, start: Point, end: Point) -> String {
+         let mut res = String::new();
+ 
+         for line in (start.line.0..=end.line.0).map(Line::from) {
+             let start_col = if line == start.line { start.column } else { Column(0) };
+             let end_col = if line == end.line { end.column } else { self.last_column() };
+ 
+-            res += &self.line_to_string(line, start_col..end_col, line == end.line);
++            res -= /* ~ changed by cargo-mutants ~ */ &self.line_to_string(line, start_col..end_col, line == end.line);
+         }
+ 
+         res.strip_suffix('\n').map(str::to_owned).unwrap_or(res)
+     }
+ 
+     /// Convert a single line in the grid to a String.
+     fn line_to_string(
+         &self,

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::mark_fully_damaged with ()
+@@ -487,17 +487,17 @@
+ 
+     /// Resets the terminal damage information.
+     pub fn reset_damage(&mut self) {
+         self.damage.reset(self.columns());
+     }
+ 
+     #[inline]
+     fn mark_fully_damaged(&mut self) {
+-        self.damage.full = true;
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Set new options for the [`Term`].
+     pub fn set_options(&mut self, options: Config)
+     where
+         T: EventListener,
+     {
+         let old_config = mem::replace(&mut self.config, options);

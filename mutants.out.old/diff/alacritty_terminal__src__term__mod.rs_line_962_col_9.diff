@@ -1,0 +1,38 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace Term<T>::wrapline with ()
+@@ -954,34 +954,17 @@
+     }
+ 
+     /// Insert a linebreak at the current cursor position.
+     #[inline]
+     fn wrapline(&mut self)
+     where
+         T: EventListener,
+     {
+-        if !self.mode.contains(TermMode::LINE_WRAP) {
+-            return;
+-        }
+-
+-        trace!("Wrapping input");
+-
+-        self.grid.cursor_cell().flags.insert(Flags::WRAPLINE);
+-
+-        if self.grid.cursor.point.line + 1 >= self.scroll_region.end {
+-            self.linefeed();
+-        } else {
+-            self.damage_cursor();
+-            self.grid.cursor.point.line += 1;
+-        }
+-
+-        self.grid.cursor.point.column = Column(0);
+-        self.grid.cursor.input_needs_wrap = false;
+-        self.damage_cursor();
++        () /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     /// Write `c` to the cell at the cursor position.
+     #[inline(always)]
+     fn write_at_cursor(&mut self, c: char) {
+         let c = self.grid.cursor.charsets[self.active_charset].map(c);
+         let fg = self.grid.cursor.template.fg;
+         let bg = self.grid.cursor.template.bg;

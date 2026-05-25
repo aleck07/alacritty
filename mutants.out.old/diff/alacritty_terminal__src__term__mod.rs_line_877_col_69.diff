@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ delete ! in Term<T>::vi_mode_recompute_selection
+@@ -869,17 +869,17 @@
+     #[inline]
+     fn vi_mode_recompute_selection(&mut self) {
+         // Require vi mode to be active.
+         if !self.mode.contains(TermMode::VI) {
+             return;
+         }
+ 
+         // Update only if non-empty selection is present.
+-        if let Some(selection) = self.selection.as_mut().filter(|s| !s.is_empty()) {
++        if let Some(selection) = self.selection.as_mut().filter(|s|  /* ~ changed by cargo-mutants ~ */s.is_empty()) {
+             selection.update(self.vi_mode_cursor.point, Side::Left);
+             selection.include_all();
+         }
+     }
+ 
+     /// Scroll display to point if it is outside of viewport.
+     pub fn scroll_to_point(&mut self, point: Point)
+     where

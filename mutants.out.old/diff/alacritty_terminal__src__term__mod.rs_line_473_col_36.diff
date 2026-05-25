@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace != with == in Term<T>::damage
+@@ -465,17 +465,17 @@
+         let previous_cursor = mem::replace(&mut self.damage.last_cursor, self.grid.cursor.point);
+ 
+         if self.damage.full {
+             return TermDamage::Full;
+         }
+ 
+         // Add information about old cursor position and new one if they are not the same, so we
+         // cover everything that was produced by `Term::input`.
+-        if self.damage.last_cursor != previous_cursor {
++        if self.damage.last_cursor == /* ~ changed by cargo-mutants ~ */ previous_cursor {
+             // Cursor coordinates are always inside viewport even if you have `display_offset`.
+             let point = Point::new(previous_cursor.line.0 as usize, previous_cursor.column);
+             self.damage.damage_point(point);
+         }
+ 
+         // Always damage current cursor.
+         self.damage_cursor();
+ 

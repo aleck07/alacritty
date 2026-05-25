@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/grid/mod.rs
++++ replace == with != in Grid<T>::scroll_up
+@@ -264,17 +264,17 @@
+         }
+ 
+         // Update display offset when not pinned to active area.
+         if self.display_offset != 0 {
+             self.display_offset = min(self.display_offset + positions, self.max_scroll_limit);
+         }
+ 
+         // Only rotate the entire history if the active region starts at the top.
+-        if region.start == 0 {
++        if region.start != /* ~ changed by cargo-mutants ~ */ 0 {
+             // Create scrollback for the new lines.
+             self.increase_scroll_limit(positions);
+ 
+             // Swap the lines fixed at the top to their target positions after rotation.
+             //
+             // Since we've made sure that the rotation will never rotate away the entire region, we
+             // know that the position of the fixed lines before the rotation must already be
+             // visible.

@@ -1,0 +1,21 @@
+--- alacritty_terminal/src/term/mod.rs
++++ replace - with / in Term<T>::write_at_cursor
+@@ -999,17 +999,17 @@
+                 self.grid[point.line][point.column + 1].flags.remove(Flags::WIDE_CHAR_SPACER);
+             } else if point.column > 0 {
+                 self.grid[point.line][point.column - 1].clear_wide();
+             }
+ 
+             // Remove leading spacers.
+             if point.column <= 1 && point.line != self.topmost_line() {
+                 let column = self.last_column();
+-                self.grid[point.line - 1i32][column].flags.remove(Flags::LEADING_WIDE_CHAR_SPACER);
++                self.grid[point.line / /* ~ changed by cargo-mutants ~ */ 1i32][column].flags.remove(Flags::LEADING_WIDE_CHAR_SPACER);
+             }
+ 
+             cursor_cell = self.grid.cursor_cell();
+         }
+ 
+         cursor_cell.c = c;
+         cursor_cell.fg = fg;
+         cursor_cell.bg = bg;

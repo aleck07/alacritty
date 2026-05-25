@@ -709,6 +709,105 @@ impl From<ModifiersState> for SequenceModifiers {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use winit::keyboard::ModifiersState;
+
+    use super::*;
+
+    #[test]
+    fn is_control_c0_range() {
+        for b in 0x00u8..0x20 {
+            let bytes = [b];
+            let s = std::str::from_utf8(&bytes).unwrap();
+            assert!(is_control_character(s), "0x{b:02x} should be a control character");
+        }
+    }
+
+    #[test]
+    fn is_control_del() {
+        assert!(is_control_character("\x7f"));
+    }
+
+    #[test]
+    fn is_not_control_printable_ascii() {
+        for ch in ['a', 'Z', ' ', '!', '~'] {
+            let s = ch.to_string();
+            assert!(!is_control_character(&s), "'{ch}' should not be a control character");
+        }
+    }
+
+    #[test]
+    fn is_not_control_multi_byte_string() {
+        assert!(!is_control_character("\x01\x02"));
+    }
+
+    #[test]
+    fn sequence_terminator_normal_encodes_its_char() {
+        assert_eq!(SequenceTerminator::Normal('H').encode_esc_sequence(), 'H');
+        assert_eq!(SequenceTerminator::Normal('~').encode_esc_sequence(), '~');
+        assert_eq!(SequenceTerminator::Normal('u').encode_esc_sequence(), 'u');
+    }
+
+    #[test]
+    fn sequence_terminator_kitty_encodes_u() {
+        assert_eq!(SequenceTerminator::Kitty.encode_esc_sequence(), 'u');
+    }
+
+    #[test]
+    fn sequence_modifiers_empty_encodes_to_one() {
+        assert_eq!(SequenceModifiers::empty().encode_esc_sequence(), 1);
+    }
+
+    #[test]
+    fn sequence_modifiers_shift_encodes_to_two() {
+        assert_eq!(SequenceModifiers::SHIFT.encode_esc_sequence(), 2);
+    }
+
+    #[test]
+    fn sequence_modifiers_alt_encodes_to_three() {
+        assert_eq!(SequenceModifiers::ALT.encode_esc_sequence(), 3);
+    }
+
+    #[test]
+    fn sequence_modifiers_ctrl_encodes_to_five() {
+        assert_eq!(SequenceModifiers::CONTROL.encode_esc_sequence(), 5);
+    }
+
+    #[test]
+    fn sequence_modifiers_shift_alt_encodes_to_four() {
+        let mods = SequenceModifiers::SHIFT | SequenceModifiers::ALT;
+        assert_eq!(mods.encode_esc_sequence(), 4);
+    }
+
+    #[test]
+    fn sequence_modifiers_from_empty_state() {
+        let mods = SequenceModifiers::from(ModifiersState::empty());
+        assert_eq!(mods, SequenceModifiers::empty());
+    }
+
+    #[test]
+    fn sequence_modifiers_from_shift_state() {
+        let mods = SequenceModifiers::from(ModifiersState::SHIFT);
+        assert!(mods.contains(SequenceModifiers::SHIFT));
+        assert!(!mods.contains(SequenceModifiers::ALT));
+        assert!(!mods.contains(SequenceModifiers::CONTROL));
+    }
+
+    #[test]
+    fn sequence_modifiers_from_alt_state() {
+        let mods = SequenceModifiers::from(ModifiersState::ALT);
+        assert!(mods.contains(SequenceModifiers::ALT));
+        assert!(!mods.contains(SequenceModifiers::SHIFT));
+    }
+
+    #[test]
+    fn sequence_modifiers_from_ctrl_state() {
+        let mods = SequenceModifiers::from(ModifiersState::CONTROL);
+        assert!(mods.contains(SequenceModifiers::CONTROL));
+    }
+}
+
 /// Check whether the `text` is `0x7f`, `C0` or `C1` control code.
 fn is_control_character(text: &str) -> bool {
     // 0x7f (DEL) is included here since it has a dedicated control code (`^?`) which generally

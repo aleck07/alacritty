@@ -331,6 +331,92 @@ impl Default for CellRgb {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rgb_from_str_hash() {
+        let rgb = Rgb::from_str("#ff8800").unwrap();
+        assert_eq!(rgb.as_tuple(), (0xff, 0x88, 0x00));
+    }
+
+    #[test]
+    fn rgb_from_str_0x() {
+        let rgb = Rgb::from_str("0xff8800").unwrap();
+        assert_eq!(rgb.as_tuple(), (0xff, 0x88, 0x00));
+    }
+
+    #[test]
+    fn rgb_from_str_invalid_no_prefix() {
+        assert!(Rgb::from_str("ff8800").is_err());
+    }
+
+    #[test]
+    fn rgb_from_str_invalid_bad_chars() {
+        assert!(Rgb::from_str("#zz0000").is_err());
+    }
+
+    #[test]
+    fn rgb_from_str_invalid_wrong_length() {
+        assert!(Rgb::from_str("#ff00").is_err());
+    }
+
+    #[test]
+    fn rgb_display_formats_hex() {
+        let rgb = Rgb::new(0xff, 0x88, 0x00);
+        assert_eq!(rgb.to_string(), "#ff8800");
+    }
+
+    #[test]
+    fn rgb_display_zero_pads() {
+        let rgb = Rgb::new(0x00, 0x0a, 0xff);
+        assert_eq!(rgb.to_string(), "#000aff");
+    }
+
+    #[test]
+    fn rgb_mul_scales_channels() {
+        let rgb = Rgb::new(100, 200, 150);
+        let dimmed = rgb * 0.5;
+        assert_eq!(dimmed.as_tuple(), (50, 100, 75));
+    }
+
+    #[test]
+    fn rgb_add_combines_channels() {
+        let a = Rgb::new(10, 20, 30);
+        let b = Rgb::new(5, 10, 15);
+        assert_eq!((a + b).as_tuple(), (15, 30, 45));
+    }
+
+    #[test]
+    fn rgb_as_tuple_matches_components() {
+        let rgb = Rgb::new(1, 2, 3);
+        assert_eq!(rgb.as_tuple(), (1, 2, 3));
+    }
+
+    #[test]
+    fn cell_rgb_foreground_returns_fg() {
+        let fg = Rgb::new(255, 0, 0);
+        let bg = Rgb::new(0, 0, 255);
+        assert_eq!(CellRgb::CellForeground.color(fg, bg), fg);
+    }
+
+    #[test]
+    fn cell_rgb_background_returns_bg() {
+        let fg = Rgb::new(255, 0, 0);
+        let bg = Rgb::new(0, 0, 255);
+        assert_eq!(CellRgb::CellBackground.color(fg, bg), bg);
+    }
+
+    #[test]
+    fn cell_rgb_fixed_ignores_fg_bg() {
+        let fg = Rgb::new(255, 0, 0);
+        let bg = Rgb::new(0, 0, 255);
+        let fixed = Rgb::new(0, 255, 0);
+        assert_eq!(CellRgb::Rgb(fixed).color(fg, bg), fixed);
+    }
+}
+
 impl<'de> Deserialize<'de> for CellRgb {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
